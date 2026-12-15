@@ -51,7 +51,7 @@ Variations we tested
 | Baseline 1 (softmax) | 0.884 ± 0.016 | 0.692 ± 0.017 | 0.655 ± 0.033 |
 | Ours with triplet loss | 0.845 ± 0.018 | 0.639 ± 0.027 | 0.601 ± 0.033 |
 
-**Takeaways (honest version):** open-set detection works well within a day but **degrades sharply on a new day**
+**Takeaways:** open-set detection works well within a day but **degrades sharply on a new day**
 (AUROC ≈ 0.95 → 0.66). On day 4 the embedding method is on par with the baselines rather than clearly better, and at
 the 5%-FRR threshold only ~11% of rogue packets are rejected. For the final model, ~39% of known devices are almost never
 recognised on day 4 (accuracy < 10%) while ~35% are recognised reliably (> 80%), so failures are concentrated in specific devices.
