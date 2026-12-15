@@ -14,18 +14,25 @@ known packets are rejected by design.
 
 ## Models
 
-All models share one 1D-CNN backbone (5 × Conv1d(k=7) → BatchNorm → ReLU → MaxPool, global average pool, ~310k params)
-on `(2, 256)` I/Q packets that are RMS-normalised.
+We use one small 1D CNN (about 310k parameters) that reads the raw I/Q samples of a Wi-Fi packet. We trained it in three ways:
 
-| Name | Head / training | Unknown score |
-|---|---|---|
-| **`embed`** (ours) | 64-d L2-normalised embedding, supervised contrastive loss with *cross-day* positives | distance to nearest prototype |
-| `softmax` (baseline 1) | closed-set classifier, cross-entropy | 1 − max softmax |
-| `softmax_proto` (baseline 2) | same classifier | distance to nearest prototype on backbone features |
+Name: Ours (embed)
+How it's trained: The CNN outputs a 64-number fingerprint, trained so
+  packets from the same device (taken on different days) end up close
+  together and different devices end up far apart
+How it flags an unknown device: Distance to the nearest known device's
+  fingerprint
+────────────────────────────────────────
+Name: Baseline 1 (softmax)
+How it's trained: The CNN is trained as a normal classifier over the 100
+  known devices
+How it flags an unknown device: Low confidence in its best guess
 
-Ablations: `*_aug` (random carrier-phase rotation), `embed_es` (epoch picked on days 1–2),
-`embed_nocross` (same-day positives allowed), `embed_triplet` (batch-hard triplet loss, which collapsed and
-motivated SupCon).
+Variations we tested
+- Adding random phase rotation to the training data (*_aug).
+- Choosing the best training epoch on days 1–2 instead of on an unseen day (embed_es).
+- Allowing same-day pairs as positives (embed_nocross).
+- A triplet loss (embed_triplet), which collapsed during training. That is why we switched to the contrastive loss.
 
 ## Data splits
 
