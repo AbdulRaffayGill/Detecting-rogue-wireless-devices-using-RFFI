@@ -2,8 +2,7 @@
 
 Identify known Wi-Fi transmitters from raw I/Q samples and **reject unknown (rogue) ones**, evaluated on a
 recording day the model never saw. Built on the [WiSig](https://cores.ee.columbia.edu/wisig/) **ManyTx**
-dataset (receiver `18-2`, 4 capture days). CS351 (AI) semester project by Abdul Raffay Gill, Ali Akbar and Youraj Ali.
-
+dataset (receiver `18-2`, 4 capture days).
 ## Idea
 
 1. **Enrol** 100 known devices: one prototype (mean embedding) per device.
