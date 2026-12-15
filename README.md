@@ -112,8 +112,3 @@ tables, multi-packet (k = 5, 10) decisions, parameter count and timing.
   augmentation, baseline 2, multi-packet decisions). Those changes were not tuned on day-4 numbers, but day 4 is
   not a perfectly untouched test set. All variants are reported, including those that do not help.
 
-## Notes for publishing
-
-`splits_seed*.npz` are ~59 MB each (~290 MB total) and `results_v2/` has ~320 files; consider Git LFS or
-hosting the splits elsewhere (they can be regenerated with `build_splits.py`), and add
-`*.pkl`, `runs/*/*.pt` and `*.npz` to `.gitignore`. No license file is included yet.
