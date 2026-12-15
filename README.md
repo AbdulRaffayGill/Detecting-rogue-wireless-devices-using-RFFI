@@ -49,7 +49,6 @@ Variations we tested
 | Ours (`embed`) | 0.909 ± 0.003 | 0.675 ± 0.019 | 0.653 ± 0.013 |
 | **Ours + phase aug (`embed_aug`, final)** | **0.946 ± 0.003** | 0.698 ± 0.035 | 0.664 ± 0.021 |
 | Baseline 1 (softmax) | 0.884 ± 0.016 | 0.692 ± 0.017 | 0.655 ± 0.033 |
-
 | Ours with triplet loss | 0.845 ± 0.018 | 0.639 ± 0.027 | 0.601 ± 0.033 |
 
 **Takeaways (honest version):** open-set detection works well within a day but **degrades sharply on a new day**
