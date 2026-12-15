@@ -22,7 +22,7 @@ How it's trained: The CNN outputs a 64-number fingerprint, trained so
   together and different devices end up far apart
 How it flags an unknown device: Distance to the nearest known device's
   fingerprint
-────────────────────────────────────────
+
 Name: Baseline 1 (softmax)
 How it's trained: The CNN is trained as a normal classifier over the 100
   known devices
