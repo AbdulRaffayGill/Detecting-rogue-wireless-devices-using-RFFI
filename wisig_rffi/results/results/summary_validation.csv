@@ -1,0 +1,10 @@
+variant,day3A_val_identification_acc,selected_final
+embed,0.532 ± 0.021,False
+softmax,0.591 ± 0.017,False
+softmax_proto,0.590 ± 0.020,False
+embed_aug,0.550 ± 0.016,True
+softmax_aug,0.599 ± 0.024,False
+softmax_aug_proto,0.580 ± 0.028,False
+embed_es,0.511 ± 0.015,False
+embed_nocross,0.522 ± 0.027,False
+embed_triplet,0.519 ± 0.010,False

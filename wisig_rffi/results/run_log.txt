@@ -1,0 +1,1805 @@
+splits: 0 1 2 3 4 
+=================== embed seed 0
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=0
+model=embed params=310,720
+ep  0 loss 4.2109 | acc train 0.353 | held-out days1-2 0.314 | day3 0.191 | 2.3s *
+ep  1 loss 3.8098 | acc train 0.451 | held-out days1-2 0.422 | day3 0.253 | 0.4s *
+ep  2 loss 3.4826 | acc train 0.537 | held-out days1-2 0.488 | day3 0.272 | 0.4s *
+ep  3 loss 3.1915 | acc train 0.659 | held-out days1-2 0.613 | day3 0.334 | 0.4s *
+ep  4 loss 2.9783 | acc train 0.716 | held-out days1-2 0.666 | day3 0.379 | 0.4s *
+ep  5 loss 2.7970 | acc train 0.774 | held-out days1-2 0.706 | day3 0.357 | 0.5s 
+ep  6 loss 2.6385 | acc train 0.811 | held-out days1-2 0.735 | day3 0.412 | 0.5s *
+ep  7 loss 2.5995 | acc train 0.829 | held-out days1-2 0.781 | day3 0.412 | 0.5s *
+ep  8 loss 2.4417 | acc train 0.849 | held-out days1-2 0.789 | day3 0.442 | 0.5s *
+ep  9 loss 2.3563 | acc train 0.861 | held-out days1-2 0.803 | day3 0.445 | 0.5s *
+ep 10 loss 2.4296 | acc train 0.866 | held-out days1-2 0.816 | day3 0.462 | 0.5s *
+ep 11 loss 2.2666 | acc train 0.880 | held-out days1-2 0.832 | day3 0.470 | 0.5s *
+ep 12 loss 2.2133 | acc train 0.879 | held-out days1-2 0.821 | day3 0.485 | 0.4s *
+ep 13 loss 2.2019 | acc train 0.892 | held-out days1-2 0.843 | day3 0.480 | 0.4s 
+ep 14 loss 2.1557 | acc train 0.893 | held-out days1-2 0.839 | day3 0.479 | 0.4s 
+ep 15 loss 2.2006 | acc train 0.897 | held-out days1-2 0.838 | day3 0.490 | 0.4s *
+ep 16 loss 2.1102 | acc train 0.902 | held-out days1-2 0.852 | day3 0.506 | 0.4s *
+ep 17 loss 2.0704 | acc train 0.902 | held-out days1-2 0.847 | day3 0.498 | 0.4s 
+ep 18 loss 2.0509 | acc train 0.910 | held-out days1-2 0.859 | day3 0.504 | 0.4s 
+ep 19 loss 2.0185 | acc train 0.914 | held-out days1-2 0.863 | day3 0.510 | 0.4s *
+ep 20 loss 1.9128 | acc train 0.917 | held-out days1-2 0.857 | day3 0.530 | 0.4s *
+ep 21 loss 1.9708 | acc train 0.920 | held-out days1-2 0.857 | day3 0.528 | 0.4s 
+ep 22 loss 1.9632 | acc train 0.922 | held-out days1-2 0.859 | day3 0.527 | 0.4s 
+ep 23 loss 1.9662 | acc train 0.925 | held-out days1-2 0.858 | day3 0.529 | 0.4s 
+ep 24 loss 1.8954 | acc train 0.930 | held-out days1-2 0.861 | day3 0.536 | 0.5s *
+ep 25 loss 1.8849 | acc train 0.932 | held-out days1-2 0.862 | day3 0.523 | 0.4s 
+ep 26 loss 1.8228 | acc train 0.934 | held-out days1-2 0.864 | day3 0.532 | 0.4s 
+ep 27 loss 1.8221 | acc train 0.934 | held-out days1-2 0.867 | day3 0.530 | 0.4s 
+ep 28 loss 1.8249 | acc train 0.936 | held-out days1-2 0.869 | day3 0.538 | 0.5s *
+ep 29 loss 1.8270 | acc train 0.936 | held-out days1-2 0.869 | day3 0.539 | 0.5s *
+done. train time 15s, best day3_acc 0.539 (epoch 29) -> runs/embed_seed0/best.pt
+variant=embed kind=embed score=proto seed=0 best epoch=29
+threshold (95th pct of known scores on day-3 half A): 0.7971
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.910  0.164   0.428     0.711  0.010   0.129   0.868  0.875    0.647
+day3        0.670  0.373   0.110     0.245  0.052   0.117   0.557  0.504    0.409
+day4        0.641  0.398   0.071     0.196  0.055   0.078   0.486  0.423    0.348
+day 4, packets per decision: k=1: AUROC 0.641, unk rejected 0.078  k=5: AUROC 0.676, unk rejected 0.061  k=10: AUROC 0.683, unk rejected 0.029
+params 310,720 | inference 0.035 ms/packet
+saved to results/ (*_embed_seed0.*)
+=================== softmax seed 0
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=0
+model=softmax params=315,364
+ep  0 loss 3.7405 | acc train 0.397 | held-out days1-2 0.356 | day3 0.203 | 1.2s *
+ep  1 loss 2.3584 | acc train 0.669 | held-out days1-2 0.607 | day3 0.367 | 0.3s *
+ep  2 loss 1.4076 | acc train 0.813 | held-out days1-2 0.771 | day3 0.433 | 0.3s *
+ep  3 loss 0.9045 | acc train 0.885 | held-out days1-2 0.849 | day3 0.537 | 0.3s *
+ep  4 loss 0.6843 | acc train 0.885 | held-out days1-2 0.839 | day3 0.514 | 0.3s 
+ep  5 loss 0.5676 | acc train 0.897 | held-out days1-2 0.843 | day3 0.537 | 0.3s 
+ep  6 loss 0.4964 | acc train 0.819 | held-out days1-2 0.746 | day3 0.377 | 0.3s 
+ep  7 loss 0.4516 | acc train 0.910 | held-out days1-2 0.846 | day3 0.498 | 0.3s 
+ep  8 loss 0.4110 | acc train 0.910 | held-out days1-2 0.834 | day3 0.517 | 0.3s 
+ep  9 loss 0.3781 | acc train 0.925 | held-out days1-2 0.861 | day3 0.543 | 0.3s *
+ep 10 loss 0.3486 | acc train 0.904 | held-out days1-2 0.836 | day3 0.489 | 0.3s 
+ep 11 loss 0.3294 | acc train 0.931 | held-out days1-2 0.867 | day3 0.550 | 0.3s *
+ep 12 loss 0.3034 | acc train 0.936 | held-out days1-2 0.856 | day3 0.569 | 0.3s *
+ep 13 loss 0.2797 | acc train 0.940 | held-out days1-2 0.861 | day3 0.576 | 0.3s *
+ep 14 loss 0.2589 | acc train 0.947 | held-out days1-2 0.852 | day3 0.574 | 0.3s 
+ep 15 loss 0.2454 | acc train 0.952 | held-out days1-2 0.861 | day3 0.584 | 0.3s *
+ep 16 loss 0.2198 | acc train 0.955 | held-out days1-2 0.859 | day3 0.546 | 0.3s 
+ep 17 loss 0.2068 | acc train 0.958 | held-out days1-2 0.869 | day3 0.572 | 0.3s 
+ep 18 loss 0.1900 | acc train 0.966 | held-out days1-2 0.866 | day3 0.589 | 0.3s *
+ep 19 loss 0.1735 | acc train 0.967 | held-out days1-2 0.869 | day3 0.598 | 0.3s *
+ep 20 loss 0.1559 | acc train 0.970 | held-out days1-2 0.869 | day3 0.590 | 0.3s 
+ep 21 loss 0.1428 | acc train 0.976 | held-out days1-2 0.867 | day3 0.592 | 0.3s 
+ep 22 loss 0.1268 | acc train 0.977 | held-out days1-2 0.874 | day3 0.595 | 0.3s 
+ep 23 loss 0.1144 | acc train 0.982 | held-out days1-2 0.872 | day3 0.604 | 0.3s *
+ep 24 loss 0.1082 | acc train 0.985 | held-out days1-2 0.872 | day3 0.599 | 0.3s 
+ep 25 loss 0.0985 | acc train 0.989 | held-out days1-2 0.871 | day3 0.606 | 0.3s *
+ep 26 loss 0.0894 | acc train 0.990 | held-out days1-2 0.872 | day3 0.607 | 0.3s *
+ep 27 loss 0.0862 | acc train 0.991 | held-out days1-2 0.871 | day3 0.608 | 0.3s *
+ep 28 loss 0.0831 | acc train 0.992 | held-out days1-2 0.870 | day3 0.605 | 0.4s 
+ep 29 loss 0.0802 | acc train 0.992 | held-out days1-2 0.870 | day3 0.606 | 0.3s 
+done. train time 10s, best day3_acc 0.608 (epoch 27) -> runs/softmax_seed0/best.pt
+variant=softmax kind=softmax score=softmax seed=0 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.8294
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.891  0.167   0.170     0.765  0.024   0.062   0.898  0.900    0.640
+day3        0.705  0.357   0.091     0.331  0.044   0.081   0.645  0.599    0.461
+day4        0.672  0.387   0.077     0.332  0.041   0.060   0.547  0.491    0.390
+day 4, packets per decision: k=1: AUROC 0.672, unk rejected 0.060  k=5: AUROC 0.714, unk rejected 0.071  k=10: AUROC 0.722, unk rejected 0.122
+params 315,364 | inference 0.030 ms/packet
+saved to results/ (*_softmax_seed0.*)
+variant=softmax_proto kind=softmax score=proto seed=0 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.6884
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.918  0.152   0.449     0.756  0.017   0.127   0.887  0.899    0.655
+day3        0.688  0.361   0.131     0.250  0.050   0.134   0.644  0.603    0.473
+day4        0.691  0.363   0.110     0.256  0.047   0.106   0.540  0.488    0.396
+day 4, packets per decision: k=1: AUROC 0.691, unk rejected 0.106  k=5: AUROC 0.731, unk rejected 0.139  k=10: AUROC 0.737, unk rejected 0.127
+params 315,364 | inference 0.035 ms/packet
+saved to results/ (*_softmax_proto_seed0.*)
+=================== embed_aug seed 0
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=0
+model=embed params=310,720
+ep  0 loss 4.2842 | acc train 0.322 | held-out days1-2 0.301 | day3 0.180 | 1.3s *
+ep  1 loss 3.8930 | acc train 0.405 | held-out days1-2 0.390 | day3 0.244 | 0.4s *
+ep  2 loss 3.6505 | acc train 0.502 | held-out days1-2 0.494 | day3 0.255 | 0.4s *
+ep  3 loss 3.3954 | acc train 0.571 | held-out days1-2 0.543 | day3 0.297 | 0.4s *
+ep  4 loss 3.2025 | acc train 0.688 | held-out days1-2 0.686 | day3 0.374 | 0.4s *
+ep  5 loss 2.9603 | acc train 0.731 | held-out days1-2 0.711 | day3 0.368 | 0.4s 
+ep  6 loss 2.8609 | acc train 0.780 | held-out days1-2 0.756 | day3 0.431 | 0.4s *
+ep  7 loss 2.7440 | acc train 0.812 | held-out days1-2 0.795 | day3 0.422 | 0.4s 
+ep  8 loss 2.6192 | acc train 0.829 | held-out days1-2 0.803 | day3 0.452 | 0.4s *
+ep  9 loss 2.5280 | acc train 0.840 | held-out days1-2 0.819 | day3 0.462 | 0.4s *
+ep 10 loss 2.5790 | acc train 0.850 | held-out days1-2 0.826 | day3 0.451 | 0.5s 
+ep 11 loss 2.4008 | acc train 0.862 | held-out days1-2 0.842 | day3 0.461 | 0.5s 
+ep 12 loss 2.3802 | acc train 0.869 | held-out days1-2 0.852 | day3 0.494 | 0.5s *
+ep 13 loss 2.3371 | acc train 0.875 | held-out days1-2 0.863 | day3 0.495 | 0.5s *
+ep 14 loss 2.2894 | acc train 0.880 | held-out days1-2 0.860 | day3 0.513 | 0.5s *
+ep 15 loss 2.3661 | acc train 0.877 | held-out days1-2 0.858 | day3 0.519 | 0.5s *
+ep 16 loss 2.2800 | acc train 0.884 | held-out days1-2 0.863 | day3 0.494 | 0.4s 
+ep 17 loss 2.2481 | acc train 0.884 | held-out days1-2 0.861 | day3 0.506 | 0.5s 
+ep 18 loss 2.2128 | acc train 0.888 | held-out days1-2 0.871 | day3 0.517 | 0.4s 
+ep 19 loss 2.2013 | acc train 0.889 | held-out days1-2 0.873 | day3 0.524 | 0.5s *
+ep 20 loss 2.1125 | acc train 0.892 | held-out days1-2 0.869 | day3 0.516 | 0.4s 
+ep 21 loss 2.1800 | acc train 0.894 | held-out days1-2 0.874 | day3 0.509 | 0.4s 
+ep 22 loss 2.1711 | acc train 0.894 | held-out days1-2 0.871 | day3 0.524 | 0.4s *
+ep 23 loss 2.1860 | acc train 0.896 | held-out days1-2 0.875 | day3 0.532 | 0.4s *
+ep 24 loss 2.1480 | acc train 0.897 | held-out days1-2 0.874 | day3 0.538 | 0.4s *
+ep 25 loss 2.1228 | acc train 0.898 | held-out days1-2 0.875 | day3 0.528 | 0.4s 
+ep 26 loss 2.0824 | acc train 0.898 | held-out days1-2 0.876 | day3 0.536 | 0.4s 
+ep 27 loss 2.0760 | acc train 0.898 | held-out days1-2 0.875 | day3 0.538 | 0.4s 
+ep 28 loss 2.0754 | acc train 0.899 | held-out days1-2 0.875 | day3 0.539 | 0.4s *
+ep 29 loss 2.0924 | acc train 0.898 | held-out days1-2 0.873 | day3 0.544 | 0.4s *
+done. train time 14s, best day3_acc 0.544 (epoch 29) -> runs/embed_aug_seed0/best.pt
+variant=embed_aug kind=embed score=proto seed=0 best epoch=29
+threshold (95th pct of known scores on day-3 half A): 0.7604
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.952  0.113   0.748     0.793  0.002   0.118   0.875  0.887    0.654
+day3        0.686  0.351   0.109     0.248  0.045   0.097   0.573  0.516    0.416
+day4        0.652  0.384   0.054     0.232  0.046   0.049   0.487  0.430    0.343
+day 4, packets per decision: k=1: AUROC 0.652, unk rejected 0.049  k=5: AUROC 0.681, unk rejected 0.012  k=10: AUROC 0.686, unk rejected 0.005
+params 310,720 | inference 0.040 ms/packet
+saved to results/ (*_embed_aug_seed0.*)
+=================== softmax_aug seed 0
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=0
+model=softmax params=315,364
+ep  0 loss 3.7664 | acc train 0.341 | held-out days1-2 0.332 | day3 0.184 | 0.9s *
+ep  1 loss 2.4658 | acc train 0.673 | held-out days1-2 0.636 | day3 0.386 | 0.3s *
+ep  2 loss 1.5222 | acc train 0.813 | held-out days1-2 0.813 | day3 0.449 | 0.3s *
+ep  3 loss 0.9928 | acc train 0.867 | held-out days1-2 0.849 | day3 0.561 | 0.3s *
+ep  4 loss 0.7490 | acc train 0.881 | held-out days1-2 0.867 | day3 0.553 | 0.3s 
+ep  5 loss 0.6319 | acc train 0.880 | held-out days1-2 0.867 | day3 0.550 | 0.3s 
+ep  6 loss 0.5713 | acc train 0.892 | held-out days1-2 0.876 | day3 0.538 | 0.4s 
+ep  7 loss 0.5288 | acc train 0.891 | held-out days1-2 0.875 | day3 0.555 | 0.4s 
+ep  8 loss 0.5061 | acc train 0.889 | held-out days1-2 0.875 | day3 0.523 | 0.3s 
+ep  9 loss 0.4772 | acc train 0.906 | held-out days1-2 0.885 | day3 0.555 | 0.4s 
+ep 10 loss 0.4528 | acc train 0.902 | held-out days1-2 0.880 | day3 0.552 | 0.3s 
+ep 11 loss 0.4361 | acc train 0.904 | held-out days1-2 0.878 | day3 0.534 | 0.4s 
+ep 12 loss 0.4198 | acc train 0.912 | held-out days1-2 0.887 | day3 0.587 | 0.3s *
+ep 13 loss 0.4078 | acc train 0.912 | held-out days1-2 0.884 | day3 0.583 | 0.4s 
+ep 14 loss 0.3929 | acc train 0.915 | held-out days1-2 0.886 | day3 0.589 | 0.4s *
+ep 15 loss 0.3862 | acc train 0.917 | held-out days1-2 0.882 | day3 0.598 | 0.3s *
+ep 16 loss 0.3689 | acc train 0.914 | held-out days1-2 0.878 | day3 0.587 | 0.3s 
+ep 17 loss 0.3607 | acc train 0.919 | held-out days1-2 0.888 | day3 0.595 | 0.3s 
+ep 18 loss 0.3484 | acc train 0.923 | held-out days1-2 0.887 | day3 0.598 | 0.3s 
+ep 19 loss 0.3412 | acc train 0.922 | held-out days1-2 0.889 | day3 0.592 | 0.3s 
+ep 20 loss 0.3343 | acc train 0.924 | held-out days1-2 0.883 | day3 0.586 | 0.3s 
+ep 21 loss 0.3298 | acc train 0.923 | held-out days1-2 0.888 | day3 0.588 | 0.3s 
+ep 22 loss 0.3174 | acc train 0.926 | held-out days1-2 0.892 | day3 0.604 | 0.3s *
+ep 23 loss 0.3108 | acc train 0.926 | held-out days1-2 0.893 | day3 0.603 | 0.3s 
+ep 24 loss 0.3077 | acc train 0.928 | held-out days1-2 0.891 | day3 0.608 | 0.3s *
+ep 25 loss 0.2995 | acc train 0.928 | held-out days1-2 0.894 | day3 0.613 | 0.3s *
+ep 26 loss 0.2958 | acc train 0.929 | held-out days1-2 0.891 | day3 0.608 | 0.3s 
+ep 27 loss 0.2936 | acc train 0.929 | held-out days1-2 0.890 | day3 0.612 | 0.3s 
+ep 28 loss 0.2959 | acc train 0.929 | held-out days1-2 0.891 | day3 0.612 | 0.3s 
+ep 29 loss 0.2904 | acc train 0.929 | held-out days1-2 0.889 | day3 0.611 | 0.3s 
+done. train time 11s, best day3_acc 0.613 (epoch 25) -> runs/softmax_aug_seed0/best.pt
+variant=softmax_aug kind=softmax score=softmax seed=0 best epoch=25
+threshold (95th pct of known scores on day-3 half A): 0.8726
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.886  0.139   0.050     0.833  0.050   0.048   0.933  0.932    0.643
+day3        0.666  0.387   0.046     0.302  0.049   0.046   0.648  0.604    0.450
+day4        0.675  0.380   0.071     0.316  0.043   0.060   0.553  0.495    0.393
+day 4, packets per decision: k=1: AUROC 0.675, unk rejected 0.060  k=5: AUROC 0.709, unk rejected 0.078  k=10: AUROC 0.716, unk rejected 0.137
+params 315,364 | inference 0.042 ms/packet
+saved to results/ (*_softmax_aug_seed0.*)
+variant=softmax_aug_proto kind=softmax score=proto seed=0 best epoch=25
+threshold (95th pct of known scores on day-3 half A): 0.7586
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.889  0.150   0.076     0.761  0.045   0.059   0.925  0.934    0.643
+day3        0.642  0.391   0.060     0.255  0.047   0.057   0.621  0.580    0.436
+day4        0.658  0.380   0.083     0.230  0.051   0.084   0.542  0.491    0.389
+day 4, packets per decision: k=1: AUROC 0.658, unk rejected 0.084  k=5: AUROC 0.688, unk rejected 0.134  k=10: AUROC 0.693, unk rejected 0.112
+params 315,364 | inference 0.035 ms/packet
+saved to results/ (*_softmax_aug_proto_seed0.*)
+=================== embed_es seed 0
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=es seed=0
+model=embed params=310,720
+ep  0 loss 4.2102 | acc train 0.353 | held-out days1-2 0.318 | day3 0.189 | 1.6s *
+ep  1 loss 3.8072 | acc train 0.450 | held-out days1-2 0.422 | day3 0.252 | 0.4s *
+ep  2 loss 3.4852 | acc train 0.536 | held-out days1-2 0.493 | day3 0.273 | 0.4s *
+ep  3 loss 3.2056 | acc train 0.657 | held-out days1-2 0.604 | day3 0.333 | 0.4s *
+ep  4 loss 2.9764 | acc train 0.725 | held-out days1-2 0.678 | day3 0.380 | 0.4s *
+ep  5 loss 2.8029 | acc train 0.780 | held-out days1-2 0.724 | day3 0.375 | 0.4s *
+ep  6 loss 2.6249 | acc train 0.805 | held-out days1-2 0.742 | day3 0.403 | 0.4s *
+ep  7 loss 2.6175 | acc train 0.827 | held-out days1-2 0.770 | day3 0.401 | 0.4s *
+ep  8 loss 2.4543 | acc train 0.845 | held-out days1-2 0.780 | day3 0.434 | 0.4s *
+ep  9 loss 2.3520 | acc train 0.859 | held-out days1-2 0.807 | day3 0.440 | 0.4s *
+ep 10 loss 2.4288 | acc train 0.868 | held-out days1-2 0.811 | day3 0.462 | 0.4s *
+ep 11 loss 2.2605 | acc train 0.876 | held-out days1-2 0.831 | day3 0.466 | 0.4s *
+ep 12 loss 2.2235 | acc train 0.880 | held-out days1-2 0.822 | day3 0.486 | 0.4s 
+ep 13 loss 2.2003 | acc train 0.890 | held-out days1-2 0.839 | day3 0.484 | 0.4s *
+ep 14 loss 2.1450 | acc train 0.892 | held-out days1-2 0.842 | day3 0.481 | 0.4s *
+ep 15 loss 2.1993 | acc train 0.894 | held-out days1-2 0.837 | day3 0.502 | 0.4s 
+ep 16 loss 2.1079 | acc train 0.902 | held-out days1-2 0.842 | day3 0.502 | 0.4s 
+ep 17 loss 2.0692 | acc train 0.900 | held-out days1-2 0.845 | day3 0.499 | 0.5s *
+ep 18 loss 2.0522 | acc train 0.909 | held-out days1-2 0.856 | day3 0.505 | 0.5s *
+ep 19 loss 2.0139 | acc train 0.912 | held-out days1-2 0.859 | day3 0.519 | 0.5s *
+ep 20 loss 1.9094 | acc train 0.914 | held-out days1-2 0.858 | day3 0.527 | 0.5s 
+ep 21 loss 1.9742 | acc train 0.921 | held-out days1-2 0.858 | day3 0.529 | 0.5s 
+ep 22 loss 1.9613 | acc train 0.921 | held-out days1-2 0.859 | day3 0.530 | 0.5s 
+ep 23 loss 1.9688 | acc train 0.925 | held-out days1-2 0.862 | day3 0.535 | 0.5s *
+ep 24 loss 1.8984 | acc train 0.929 | held-out days1-2 0.856 | day3 0.533 | 0.4s 
+ep 25 loss 1.8864 | acc train 0.930 | held-out days1-2 0.856 | day3 0.534 | 0.4s 
+ep 26 loss 1.8164 | acc train 0.931 | held-out days1-2 0.859 | day3 0.539 | 0.4s 
+ep 27 loss 1.8234 | acc train 0.933 | held-out days1-2 0.857 | day3 0.539 | 0.4s 
+ep 28 loss 1.8287 | acc train 0.935 | held-out days1-2 0.858 | day3 0.536 | 0.4s 
+ep 29 loss 1.8134 | acc train 0.934 | held-out days1-2 0.857 | day3 0.537 | 0.4s 
+done. train time 15s, best es_acc 0.862 (epoch 23) -> runs/embed_es_seed0/best.pt
+variant=embed_es kind=embed score=proto seed=0 best epoch=23
+threshold (95th pct of known scores on day-3 half A): 0.7544
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.912  0.156   0.499     0.689  0.012   0.109   0.864  0.873    0.637
+day3        0.665  0.385   0.104     0.231  0.051   0.112   0.551  0.503    0.403
+day4        0.630  0.400   0.065     0.177  0.067   0.084   0.472  0.421    0.337
+day 4, packets per decision: k=1: AUROC 0.630, unk rejected 0.084  k=5: AUROC 0.657, unk rejected 0.105  k=10: AUROC 0.664, unk rejected 0.093
+params 310,720 | inference 0.035 ms/packet
+saved to results/ (*_embed_es_seed0.*)
+=================== embed_nocross seed 0
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=0
+model=embed params=310,720
+ep  0 loss 3.9076 | acc train 0.464 | held-out days1-2 0.436 | day3 0.248 | 1.2s *
+ep  1 loss 3.5996 | acc train 0.543 | held-out days1-2 0.520 | day3 0.288 | 0.4s *
+ep  2 loss 3.2826 | acc train 0.697 | held-out days1-2 0.647 | day3 0.362 | 0.4s *
+ep  3 loss 3.0968 | acc train 0.756 | held-out days1-2 0.726 | day3 0.390 | 0.4s *
+ep  4 loss 3.0139 | acc train 0.794 | held-out days1-2 0.756 | day3 0.406 | 0.4s *
+ep  5 loss 2.8989 | acc train 0.820 | held-out days1-2 0.785 | day3 0.445 | 0.4s *
+ep  6 loss 2.8318 | acc train 0.840 | held-out days1-2 0.797 | day3 0.455 | 0.4s *
+ep  7 loss 2.7843 | acc train 0.844 | held-out days1-2 0.797 | day3 0.440 | 0.4s 
+ep  8 loss 2.7126 | acc train 0.868 | held-out days1-2 0.831 | day3 0.477 | 0.4s *
+ep  9 loss 2.7007 | acc train 0.876 | held-out days1-2 0.828 | day3 0.469 | 0.4s 
+ep 10 loss 2.6523 | acc train 0.878 | held-out days1-2 0.848 | day3 0.477 | 0.4s 
+ep 11 loss 2.6054 | acc train 0.884 | held-out days1-2 0.840 | day3 0.470 | 0.4s 
+ep 12 loss 2.6025 | acc train 0.894 | held-out days1-2 0.844 | day3 0.496 | 0.5s *
+ep 13 loss 2.5360 | acc train 0.898 | held-out days1-2 0.843 | day3 0.518 | 0.5s *
+ep 14 loss 2.5261 | acc train 0.900 | held-out days1-2 0.854 | day3 0.519 | 0.5s *
+ep 15 loss 2.5094 | acc train 0.904 | held-out days1-2 0.858 | day3 0.518 | 0.4s 
+ep 16 loss 2.4905 | acc train 0.908 | held-out days1-2 0.858 | day3 0.514 | 0.5s 
+ep 17 loss 2.4696 | acc train 0.913 | held-out days1-2 0.862 | day3 0.525 | 0.5s *
+ep 18 loss 2.4535 | acc train 0.918 | held-out days1-2 0.859 | day3 0.504 | 0.4s 
+ep 19 loss 2.4240 | acc train 0.921 | held-out days1-2 0.866 | day3 0.522 | 0.4s 
+ep 20 loss 2.3788 | acc train 0.920 | held-out days1-2 0.866 | day3 0.524 | 0.4s 
+ep 21 loss 2.3826 | acc train 0.924 | held-out days1-2 0.866 | day3 0.519 | 0.4s 
+ep 22 loss 2.3801 | acc train 0.931 | held-out days1-2 0.874 | day3 0.531 | 0.4s *
+ep 23 loss 2.3134 | acc train 0.929 | held-out days1-2 0.862 | day3 0.528 | 0.4s 
+ep 24 loss 2.3322 | acc train 0.936 | held-out days1-2 0.872 | day3 0.529 | 0.4s 
+ep 25 loss 2.3019 | acc train 0.941 | held-out days1-2 0.877 | day3 0.529 | 0.4s 
+ep 26 loss 2.2970 | acc train 0.939 | held-out days1-2 0.868 | day3 0.534 | 0.4s *
+ep 27 loss 2.2980 | acc train 0.940 | held-out days1-2 0.873 | day3 0.532 | 0.4s 
+ep 28 loss 2.2867 | acc train 0.941 | held-out days1-2 0.872 | day3 0.535 | 0.4s *
+ep 29 loss 2.2845 | acc train 0.940 | held-out days1-2 0.873 | day3 0.528 | 0.4s 
+done. train time 14s, best day3_acc 0.535 (epoch 28) -> runs/embed_nocross_seed0/best.pt
+variant=embed_nocross kind=embed score=proto seed=0 best epoch=28
+threshold (95th pct of known scores on day-3 half A): 0.7211
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.926  0.143   0.523     0.749  0.016   0.151   0.882  0.887    0.659
+day3        0.692  0.371   0.143     0.251  0.052   0.143   0.559  0.499    0.418
+day4        0.642  0.404   0.072     0.221  0.076   0.111   0.472  0.416    0.342
+day 4, packets per decision: k=1: AUROC 0.642, unk rejected 0.111  k=5: AUROC 0.673, unk rejected 0.117  k=10: AUROC 0.680, unk rejected 0.083
+params 310,720 | inference 0.044 ms/packet
+saved to results/ (*_embed_nocross_seed0.*)
+=================== embed_triplet seed 0
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=0
+model=embed params=310,720
+ep  0 loss 0.2583 | acc train 0.444 | held-out days1-2 0.372 | day3 0.212 | 1.3s *
+ep  1 loss 0.2102 | acc train 0.558 | held-out days1-2 0.466 | day3 0.278 | 0.4s *
+ep  2 loss 0.2060 | acc train 0.620 | held-out days1-2 0.495 | day3 0.302 | 0.4s *
+ep  3 loss 0.2042 | acc train 0.667 | held-out days1-2 0.564 | day3 0.336 | 0.4s *
+ep  4 loss 0.2033 | acc train 0.701 | held-out days1-2 0.572 | day3 0.345 | 0.4s *
+ep  5 loss 0.2026 | acc train 0.729 | held-out days1-2 0.621 | day3 0.361 | 0.4s *
+ep  6 loss 0.2021 | acc train 0.763 | held-out days1-2 0.642 | day3 0.388 | 0.5s *
+ep  7 loss 0.2018 | acc train 0.778 | held-out days1-2 0.654 | day3 0.398 | 0.5s *
+ep  8 loss 0.2014 | acc train 0.797 | held-out days1-2 0.669 | day3 0.411 | 0.5s *
+ep  9 loss 0.2011 | acc train 0.807 | held-out days1-2 0.682 | day3 0.430 | 0.5s *
+ep 10 loss 0.2011 | acc train 0.824 | held-out days1-2 0.707 | day3 0.431 | 0.5s *
+ep 11 loss 0.2007 | acc train 0.832 | held-out days1-2 0.701 | day3 0.433 | 0.5s *
+ep 12 loss 0.2004 | acc train 0.846 | held-out days1-2 0.734 | day3 0.469 | 0.5s *
+ep 13 loss 0.2002 | acc train 0.835 | held-out days1-2 0.731 | day3 0.458 | 0.4s 
+ep 14 loss 0.2001 | acc train 0.856 | held-out days1-2 0.741 | day3 0.469 | 0.4s 
+ep 15 loss 0.2001 | acc train 0.873 | held-out days1-2 0.748 | day3 0.482 | 0.4s *
+ep 16 loss 0.1996 | acc train 0.875 | held-out days1-2 0.765 | day3 0.480 | 0.4s 
+ep 17 loss 0.1992 | acc train 0.873 | held-out days1-2 0.763 | day3 0.489 | 0.4s *
+ep 18 loss 0.1988 | acc train 0.874 | held-out days1-2 0.766 | day3 0.487 | 0.4s 
+ep 19 loss 0.1981 | acc train 0.886 | held-out days1-2 0.778 | day3 0.478 | 0.4s 
+ep 20 loss 0.1971 | acc train 0.883 | held-out days1-2 0.778 | day3 0.484 | 0.4s 
+ep 21 loss 0.1966 | acc train 0.890 | held-out days1-2 0.794 | day3 0.506 | 0.4s *
+ep 22 loss 0.1953 | acc train 0.882 | held-out days1-2 0.791 | day3 0.503 | 0.4s 
+ep 23 loss 0.1941 | acc train 0.894 | held-out days1-2 0.796 | day3 0.508 | 0.5s *
+ep 24 loss 0.1927 | acc train 0.899 | held-out days1-2 0.799 | day3 0.512 | 0.4s *
+ep 25 loss 0.1900 | acc train 0.904 | held-out days1-2 0.804 | day3 0.512 | 0.4s 
+ep 26 loss 0.1870 | acc train 0.906 | held-out days1-2 0.814 | day3 0.514 | 0.4s *
+ep 27 loss 0.1850 | acc train 0.910 | held-out days1-2 0.815 | day3 0.517 | 0.4s *
+ep 28 loss 0.1844 | acc train 0.911 | held-out days1-2 0.810 | day3 0.520 | 0.4s *
+ep 29 loss 0.1841 | acc train 0.911 | held-out days1-2 0.813 | day3 0.518 | 0.5s 
+done. train time 14s, best day3_acc 0.520 (epoch 28) -> runs/embed_triplet_seed0/best.pt
+variant=embed_triplet kind=embed score=proto seed=0 best epoch=28
+threshold (95th pct of known scores on day-3 half A): 0.0544
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.857  0.216   0.380     0.485  0.003   0.102   0.794  0.808    0.591
+day3        0.628  0.411   0.090     0.162  0.052   0.094   0.531  0.504    0.384
+day4        0.586  0.440   0.047     0.124  0.078   0.091   0.465  0.440    0.330
+day 4, packets per decision: k=1: AUROC 0.586, unk rejected 0.091  k=5: AUROC 0.600, unk rejected 0.105  k=10: AUROC 0.606, unk rejected 0.102
+params 310,720 | inference 0.034 ms/packet
+saved to results/ (*_embed_triplet_seed0.*)
+=================== embed seed 1
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=1
+model=embed params=310,720
+ep  0 loss 4.2145 | acc train 0.353 | held-out days1-2 0.329 | day3 0.178 | 1.6s *
+ep  1 loss 3.8352 | acc train 0.462 | held-out days1-2 0.426 | day3 0.250 | 0.4s *
+ep  2 loss 3.3119 | acc train 0.597 | held-out days1-2 0.561 | day3 0.310 | 0.5s *
+ep  3 loss 3.1944 | acc train 0.671 | held-out days1-2 0.626 | day3 0.332 | 0.5s *
+ep  4 loss 2.9655 | acc train 0.733 | held-out days1-2 0.676 | day3 0.342 | 0.4s *
+ep  5 loss 2.6804 | acc train 0.772 | held-out days1-2 0.702 | day3 0.379 | 0.4s *
+ep  6 loss 2.6181 | acc train 0.823 | held-out days1-2 0.758 | day3 0.424 | 0.4s *
+ep  7 loss 2.5282 | acc train 0.837 | held-out days1-2 0.770 | day3 0.421 | 0.4s 
+ep  8 loss 2.4137 | acc train 0.847 | held-out days1-2 0.773 | day3 0.422 | 0.4s 
+ep  9 loss 2.3562 | acc train 0.865 | held-out days1-2 0.804 | day3 0.456 | 0.4s *
+ep 10 loss 2.3143 | acc train 0.876 | held-out days1-2 0.811 | day3 0.452 | 0.4s 
+ep 11 loss 2.2480 | acc train 0.882 | held-out days1-2 0.809 | day3 0.465 | 0.4s *
+ep 12 loss 2.1820 | acc train 0.892 | held-out days1-2 0.831 | day3 0.472 | 0.4s *
+ep 13 loss 2.2019 | acc train 0.897 | held-out days1-2 0.837 | day3 0.452 | 0.4s 
+ep 14 loss 2.1305 | acc train 0.902 | held-out days1-2 0.832 | day3 0.475 | 0.4s *
+ep 15 loss 2.0929 | acc train 0.909 | held-out days1-2 0.840 | day3 0.482 | 0.4s *
+ep 16 loss 2.0855 | acc train 0.909 | held-out days1-2 0.847 | day3 0.466 | 0.4s 
+ep 17 loss 2.0359 | acc train 0.913 | held-out days1-2 0.833 | day3 0.479 | 0.4s 
+ep 18 loss 2.0432 | acc train 0.920 | held-out days1-2 0.849 | day3 0.468 | 0.4s 
+ep 19 loss 1.9364 | acc train 0.926 | held-out days1-2 0.852 | day3 0.485 | 0.4s *
+ep 20 loss 1.8682 | acc train 0.929 | held-out days1-2 0.860 | day3 0.492 | 0.5s *
+ep 21 loss 1.8836 | acc train 0.933 | held-out days1-2 0.852 | day3 0.480 | 0.5s 
+ep 22 loss 1.8564 | acc train 0.934 | held-out days1-2 0.853 | day3 0.484 | 0.5s 
+ep 23 loss 1.8217 | acc train 0.939 | held-out days1-2 0.853 | day3 0.489 | 0.5s 
+ep 24 loss 1.8125 | acc train 0.943 | held-out days1-2 0.862 | day3 0.490 | 0.5s 
+ep 25 loss 1.8137 | acc train 0.945 | held-out days1-2 0.857 | day3 0.492 | 0.5s 
+ep 26 loss 1.7924 | acc train 0.947 | held-out days1-2 0.852 | day3 0.495 | 0.4s *
+ep 27 loss 1.7917 | acc train 0.947 | held-out days1-2 0.861 | day3 0.495 | 0.4s *
+ep 28 loss 1.7740 | acc train 0.949 | held-out days1-2 0.857 | day3 0.492 | 0.4s 
+ep 29 loss 1.7470 | acc train 0.949 | held-out days1-2 0.858 | day3 0.491 | 0.4s 
+done. train time 14s, best day3_acc 0.495 (epoch 27) -> runs/embed_seed1/best.pt
+variant=embed kind=embed score=proto seed=1 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.7981
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.905  0.167   0.476     0.688  0.013   0.104   0.866  0.875    0.636
+day3        0.674  0.372   0.078     0.236  0.046   0.074   0.518  0.461    0.372
+day4        0.647  0.389   0.093     0.164  0.059   0.111   0.479  0.424    0.352
+day 4, packets per decision: k=1: AUROC 0.647, unk rejected 0.111  k=5: AUROC 0.688, unk rejected 0.154  k=10: AUROC 0.695, unk rejected 0.190
+params 310,720 | inference 0.035 ms/packet
+saved to results/ (*_embed_seed1.*)
+=================== softmax seed 1
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=1
+model=softmax params=315,364
+ep  0 loss 3.7155 | acc train 0.411 | held-out days1-2 0.378 | day3 0.220 | 0.9s *
+ep  1 loss 2.3480 | acc train 0.708 | held-out days1-2 0.651 | day3 0.367 | 0.3s *
+ep  2 loss 1.4316 | acc train 0.807 | held-out days1-2 0.756 | day3 0.432 | 0.3s *
+ep  3 loss 0.9337 | acc train 0.860 | held-out days1-2 0.806 | day3 0.462 | 0.3s *
+ep  4 loss 0.6969 | acc train 0.864 | held-out days1-2 0.809 | day3 0.479 | 0.3s *
+ep  5 loss 0.5736 | acc train 0.872 | held-out days1-2 0.806 | day3 0.466 | 0.3s 
+ep  6 loss 0.5009 | acc train 0.901 | held-out days1-2 0.842 | day3 0.519 | 0.3s *
+ep  7 loss 0.4525 | acc train 0.919 | held-out days1-2 0.857 | day3 0.498 | 0.3s 
+ep  8 loss 0.4077 | acc train 0.915 | held-out days1-2 0.837 | day3 0.515 | 0.3s 
+ep  9 loss 0.3876 | acc train 0.879 | held-out days1-2 0.782 | day3 0.426 | 0.3s 
+ep 10 loss 0.3656 | acc train 0.923 | held-out days1-2 0.850 | day3 0.499 | 0.3s 
+ep 11 loss 0.3300 | acc train 0.936 | held-out days1-2 0.871 | day3 0.541 | 0.3s *
+ep 12 loss 0.3121 | acc train 0.938 | held-out days1-2 0.854 | day3 0.507 | 0.3s 
+ep 13 loss 0.2887 | acc train 0.939 | held-out days1-2 0.856 | day3 0.530 | 0.3s 
+ep 14 loss 0.2718 | acc train 0.944 | held-out days1-2 0.862 | day3 0.530 | 0.3s 
+ep 15 loss 0.2538 | acc train 0.948 | held-out days1-2 0.869 | day3 0.531 | 0.3s 
+ep 16 loss 0.2386 | acc train 0.951 | held-out days1-2 0.865 | day3 0.535 | 0.3s 
+ep 17 loss 0.2193 | acc train 0.952 | held-out days1-2 0.852 | day3 0.528 | 0.3s 
+ep 18 loss 0.2015 | acc train 0.955 | held-out days1-2 0.873 | day3 0.531 | 0.3s 
+ep 19 loss 0.1869 | acc train 0.963 | held-out days1-2 0.870 | day3 0.553 | 0.4s *
+ep 20 loss 0.1711 | acc train 0.968 | held-out days1-2 0.867 | day3 0.553 | 0.4s 
+ep 21 loss 0.1542 | acc train 0.970 | held-out days1-2 0.874 | day3 0.559 | 0.4s *
+ep 22 loss 0.1403 | acc train 0.975 | held-out days1-2 0.868 | day3 0.560 | 0.4s *
+ep 23 loss 0.1280 | acc train 0.973 | held-out days1-2 0.877 | day3 0.564 | 0.3s *
+ep 24 loss 0.1199 | acc train 0.982 | held-out days1-2 0.875 | day3 0.565 | 0.3s *
+ep 25 loss 0.1090 | acc train 0.982 | held-out days1-2 0.876 | day3 0.564 | 0.3s 
+ep 26 loss 0.1021 | acc train 0.982 | held-out days1-2 0.874 | day3 0.571 | 0.4s *
+ep 27 loss 0.0974 | acc train 0.984 | held-out days1-2 0.874 | day3 0.569 | 0.4s 
+ep 28 loss 0.0931 | acc train 0.986 | held-out days1-2 0.875 | day3 0.568 | 0.3s 
+ep 29 loss 0.0911 | acc train 0.986 | held-out days1-2 0.874 | day3 0.570 | 0.3s 
+done. train time 11s, best day3_acc 0.571 (epoch 26) -> runs/softmax_seed1/best.pt
+variant=softmax kind=softmax score=softmax seed=1 best epoch=26
+threshold (95th pct of known scores on day-3 half A): 0.8328
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.891  0.169   0.179     0.774  0.021   0.043   0.892  0.896    0.632
+day3        0.673  0.376   0.069     0.291  0.041   0.057   0.597  0.538    0.423
+day4        0.675  0.386   0.086     0.327  0.037   0.070   0.528  0.472    0.381
+day 4, packets per decision: k=1: AUROC 0.675, unk rejected 0.070  k=5: AUROC 0.714, unk rejected 0.066  k=10: AUROC 0.721, unk rejected 0.044
+params 315,364 | inference 0.033 ms/packet
+saved to results/ (*_softmax_seed1.*)
+variant=softmax_proto kind=softmax score=proto seed=1 best epoch=26
+threshold (95th pct of known scores on day-3 half A): 0.6833
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.931  0.138   0.623     0.760  0.007   0.070   0.880  0.896    0.639
+day3        0.697  0.349   0.077     0.323  0.050   0.075   0.597  0.540    0.424
+day4        0.664  0.387   0.099     0.233  0.030   0.058   0.523  0.473    0.376
+day 4, packets per decision: k=1: AUROC 0.664, unk rejected 0.058  k=5: AUROC 0.697, unk rejected 0.027  k=10: AUROC 0.704, unk rejected 0.015
+params 315,364 | inference 0.044 ms/packet
+saved to results/ (*_softmax_proto_seed1.*)
+=================== embed_aug seed 1
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=1
+model=embed params=310,720
+ep  0 loss 4.2915 | acc train 0.339 | held-out days1-2 0.321 | day3 0.167 | 1.3s *
+ep  1 loss 4.0000 | acc train 0.441 | held-out days1-2 0.409 | day3 0.232 | 0.4s *
+ep  2 loss 3.5447 | acc train 0.498 | held-out days1-2 0.480 | day3 0.265 | 0.4s *
+ep  3 loss 3.4277 | acc train 0.645 | held-out days1-2 0.602 | day3 0.313 | 0.4s *
+ep  4 loss 3.2248 | acc train 0.670 | held-out days1-2 0.646 | day3 0.334 | 0.4s *
+ep  5 loss 2.9030 | acc train 0.730 | held-out days1-2 0.705 | day3 0.352 | 0.4s *
+ep  6 loss 2.7931 | acc train 0.772 | held-out days1-2 0.749 | day3 0.374 | 0.5s *
+ep  7 loss 2.6860 | acc train 0.800 | held-out days1-2 0.784 | day3 0.387 | 0.5s *
+ep  8 loss 2.6149 | acc train 0.826 | held-out days1-2 0.815 | day3 0.403 | 0.5s *
+ep  9 loss 2.5368 | acc train 0.840 | held-out days1-2 0.818 | day3 0.446 | 0.5s *
+ep 10 loss 2.4859 | acc train 0.857 | held-out days1-2 0.842 | day3 0.453 | 0.5s *
+ep 11 loss 2.3953 | acc train 0.851 | held-out days1-2 0.837 | day3 0.441 | 0.5s 
+ep 12 loss 2.3317 | acc train 0.868 | held-out days1-2 0.854 | day3 0.472 | 0.4s *
+ep 13 loss 2.3521 | acc train 0.876 | held-out days1-2 0.859 | day3 0.479 | 0.4s *
+ep 14 loss 2.3047 | acc train 0.872 | held-out days1-2 0.862 | day3 0.489 | 0.4s *
+ep 15 loss 2.2880 | acc train 0.884 | held-out days1-2 0.869 | day3 0.496 | 0.4s *
+ep 16 loss 2.2745 | acc train 0.877 | held-out days1-2 0.867 | day3 0.502 | 0.4s *
+ep 17 loss 2.2713 | acc train 0.880 | held-out days1-2 0.869 | day3 0.504 | 0.4s *
+ep 18 loss 2.3018 | acc train 0.885 | held-out days1-2 0.874 | day3 0.485 | 0.4s 
+ep 19 loss 2.1884 | acc train 0.886 | held-out days1-2 0.873 | day3 0.500 | 0.4s 
+ep 20 loss 2.1324 | acc train 0.890 | held-out days1-2 0.881 | day3 0.512 | 0.4s *
+ep 21 loss 2.1368 | acc train 0.889 | held-out days1-2 0.876 | day3 0.510 | 0.4s 
+ep 22 loss 2.1095 | acc train 0.892 | held-out days1-2 0.876 | day3 0.522 | 0.4s *
+ep 23 loss 2.1159 | acc train 0.891 | held-out days1-2 0.880 | day3 0.513 | 0.4s 
+ep 24 loss 2.1472 | acc train 0.892 | held-out days1-2 0.877 | day3 0.518 | 0.4s 
+ep 25 loss 2.1408 | acc train 0.893 | held-out days1-2 0.879 | day3 0.528 | 0.4s *
+ep 26 loss 2.1311 | acc train 0.892 | held-out days1-2 0.880 | day3 0.529 | 0.4s *
+ep 27 loss 2.0993 | acc train 0.892 | held-out days1-2 0.880 | day3 0.532 | 0.4s *
+ep 28 loss 2.1266 | acc train 0.894 | held-out days1-2 0.882 | day3 0.524 | 0.5s 
+ep 29 loss 2.0581 | acc train 0.894 | held-out days1-2 0.883 | day3 0.524 | 0.5s 
+done. train time 14s, best day3_acc 0.532 (epoch 27) -> runs/embed_aug_seed1/best.pt
+variant=embed_aug kind=embed score=proto seed=1 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.7206
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.948  0.109   0.685     0.814  0.006   0.135   0.874  0.888    0.655
+day3        0.752  0.322   0.195     0.332  0.046   0.182   0.553  0.497    0.428
+day4        0.673  0.382   0.118     0.243  0.067   0.149   0.520  0.455    0.387
+day 4, packets per decision: k=1: AUROC 0.673, unk rejected 0.149  k=5: AUROC 0.700, unk rejected 0.154  k=10: AUROC 0.705, unk rejected 0.137
+params 310,720 | inference 0.035 ms/packet
+saved to results/ (*_embed_aug_seed1.*)
+=================== softmax_aug seed 1
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=1
+model=softmax params=315,364
+ep  0 loss 3.7700 | acc train 0.386 | held-out days1-2 0.379 | day3 0.214 | 1.0s *
+ep  1 loss 2.4591 | acc train 0.664 | held-out days1-2 0.642 | day3 0.376 | 0.4s *
+ep  2 loss 1.5302 | acc train 0.801 | held-out days1-2 0.781 | day3 0.430 | 0.4s *
+ep  3 loss 1.0117 | acc train 0.834 | held-out days1-2 0.815 | day3 0.464 | 0.4s *
+ep  4 loss 0.7559 | acc train 0.877 | held-out days1-2 0.859 | day3 0.520 | 0.4s *
+ep  5 loss 0.6455 | acc train 0.855 | held-out days1-2 0.825 | day3 0.452 | 0.4s 
+ep  6 loss 0.5761 | acc train 0.884 | held-out days1-2 0.851 | day3 0.498 | 0.4s 
+ep  7 loss 0.5272 | acc train 0.891 | held-out days1-2 0.869 | day3 0.511 | 0.4s 
+ep  8 loss 0.5024 | acc train 0.898 | held-out days1-2 0.866 | day3 0.554 | 0.4s *
+ep  9 loss 0.4741 | acc train 0.895 | held-out days1-2 0.875 | day3 0.504 | 0.4s 
+ep 10 loss 0.4618 | acc train 0.896 | held-out days1-2 0.865 | day3 0.538 | 0.4s 
+ep 11 loss 0.4339 | acc train 0.898 | held-out days1-2 0.863 | day3 0.542 | 0.4s 
+ep 12 loss 0.4227 | acc train 0.908 | held-out days1-2 0.880 | day3 0.537 | 0.3s 
+ep 13 loss 0.4057 | acc train 0.910 | held-out days1-2 0.884 | day3 0.529 | 0.3s 
+ep 14 loss 0.3944 | acc train 0.908 | held-out days1-2 0.881 | day3 0.554 | 0.3s 
+ep 15 loss 0.3877 | acc train 0.917 | held-out days1-2 0.883 | day3 0.527 | 0.3s 
+ep 16 loss 0.3770 | acc train 0.915 | held-out days1-2 0.883 | day3 0.550 | 0.3s 
+ep 17 loss 0.3630 | acc train 0.916 | held-out days1-2 0.882 | day3 0.552 | 0.4s 
+ep 18 loss 0.3541 | acc train 0.921 | held-out days1-2 0.890 | day3 0.551 | 0.3s 
+early stop: no improvement for 10 epochs
+done. train time 7s, best day3_acc 0.554 (epoch 8) -> runs/softmax_aug_seed1/best.pt
+variant=softmax_aug kind=softmax score=softmax seed=1 best epoch=8
+threshold (95th pct of known scores on day-3 half A): 0.8787
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.875  0.161   0.074     0.787  0.030   0.050   0.899  0.911    0.633
+day3        0.673  0.370   0.035     0.332  0.043   0.027   0.577  0.515    0.399
+day4        0.678  0.375   0.058     0.329  0.045   0.050   0.516  0.457    0.364
+day 4, packets per decision: k=1: AUROC 0.678, unk rejected 0.050  k=5: AUROC 0.711, unk rejected 0.090  k=10: AUROC 0.715, unk rejected 0.161
+params 315,364 | inference 0.033 ms/packet
+saved to results/ (*_softmax_aug_seed1.*)
+variant=softmax_aug_proto kind=softmax score=proto seed=1 best epoch=8
+threshold (95th pct of known scores on day-3 half A): 0.7051
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.878  0.156   0.437     0.303  0.030   0.063   0.894  0.906    0.634
+day3        0.682  0.360   0.081     0.178  0.038   0.063   0.555  0.491    0.397
+day4        0.621  0.405   0.077     0.052  0.034   0.043   0.507  0.455    0.360
+day 4, packets per decision: k=1: AUROC 0.621, unk rejected 0.043  k=5: AUROC 0.636, unk rejected 0.054  k=10: AUROC 0.640, unk rejected 0.059
+params 315,364 | inference 0.034 ms/packet
+saved to results/ (*_softmax_aug_proto_seed1.*)
+=================== embed_es seed 1
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=es seed=1
+model=embed params=310,720
+ep  0 loss 4.2147 | acc train 0.354 | held-out days1-2 0.328 | day3 0.181 | 1.3s *
+ep  1 loss 3.8324 | acc train 0.471 | held-out days1-2 0.419 | day3 0.257 | 0.5s *
+ep  2 loss 3.3087 | acc train 0.597 | held-out days1-2 0.564 | day3 0.308 | 0.5s *
+ep  3 loss 3.2005 | acc train 0.666 | held-out days1-2 0.614 | day3 0.330 | 0.5s *
+ep  4 loss 2.9713 | acc train 0.723 | held-out days1-2 0.647 | day3 0.344 | 0.5s *
+ep  5 loss 2.6789 | acc train 0.779 | held-out days1-2 0.715 | day3 0.399 | 0.5s *
+ep  6 loss 2.6212 | acc train 0.819 | held-out days1-2 0.744 | day3 0.413 | 0.4s *
+ep  7 loss 2.5281 | acc train 0.835 | held-out days1-2 0.756 | day3 0.421 | 0.4s *
+ep  8 loss 2.4144 | acc train 0.847 | held-out days1-2 0.784 | day3 0.430 | 0.4s *
+ep  9 loss 2.3530 | acc train 0.864 | held-out days1-2 0.804 | day3 0.461 | 0.4s *
+ep 10 loss 2.3055 | acc train 0.873 | held-out days1-2 0.809 | day3 0.457 | 0.4s *
+ep 11 loss 2.2478 | acc train 0.884 | held-out days1-2 0.825 | day3 0.461 | 0.4s *
+ep 12 loss 2.1767 | acc train 0.892 | held-out days1-2 0.821 | day3 0.474 | 0.4s 
+ep 13 loss 2.1990 | acc train 0.897 | held-out days1-2 0.842 | day3 0.456 | 0.4s *
+ep 14 loss 2.1282 | acc train 0.902 | held-out days1-2 0.833 | day3 0.484 | 0.4s 
+ep 15 loss 2.0894 | acc train 0.907 | held-out days1-2 0.839 | day3 0.480 | 0.4s 
+ep 16 loss 2.0796 | acc train 0.910 | held-out days1-2 0.852 | day3 0.469 | 0.4s *
+ep 17 loss 2.0365 | acc train 0.914 | held-out days1-2 0.836 | day3 0.469 | 0.5s 
+ep 18 loss 2.0429 | acc train 0.922 | held-out days1-2 0.858 | day3 0.475 | 0.4s *
+ep 19 loss 1.9309 | acc train 0.924 | held-out days1-2 0.853 | day3 0.483 | 0.4s 
+ep 20 loss 1.8646 | acc train 0.929 | held-out days1-2 0.860 | day3 0.490 | 0.4s *
+ep 21 loss 1.8804 | acc train 0.932 | held-out days1-2 0.844 | day3 0.478 | 0.4s 
+ep 22 loss 1.8502 | acc train 0.934 | held-out days1-2 0.843 | day3 0.478 | 0.5s 
+ep 23 loss 1.8172 | acc train 0.940 | held-out days1-2 0.852 | day3 0.488 | 0.5s 
+ep 24 loss 1.8104 | acc train 0.943 | held-out days1-2 0.851 | day3 0.489 | 0.5s 
+ep 25 loss 1.8033 | acc train 0.944 | held-out days1-2 0.853 | day3 0.488 | 0.5s 
+ep 26 loss 1.7845 | acc train 0.947 | held-out days1-2 0.848 | day3 0.492 | 0.5s 
+ep 27 loss 1.7854 | acc train 0.946 | held-out days1-2 0.848 | day3 0.494 | 0.5s 
+ep 28 loss 1.7706 | acc train 0.948 | held-out days1-2 0.848 | day3 0.486 | 0.4s 
+ep 29 loss 1.7388 | acc train 0.949 | held-out days1-2 0.851 | day3 0.487 | 0.4s 
+done. train time 15s, best es_acc 0.860 (epoch 20) -> runs/embed_es_seed1/best.pt
+variant=embed_es kind=embed score=proto seed=1 best epoch=20
+threshold (95th pct of known scores on day-3 half A): 0.7341
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.902  0.178   0.473     0.664  0.009   0.132   0.862  0.873    0.645
+day3        0.696  0.360   0.124     0.220  0.050   0.124   0.508  0.454    0.378
+day4        0.654  0.386   0.088     0.189  0.083   0.160   0.470  0.409    0.352
+day 4, packets per decision: k=1: AUROC 0.654, unk rejected 0.160  k=5: AUROC 0.695, unk rejected 0.229  k=10: AUROC 0.703, unk rejected 0.205
+params 310,720 | inference 0.036 ms/packet
+saved to results/ (*_embed_es_seed1.*)
+=================== embed_nocross seed 1
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=1
+model=embed params=310,720
+ep  0 loss 3.9567 | acc train 0.447 | held-out days1-2 0.393 | day3 0.207 | 1.6s *
+ep  1 loss 3.5510 | acc train 0.540 | held-out days1-2 0.499 | day3 0.264 | 0.4s *
+ep  2 loss 3.3191 | acc train 0.671 | held-out days1-2 0.635 | day3 0.326 | 0.4s *
+ep  3 loss 3.1741 | acc train 0.703 | held-out days1-2 0.637 | day3 0.331 | 0.4s *
+ep  4 loss 3.0351 | acc train 0.773 | held-out days1-2 0.710 | day3 0.351 | 0.4s *
+ep  5 loss 2.9505 | acc train 0.789 | held-out days1-2 0.717 | day3 0.366 | 0.4s *
+ep  6 loss 2.8661 | acc train 0.822 | held-out days1-2 0.751 | day3 0.380 | 0.4s *
+ep  7 loss 2.8257 | acc train 0.850 | held-out days1-2 0.796 | day3 0.400 | 0.4s *
+ep  8 loss 2.7245 | acc train 0.871 | held-out days1-2 0.805 | day3 0.399 | 0.4s 
+ep  9 loss 2.7303 | acc train 0.868 | held-out days1-2 0.812 | day3 0.405 | 0.4s *
+ep 10 loss 2.6614 | acc train 0.879 | held-out days1-2 0.817 | day3 0.405 | 0.4s *
+ep 11 loss 2.6317 | acc train 0.881 | held-out days1-2 0.823 | day3 0.428 | 0.4s *
+ep 12 loss 2.6151 | acc train 0.889 | held-out days1-2 0.822 | day3 0.423 | 0.4s 
+ep 13 loss 2.6207 | acc train 0.900 | held-out days1-2 0.830 | day3 0.435 | 0.4s *
+ep 14 loss 2.5468 | acc train 0.893 | held-out days1-2 0.825 | day3 0.420 | 0.4s 
+ep 15 loss 2.5008 | acc train 0.903 | held-out days1-2 0.832 | day3 0.443 | 0.4s *
+ep 16 loss 2.5016 | acc train 0.910 | held-out days1-2 0.849 | day3 0.442 | 0.4s 
+ep 17 loss 2.4592 | acc train 0.916 | held-out days1-2 0.834 | day3 0.452 | 0.5s *
+ep 18 loss 2.4420 | acc train 0.917 | held-out days1-2 0.845 | day3 0.455 | 0.5s *
+ep 19 loss 2.4109 | acc train 0.928 | held-out days1-2 0.854 | day3 0.460 | 0.5s *
+ep 20 loss 2.3579 | acc train 0.926 | held-out days1-2 0.855 | day3 0.448 | 0.5s 
+ep 21 loss 2.3909 | acc train 0.925 | held-out days1-2 0.845 | day3 0.456 | 0.5s 
+ep 22 loss 2.3549 | acc train 0.933 | held-out days1-2 0.845 | day3 0.458 | 0.5s 
+ep 23 loss 2.3529 | acc train 0.935 | held-out days1-2 0.850 | day3 0.466 | 0.4s *
+ep 24 loss 2.3394 | acc train 0.939 | held-out days1-2 0.846 | day3 0.458 | 0.4s 
+ep 25 loss 2.3021 | acc train 0.940 | held-out days1-2 0.847 | day3 0.464 | 0.4s 
+ep 26 loss 2.2763 | acc train 0.942 | held-out days1-2 0.845 | day3 0.462 | 0.4s 
+ep 27 loss 2.2942 | acc train 0.943 | held-out days1-2 0.846 | day3 0.468 | 0.4s *
+ep 28 loss 2.3001 | acc train 0.944 | held-out days1-2 0.847 | day3 0.468 | 0.4s 
+ep 29 loss 2.2725 | acc train 0.944 | held-out days1-2 0.843 | day3 0.465 | 0.4s 
+done. train time 14s, best day3_acc 0.468 (epoch 27) -> runs/embed_nocross_seed1/best.pt
+variant=embed_nocross kind=embed score=proto seed=1 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.6961
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.916  0.157   0.562     0.707  0.013   0.157   0.869  0.878    0.654
+day3        0.714  0.356   0.185     0.276  0.046   0.169   0.482  0.422    0.376
+day4        0.677  0.377   0.130     0.208  0.067   0.175   0.470  0.412    0.361
+day 4, packets per decision: k=1: AUROC 0.677, unk rejected 0.175  k=5: AUROC 0.725, unk rejected 0.229  k=10: AUROC 0.733, unk rejected 0.259
+params 310,720 | inference 0.035 ms/packet
+saved to results/ (*_embed_nocross_seed1.*)
+=================== embed_triplet seed 1
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=1
+model=embed params=310,720
+ep  0 loss 0.2617 | acc train 0.460 | held-out days1-2 0.380 | day3 0.242 | 1.3s *
+ep  1 loss 0.2103 | acc train 0.565 | held-out days1-2 0.478 | day3 0.287 | 0.4s *
+ep  2 loss 0.2061 | acc train 0.624 | held-out days1-2 0.528 | day3 0.332 | 0.4s *
+ep  3 loss 0.2046 | acc train 0.651 | held-out days1-2 0.541 | day3 0.350 | 0.4s *
+ep  4 loss 0.2034 | acc train 0.682 | held-out days1-2 0.568 | day3 0.380 | 0.4s *
+ep  5 loss 0.2026 | acc train 0.720 | held-out days1-2 0.590 | day3 0.402 | 0.4s *
+ep  6 loss 0.2021 | acc train 0.753 | held-out days1-2 0.630 | day3 0.406 | 0.4s *
+ep  7 loss 0.2018 | acc train 0.765 | held-out days1-2 0.622 | day3 0.421 | 0.4s *
+ep  8 loss 0.2015 | acc train 0.779 | held-out days1-2 0.637 | day3 0.430 | 0.4s *
+ep  9 loss 0.2012 | acc train 0.792 | held-out days1-2 0.662 | day3 0.430 | 0.4s 
+ep 10 loss 0.2008 | acc train 0.802 | held-out days1-2 0.672 | day3 0.429 | 0.5s 
+ep 11 loss 0.2007 | acc train 0.821 | held-out days1-2 0.678 | day3 0.440 | 0.5s *
+ep 12 loss 0.2004 | acc train 0.827 | held-out days1-2 0.697 | day3 0.448 | 0.5s *
+ep 13 loss 0.2004 | acc train 0.836 | held-out days1-2 0.710 | day3 0.457 | 0.5s *
+ep 14 loss 0.2000 | acc train 0.852 | held-out days1-2 0.725 | day3 0.476 | 0.5s *
+ep 15 loss 0.1994 | acc train 0.856 | held-out days1-2 0.727 | day3 0.468 | 0.5s 
+ep 16 loss 0.1996 | acc train 0.866 | held-out days1-2 0.727 | day3 0.481 | 0.5s *
+ep 17 loss 0.1988 | acc train 0.865 | held-out days1-2 0.741 | day3 0.475 | 0.5s 
+ep 18 loss 0.1987 | acc train 0.873 | held-out days1-2 0.746 | day3 0.488 | 0.4s *
+ep 19 loss 0.1978 | acc train 0.876 | held-out days1-2 0.764 | day3 0.480 | 0.4s 
+ep 20 loss 0.1960 | acc train 0.876 | held-out days1-2 0.754 | day3 0.483 | 0.4s 
+ep 21 loss 0.1950 | acc train 0.877 | held-out days1-2 0.763 | day3 0.482 | 0.4s 
+ep 22 loss 0.1932 | acc train 0.879 | held-out days1-2 0.761 | day3 0.483 | 0.4s 
+ep 23 loss 0.1932 | acc train 0.895 | held-out days1-2 0.767 | day3 0.490 | 0.4s *
+ep 24 loss 0.1907 | acc train 0.900 | held-out days1-2 0.770 | day3 0.482 | 0.4s 
+ep 25 loss 0.1874 | acc train 0.900 | held-out days1-2 0.781 | day3 0.496 | 0.4s *
+ep 26 loss 0.1852 | acc train 0.905 | held-out days1-2 0.788 | day3 0.500 | 0.4s *
+ep 27 loss 0.1824 | acc train 0.908 | held-out days1-2 0.780 | day3 0.502 | 0.4s *
+ep 28 loss 0.1803 | acc train 0.910 | held-out days1-2 0.784 | day3 0.499 | 0.4s 
+ep 29 loss 0.1786 | acc train 0.910 | held-out days1-2 0.789 | day3 0.495 | 0.4s 
+done. train time 14s, best day3_acc 0.502 (epoch 27) -> runs/embed_triplet_seed1/best.pt
+variant=embed_triplet kind=embed score=proto seed=1 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.0693
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.856  0.215   0.306     0.523  0.007   0.059   0.796  0.809    0.577
+day3        0.595  0.419   0.049     0.152  0.046   0.044   0.496  0.461    0.348
+day4        0.565  0.449   0.050     0.120  0.060   0.058   0.471  0.425    0.331
+day 4, packets per decision: k=1: AUROC 0.565, unk rejected 0.058  k=5: AUROC 0.579, unk rejected 0.063  k=10: AUROC 0.581, unk rejected 0.044
+params 310,720 | inference 0.043 ms/packet
+saved to results/ (*_embed_triplet_seed1.*)
+=================== embed seed 2
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=2
+model=embed params=310,720
+ep  0 loss 4.2703 | acc train 0.402 | held-out days1-2 0.365 | day3 0.190 | 1.2s *
+ep  1 loss 3.7084 | acc train 0.513 | held-out days1-2 0.478 | day3 0.252 | 0.4s *
+ep  2 loss 3.2886 | acc train 0.672 | held-out days1-2 0.631 | day3 0.338 | 0.4s *
+ep  3 loss 3.0142 | acc train 0.715 | held-out days1-2 0.667 | day3 0.368 | 0.4s *
+ep  4 loss 2.8459 | acc train 0.792 | held-out days1-2 0.728 | day3 0.384 | 0.5s *
+ep  5 loss 2.6488 | acc train 0.824 | held-out days1-2 0.767 | day3 0.428 | 0.5s *
+ep  6 loss 2.5219 | acc train 0.848 | held-out days1-2 0.813 | day3 0.426 | 0.5s 
+ep  7 loss 2.3963 | acc train 0.854 | held-out days1-2 0.796 | day3 0.455 | 0.5s *
+ep  8 loss 2.3534 | acc train 0.881 | held-out days1-2 0.841 | day3 0.484 | 0.5s *
+ep  9 loss 2.3134 | acc train 0.882 | held-out days1-2 0.829 | day3 0.468 | 0.5s 
+ep 10 loss 2.1893 | acc train 0.887 | held-out days1-2 0.846 | day3 0.466 | 0.5s 
+ep 11 loss 2.1821 | acc train 0.895 | held-out days1-2 0.831 | day3 0.454 | 0.4s 
+ep 12 loss 2.1867 | acc train 0.898 | held-out days1-2 0.850 | day3 0.500 | 0.4s *
+ep 13 loss 2.1488 | acc train 0.903 | held-out days1-2 0.854 | day3 0.480 | 0.4s 
+ep 14 loss 2.0532 | acc train 0.908 | held-out days1-2 0.853 | day3 0.492 | 0.4s 
+ep 15 loss 2.0409 | acc train 0.913 | held-out days1-2 0.855 | day3 0.510 | 0.4s *
+ep 16 loss 2.0683 | acc train 0.911 | held-out days1-2 0.859 | day3 0.514 | 0.4s *
+ep 17 loss 1.9480 | acc train 0.913 | held-out days1-2 0.853 | day3 0.512 | 0.4s 
+ep 18 loss 1.9606 | acc train 0.920 | held-out days1-2 0.863 | day3 0.507 | 0.4s 
+ep 19 loss 1.9426 | acc train 0.922 | held-out days1-2 0.859 | day3 0.510 | 0.4s 
+ep 20 loss 1.9012 | acc train 0.923 | held-out days1-2 0.857 | day3 0.515 | 0.4s *
+ep 21 loss 1.8226 | acc train 0.926 | held-out days1-2 0.868 | day3 0.512 | 0.4s 
+ep 22 loss 1.8613 | acc train 0.927 | held-out days1-2 0.864 | day3 0.524 | 0.5s *
+ep 23 loss 1.8493 | acc train 0.935 | held-out days1-2 0.867 | day3 0.521 | 0.4s 
+ep 24 loss 1.8413 | acc train 0.935 | held-out days1-2 0.866 | day3 0.526 | 0.4s *
+ep 25 loss 1.8710 | acc train 0.940 | held-out days1-2 0.864 | day3 0.520 | 0.4s 
+ep 26 loss 1.8403 | acc train 0.942 | held-out days1-2 0.865 | day3 0.519 | 0.5s 
+ep 27 loss 1.8156 | acc train 0.942 | held-out days1-2 0.867 | day3 0.515 | 0.5s 
+ep 28 loss 1.7623 | acc train 0.944 | held-out days1-2 0.865 | day3 0.521 | 0.5s 
+ep 29 loss 1.7656 | acc train 0.944 | held-out days1-2 0.864 | day3 0.525 | 0.5s 
+done. train time 14s, best day3_acc 0.526 (epoch 24) -> runs/embed_seed2/best.pt
+variant=embed kind=embed score=proto seed=2 best epoch=24
+threshold (95th pct of known scores on day-3 half A): 0.8121
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.911  0.166   0.527     0.670  0.006   0.067   0.880  0.892    0.640
+day3        0.661  0.376   0.048     0.220  0.052   0.052   0.561  0.493    0.392
+day4        0.652  0.386   0.094     0.160  0.044   0.080   0.414  0.359    0.304
+day 4, packets per decision: k=1: AUROC 0.652, unk rejected 0.080  k=5: AUROC 0.681, unk rejected 0.085  k=10: AUROC 0.686, unk rejected 0.107
+params 310,720 | inference 0.033 ms/packet
+saved to results/ (*_embed_seed2.*)
+=================== softmax seed 2
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=2
+model=softmax params=315,364
+ep  0 loss 3.7751 | acc train 0.377 | held-out days1-2 0.346 | day3 0.204 | 1.0s *
+ep  1 loss 2.3345 | acc train 0.718 | held-out days1-2 0.670 | day3 0.427 | 0.3s *
+ep  2 loss 1.3522 | acc train 0.837 | held-out days1-2 0.800 | day3 0.451 | 0.4s *
+ep  3 loss 0.8762 | acc train 0.884 | held-out days1-2 0.860 | day3 0.497 | 0.4s *
+ep  4 loss 0.6454 | acc train 0.902 | held-out days1-2 0.866 | day3 0.510 | 0.3s *
+ep  5 loss 0.5378 | acc train 0.905 | held-out days1-2 0.865 | day3 0.525 | 0.3s *
+ep  6 loss 0.4764 | acc train 0.905 | held-out days1-2 0.861 | day3 0.532 | 0.4s *
+ep  7 loss 0.4337 | acc train 0.915 | held-out days1-2 0.857 | day3 0.510 | 0.4s 
+ep  8 loss 0.3944 | acc train 0.925 | held-out days1-2 0.860 | day3 0.526 | 0.3s 
+ep  9 loss 0.3680 | acc train 0.927 | held-out days1-2 0.880 | day3 0.562 | 0.3s *
+ep 10 loss 0.3436 | acc train 0.928 | held-out days1-2 0.860 | day3 0.529 | 0.3s 
+ep 11 loss 0.3262 | acc train 0.924 | held-out days1-2 0.847 | day3 0.526 | 0.3s 
+ep 12 loss 0.3127 | acc train 0.931 | held-out days1-2 0.855 | day3 0.540 | 0.3s 
+ep 13 loss 0.2916 | acc train 0.937 | held-out days1-2 0.873 | day3 0.526 | 0.3s 
+ep 14 loss 0.2693 | acc train 0.941 | held-out days1-2 0.868 | day3 0.557 | 0.3s 
+ep 15 loss 0.2537 | acc train 0.945 | held-out days1-2 0.872 | day3 0.559 | 0.3s 
+ep 16 loss 0.2352 | acc train 0.952 | held-out days1-2 0.869 | day3 0.544 | 0.3s 
+ep 17 loss 0.2216 | acc train 0.956 | held-out days1-2 0.875 | day3 0.555 | 0.3s 
+ep 18 loss 0.2044 | acc train 0.956 | held-out days1-2 0.865 | day3 0.569 | 0.3s *
+ep 19 loss 0.1885 | acc train 0.962 | held-out days1-2 0.876 | day3 0.570 | 0.3s *
+ep 20 loss 0.1718 | acc train 0.967 | held-out days1-2 0.871 | day3 0.570 | 0.3s 
+ep 21 loss 0.1604 | acc train 0.970 | held-out days1-2 0.878 | day3 0.572 | 0.3s *
+ep 22 loss 0.1455 | acc train 0.974 | held-out days1-2 0.879 | day3 0.566 | 0.3s 
+ep 23 loss 0.1354 | acc train 0.977 | held-out days1-2 0.875 | day3 0.573 | 0.3s *
+ep 24 loss 0.1270 | acc train 0.980 | held-out days1-2 0.883 | day3 0.573 | 0.3s 
+ep 25 loss 0.1185 | acc train 0.979 | held-out days1-2 0.878 | day3 0.571 | 0.3s 
+ep 26 loss 0.1135 | acc train 0.981 | held-out days1-2 0.880 | day3 0.573 | 0.3s *
+ep 27 loss 0.1065 | acc train 0.982 | held-out days1-2 0.879 | day3 0.574 | 0.3s *
+ep 28 loss 0.1040 | acc train 0.983 | held-out days1-2 0.881 | day3 0.574 | 0.3s 
+ep 29 loss 0.1010 | acc train 0.983 | held-out days1-2 0.882 | day3 0.571 | 0.3s 
+done. train time 11s, best day3_acc 0.574 (epoch 27) -> runs/softmax_seed2/best.pt
+variant=softmax kind=softmax score=softmax seed=2 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.8142
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.898  0.152   0.189     0.789  0.026   0.077   0.905  0.908    0.647
+day3        0.713  0.334   0.055     0.341  0.054   0.060   0.614  0.538    0.429
+day4        0.679  0.373   0.088     0.275  0.047   0.084   0.477  0.417    0.347
+day 4, packets per decision: k=1: AUROC 0.679, unk rejected 0.084  k=5: AUROC 0.731, unk rejected 0.090  k=10: AUROC 0.742, unk rejected 0.078
+params 315,364 | inference 0.030 ms/packet
+saved to results/ (*_softmax_seed2.*)
+variant=softmax_proto kind=softmax score=proto seed=2 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.6804
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.908  0.158   0.472     0.707  0.015   0.101   0.895  0.912    0.655
+day3        0.710  0.351   0.135     0.292  0.049   0.134   0.613  0.543    0.452
+day4        0.668  0.377   0.136     0.157  0.047   0.125   0.471  0.422    0.355
+day 4, packets per decision: k=1: AUROC 0.668, unk rejected 0.125  k=5: AUROC 0.700, unk rejected 0.127  k=10: AUROC 0.705, unk rejected 0.122
+params 315,364 | inference 0.033 ms/packet
+saved to results/ (*_softmax_proto_seed2.*)
+=================== embed_aug seed 2
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=2
+model=embed params=310,720
+ep  0 loss 4.3254 | acc train 0.386 | held-out days1-2 0.360 | day3 0.216 | 1.3s *
+ep  1 loss 3.8234 | acc train 0.483 | held-out days1-2 0.461 | day3 0.242 | 0.4s *
+ep  2 loss 3.4992 | acc train 0.612 | held-out days1-2 0.601 | day3 0.333 | 0.4s *
+ep  3 loss 3.2261 | acc train 0.638 | held-out days1-2 0.603 | day3 0.320 | 0.4s 
+ep  4 loss 3.0397 | acc train 0.779 | held-out days1-2 0.753 | day3 0.401 | 0.4s *
+ep  5 loss 2.8390 | acc train 0.802 | held-out days1-2 0.784 | day3 0.422 | 0.4s *
+ep  6 loss 2.6915 | acc train 0.807 | held-out days1-2 0.775 | day3 0.401 | 0.4s 
+ep  7 loss 2.5670 | acc train 0.833 | held-out days1-2 0.809 | day3 0.446 | 0.4s *
+ep  8 loss 2.4847 | acc train 0.855 | held-out days1-2 0.832 | day3 0.458 | 0.4s *
+ep  9 loss 2.4492 | acc train 0.855 | held-out days1-2 0.830 | day3 0.482 | 0.4s *
+ep 10 loss 2.3804 | acc train 0.866 | held-out days1-2 0.842 | day3 0.466 | 0.4s 
+ep 11 loss 2.3596 | acc train 0.876 | held-out days1-2 0.849 | day3 0.493 | 0.5s *
+ep 12 loss 2.3555 | acc train 0.876 | held-out days1-2 0.855 | day3 0.506 | 0.5s *
+ep 13 loss 2.3194 | acc train 0.883 | held-out days1-2 0.865 | day3 0.502 | 0.5s 
+ep 14 loss 2.2251 | acc train 0.884 | held-out days1-2 0.863 | day3 0.488 | 0.5s 
+ep 15 loss 2.2107 | acc train 0.890 | held-out days1-2 0.865 | day3 0.485 | 0.5s 
+ep 16 loss 2.2628 | acc train 0.893 | held-out days1-2 0.869 | day3 0.500 | 0.5s 
+ep 17 loss 2.1371 | acc train 0.896 | held-out days1-2 0.867 | day3 0.518 | 0.6s *
+ep 18 loss 2.1327 | acc train 0.894 | held-out days1-2 0.868 | day3 0.533 | 0.4s *
+ep 19 loss 2.1365 | acc train 0.899 | held-out days1-2 0.875 | day3 0.517 | 0.4s 
+ep 20 loss 2.1146 | acc train 0.900 | held-out days1-2 0.877 | day3 0.523 | 0.5s 
+ep 21 loss 2.0388 | acc train 0.897 | held-out days1-2 0.871 | day3 0.530 | 0.4s 
+ep 22 loss 2.1153 | acc train 0.899 | held-out days1-2 0.873 | day3 0.527 | 0.4s 
+ep 23 loss 2.0808 | acc train 0.900 | held-out days1-2 0.877 | day3 0.531 | 0.4s 
+ep 24 loss 2.0653 | acc train 0.904 | held-out days1-2 0.878 | day3 0.528 | 0.5s 
+ep 25 loss 2.1192 | acc train 0.903 | held-out days1-2 0.876 | day3 0.531 | 0.4s 
+ep 26 loss 2.0952 | acc train 0.903 | held-out days1-2 0.880 | day3 0.536 | 0.5s *
+ep 27 loss 2.0793 | acc train 0.903 | held-out days1-2 0.879 | day3 0.528 | 0.4s 
+ep 28 loss 2.0095 | acc train 0.902 | held-out days1-2 0.879 | day3 0.530 | 0.4s 
+ep 29 loss 1.9945 | acc train 0.902 | held-out days1-2 0.879 | day3 0.531 | 0.4s 
+done. train time 14s, best day3_acc 0.536 (epoch 26) -> runs/embed_aug_seed2/best.pt
+variant=embed_aug kind=embed score=proto seed=2 best epoch=26
+threshold (95th pct of known scores on day-3 half A): 0.7675
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.944  0.124   0.710     0.777  0.005   0.062   0.887  0.902    0.644
+day3        0.687  0.346   0.074     0.189  0.052   0.077   0.563  0.486    0.401
+day4        0.660  0.392   0.148     0.148  0.034   0.100   0.419  0.367    0.316
+day 4, packets per decision: k=1: AUROC 0.660, unk rejected 0.100  k=5: AUROC 0.683, unk rejected 0.044  k=10: AUROC 0.688, unk rejected 0.059
+params 310,720 | inference 0.043 ms/packet
+saved to results/ (*_embed_aug_seed2.*)
+=================== softmax_aug seed 2
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=2
+model=softmax params=315,364
+ep  0 loss 3.7969 | acc train 0.362 | held-out days1-2 0.351 | day3 0.223 | 1.0s *
+ep  1 loss 2.4009 | acc train 0.695 | held-out days1-2 0.671 | day3 0.438 | 0.3s *
+ep  2 loss 1.4262 | acc train 0.806 | held-out days1-2 0.785 | day3 0.439 | 0.3s *
+ep  3 loss 0.9363 | acc train 0.877 | held-out days1-2 0.854 | day3 0.501 | 0.4s *
+ep  4 loss 0.6898 | acc train 0.889 | held-out days1-2 0.866 | day3 0.528 | 0.3s *
+ep  5 loss 0.5840 | acc train 0.898 | held-out days1-2 0.873 | day3 0.545 | 0.3s *
+ep  6 loss 0.5298 | acc train 0.884 | held-out days1-2 0.859 | day3 0.528 | 0.3s 
+ep  7 loss 0.4970 | acc train 0.886 | held-out days1-2 0.863 | day3 0.504 | 0.4s 
+ep  8 loss 0.4640 | acc train 0.903 | held-out days1-2 0.872 | day3 0.552 | 0.4s *
+ep  9 loss 0.4411 | acc train 0.908 | held-out days1-2 0.883 | day3 0.559 | 0.4s *
+ep 10 loss 0.4216 | acc train 0.906 | held-out days1-2 0.872 | day3 0.548 | 0.4s 
+ep 11 loss 0.4180 | acc train 0.910 | held-out days1-2 0.875 | day3 0.566 | 0.4s *
+ep 12 loss 0.3976 | acc train 0.914 | held-out days1-2 0.883 | day3 0.576 | 0.4s *
+ep 13 loss 0.3873 | acc train 0.914 | held-out days1-2 0.883 | day3 0.554 | 0.4s 
+ep 14 loss 0.3763 | acc train 0.914 | held-out days1-2 0.883 | day3 0.574 | 0.4s 
+ep 15 loss 0.3643 | acc train 0.917 | held-out days1-2 0.883 | day3 0.588 | 0.4s *
+ep 16 loss 0.3566 | acc train 0.916 | held-out days1-2 0.884 | day3 0.554 | 0.4s 
+ep 17 loss 0.3510 | acc train 0.919 | held-out days1-2 0.887 | day3 0.569 | 0.3s 
+ep 18 loss 0.3393 | acc train 0.921 | held-out days1-2 0.889 | day3 0.587 | 0.3s 
+ep 19 loss 0.3347 | acc train 0.923 | held-out days1-2 0.889 | day3 0.590 | 0.3s *
+ep 20 loss 0.3246 | acc train 0.923 | held-out days1-2 0.890 | day3 0.595 | 0.3s *
+ep 21 loss 0.3226 | acc train 0.926 | held-out days1-2 0.889 | day3 0.582 | 0.4s 
+ep 22 loss 0.3115 | acc train 0.926 | held-out days1-2 0.890 | day3 0.584 | 0.4s 
+ep 23 loss 0.3079 | acc train 0.927 | held-out days1-2 0.890 | day3 0.588 | 0.3s 
+ep 24 loss 0.3026 | acc train 0.928 | held-out days1-2 0.889 | day3 0.590 | 0.3s 
+ep 25 loss 0.2963 | acc train 0.928 | held-out days1-2 0.890 | day3 0.587 | 0.3s 
+ep 26 loss 0.2963 | acc train 0.928 | held-out days1-2 0.891 | day3 0.590 | 0.3s 
+ep 27 loss 0.2890 | acc train 0.929 | held-out days1-2 0.891 | day3 0.590 | 0.3s 
+ep 28 loss 0.2902 | acc train 0.929 | held-out days1-2 0.892 | day3 0.590 | 0.4s 
+ep 29 loss 0.2892 | acc train 0.929 | held-out days1-2 0.892 | day3 0.590 | 0.3s 
+done. train time 11s, best day3_acc 0.595 (epoch 20) -> runs/softmax_aug_seed2/best.pt
+variant=softmax_aug kind=softmax score=softmax seed=2 best epoch=20
+threshold (95th pct of known scores on day-3 half A): 0.8586
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.879  0.146   0.072     0.806  0.034   0.052   0.917  0.925    0.643
+day3        0.669  0.383   0.034     0.310  0.042   0.030   0.623  0.560    0.432
+day4        0.682  0.363   0.078     0.262  0.042   0.059   0.461  0.392    0.330
+day 4, packets per decision: k=1: AUROC 0.682, unk rejected 0.059  k=5: AUROC 0.721, unk rejected 0.100  k=10: AUROC 0.728, unk rejected 0.098
+params 315,364 | inference 0.039 ms/packet
+saved to results/ (*_softmax_aug_seed2.*)
+variant=softmax_aug_proto kind=softmax score=proto seed=2 best epoch=20
+threshold (95th pct of known scores on day-3 half A): 0.7001
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.903  0.150   0.254     0.727  0.034   0.071   0.917  0.934    0.649
+day3        0.690  0.355   0.089     0.291  0.042   0.077   0.612  0.545    0.438
+day4        0.680  0.353   0.107     0.176  0.044   0.095   0.460  0.398    0.339
+day 4, packets per decision: k=1: AUROC 0.680, unk rejected 0.095  k=5: AUROC 0.709, unk rejected 0.120  k=10: AUROC 0.716, unk rejected 0.127
+params 315,364 | inference 0.034 ms/packet
+saved to results/ (*_softmax_aug_proto_seed2.*)
+=================== embed_es seed 2
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=es seed=2
+model=embed params=310,720
+ep  0 loss 4.2694 | acc train 0.401 | held-out days1-2 0.364 | day3 0.192 | 1.6s *
+ep  1 loss 3.7059 | acc train 0.521 | held-out days1-2 0.480 | day3 0.256 | 0.5s *
+ep  2 loss 3.2824 | acc train 0.675 | held-out days1-2 0.623 | day3 0.337 | 0.4s *
+ep  3 loss 2.9974 | acc train 0.729 | held-out days1-2 0.699 | day3 0.367 | 0.4s *
+ep  4 loss 2.8443 | acc train 0.796 | held-out days1-2 0.731 | day3 0.389 | 0.4s *
+ep  5 loss 2.6186 | acc train 0.826 | held-out days1-2 0.762 | day3 0.431 | 0.4s *
+ep  6 loss 2.5258 | acc train 0.843 | held-out days1-2 0.792 | day3 0.427 | 0.4s *
+ep  7 loss 2.3974 | acc train 0.859 | held-out days1-2 0.800 | day3 0.466 | 0.4s *
+ep  8 loss 2.3427 | acc train 0.882 | held-out days1-2 0.836 | day3 0.482 | 0.4s *
+ep  9 loss 2.3143 | acc train 0.887 | held-out days1-2 0.835 | day3 0.470 | 0.4s 
+ep 10 loss 2.1965 | acc train 0.889 | held-out days1-2 0.849 | day3 0.475 | 0.4s *
+ep 11 loss 2.1800 | acc train 0.897 | held-out days1-2 0.846 | day3 0.470 | 0.4s 
+ep 12 loss 2.1832 | acc train 0.898 | held-out days1-2 0.849 | day3 0.493 | 0.4s 
+ep 13 loss 2.1413 | acc train 0.907 | held-out days1-2 0.850 | day3 0.484 | 0.4s *
+ep 14 loss 2.0447 | acc train 0.909 | held-out days1-2 0.857 | day3 0.490 | 0.4s *
+ep 15 loss 2.0344 | acc train 0.912 | held-out days1-2 0.851 | day3 0.503 | 0.4s 
+ep 16 loss 2.0654 | acc train 0.913 | held-out days1-2 0.861 | day3 0.513 | 0.4s *
+ep 17 loss 1.9400 | acc train 0.913 | held-out days1-2 0.855 | day3 0.515 | 0.4s 
+ep 18 loss 1.9480 | acc train 0.921 | held-out days1-2 0.867 | day3 0.514 | 0.5s *
+ep 19 loss 1.9333 | acc train 0.924 | held-out days1-2 0.866 | day3 0.503 | 0.5s 
+ep 20 loss 1.8825 | acc train 0.925 | held-out days1-2 0.861 | day3 0.522 | 0.5s 
+ep 21 loss 1.8125 | acc train 0.926 | held-out days1-2 0.864 | day3 0.506 | 0.5s 
+ep 22 loss 1.8548 | acc train 0.932 | held-out days1-2 0.864 | day3 0.520 | 0.5s 
+ep 23 loss 1.8475 | acc train 0.936 | held-out days1-2 0.865 | day3 0.526 | 0.5s 
+ep 24 loss 1.8331 | acc train 0.936 | held-out days1-2 0.863 | day3 0.524 | 0.4s 
+ep 25 loss 1.8642 | acc train 0.940 | held-out days1-2 0.867 | day3 0.524 | 0.4s 
+ep 26 loss 1.8328 | acc train 0.941 | held-out days1-2 0.864 | day3 0.518 | 0.4s 
+ep 27 loss 1.8100 | acc train 0.942 | held-out days1-2 0.866 | day3 0.517 | 0.4s 
+ep 28 loss 1.7515 | acc train 0.941 | held-out days1-2 0.866 | day3 0.525 | 0.4s 
+early stop: no improvement for 10 epochs
+done. train time 14s, best es_acc 0.867 (epoch 18) -> runs/embed_es_seed2/best.pt
+variant=embed_es kind=embed score=proto seed=2 best epoch=18
+threshold (95th pct of known scores on day-3 half A): 0.7851
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.907  0.161   0.474     0.669  0.007   0.049   0.874  0.886    0.629
+day3        0.660  0.366   0.045     0.192  0.051   0.046   0.540  0.474    0.377
+day4        0.648  0.383   0.108     0.122  0.038   0.094   0.409  0.359    0.306
+day 4, packets per decision: k=1: AUROC 0.648, unk rejected 0.094  k=5: AUROC 0.671, unk rejected 0.105  k=10: AUROC 0.675, unk rejected 0.098
+params 310,720 | inference 0.033 ms/packet
+saved to results/ (*_embed_es_seed2.*)
+=================== embed_nocross seed 2
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=2
+model=embed params=310,720
+ep  0 loss 4.0391 | acc train 0.486 | held-out days1-2 0.462 | day3 0.256 | 1.2s *
+ep  1 loss 3.4893 | acc train 0.605 | held-out days1-2 0.572 | day3 0.284 | 0.4s *
+ep  2 loss 3.2518 | acc train 0.698 | held-out days1-2 0.670 | day3 0.356 | 0.4s *
+ep  3 loss 3.1380 | acc train 0.778 | held-out days1-2 0.727 | day3 0.390 | 0.4s *
+ep  4 loss 2.9600 | acc train 0.790 | held-out days1-2 0.751 | day3 0.400 | 0.4s *
+ep  5 loss 2.9196 | acc train 0.799 | held-out days1-2 0.752 | day3 0.397 | 0.4s 
+ep  6 loss 2.7786 | acc train 0.851 | held-out days1-2 0.794 | day3 0.422 | 0.4s *
+ep  7 loss 2.7852 | acc train 0.849 | held-out days1-2 0.784 | day3 0.422 | 0.4s 
+ep  8 loss 2.6884 | acc train 0.867 | held-out days1-2 0.820 | day3 0.430 | 0.4s *
+ep  9 loss 2.6829 | acc train 0.884 | held-out days1-2 0.826 | day3 0.454 | 0.4s *
+ep 10 loss 2.6545 | acc train 0.886 | held-out days1-2 0.841 | day3 0.480 | 0.4s *
+ep 11 loss 2.6064 | acc train 0.896 | held-out days1-2 0.849 | day3 0.466 | 0.4s 
+ep 12 loss 2.5604 | acc train 0.900 | held-out days1-2 0.844 | day3 0.494 | 0.4s *
+ep 13 loss 2.5086 | acc train 0.903 | held-out days1-2 0.850 | day3 0.492 | 0.4s 
+ep 14 loss 2.4900 | acc train 0.906 | held-out days1-2 0.855 | day3 0.486 | 0.5s 
+ep 15 loss 2.4821 | acc train 0.911 | held-out days1-2 0.862 | day3 0.496 | 0.5s *
+ep 16 loss 2.5036 | acc train 0.912 | held-out days1-2 0.859 | day3 0.491 | 0.5s 
+ep 17 loss 2.4299 | acc train 0.915 | held-out days1-2 0.865 | day3 0.490 | 0.5s 
+ep 18 loss 2.4145 | acc train 0.921 | held-out days1-2 0.863 | day3 0.497 | 0.5s *
+ep 19 loss 2.3974 | acc train 0.923 | held-out days1-2 0.869 | day3 0.511 | 0.5s *
+ep 20 loss 2.4156 | acc train 0.927 | held-out days1-2 0.869 | day3 0.516 | 0.4s *
+ep 21 loss 2.4049 | acc train 0.930 | held-out days1-2 0.865 | day3 0.524 | 0.4s *
+ep 22 loss 2.3686 | acc train 0.933 | held-out days1-2 0.872 | day3 0.513 | 0.4s 
+ep 23 loss 2.3638 | acc train 0.934 | held-out days1-2 0.870 | day3 0.514 | 0.4s 
+ep 24 loss 2.3086 | acc train 0.936 | held-out days1-2 0.870 | day3 0.519 | 0.4s 
+ep 25 loss 2.3090 | acc train 0.939 | held-out days1-2 0.876 | day3 0.518 | 0.4s 
+ep 26 loss 2.3152 | acc train 0.938 | held-out days1-2 0.872 | day3 0.524 | 0.4s 
+ep 27 loss 2.3069 | acc train 0.940 | held-out days1-2 0.871 | day3 0.527 | 0.4s *
+ep 28 loss 2.2846 | acc train 0.941 | held-out days1-2 0.872 | day3 0.521 | 0.4s 
+ep 29 loss 2.2900 | acc train 0.940 | held-out days1-2 0.874 | day3 0.522 | 0.4s 
+done. train time 14s, best day3_acc 0.527 (epoch 27) -> runs/embed_nocross_seed2/best.pt
+variant=embed_nocross kind=embed score=proto seed=2 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.7364
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.910  0.164   0.502     0.682  0.004   0.093   0.875  0.884    0.645
+day3        0.683  0.357   0.065     0.267  0.049   0.061   0.543  0.478    0.384
+day4        0.664  0.385   0.126     0.197  0.052   0.131   0.420  0.364    0.320
+day 4, packets per decision: k=1: AUROC 0.664, unk rejected 0.131  k=5: AUROC 0.698, unk rejected 0.193  k=10: AUROC 0.702, unk rejected 0.176
+params 310,720 | inference 0.045 ms/packet
+saved to results/ (*_embed_nocross_seed2.*)
+=================== embed_triplet seed 2
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=2
+model=embed params=310,720
+ep  0 loss 0.2650 | acc train 0.448 | held-out days1-2 0.336 | day3 0.226 | 1.3s *
+ep  1 loss 0.2097 | acc train 0.545 | held-out days1-2 0.413 | day3 0.284 | 0.4s *
+ep  2 loss 0.2060 | acc train 0.621 | held-out days1-2 0.486 | day3 0.314 | 0.4s *
+ep  3 loss 0.2041 | acc train 0.655 | held-out days1-2 0.527 | day3 0.344 | 0.4s *
+ep  4 loss 0.2032 | acc train 0.698 | held-out days1-2 0.533 | day3 0.362 | 0.4s *
+ep  5 loss 0.2026 | acc train 0.733 | held-out days1-2 0.573 | day3 0.372 | 0.4s *
+ep  6 loss 0.2021 | acc train 0.759 | held-out days1-2 0.598 | day3 0.385 | 0.4s *
+ep  7 loss 0.2017 | acc train 0.789 | held-out days1-2 0.638 | day3 0.407 | 0.4s *
+ep  8 loss 0.2014 | acc train 0.803 | held-out days1-2 0.631 | day3 0.411 | 0.4s *
+ep  9 loss 0.2012 | acc train 0.814 | held-out days1-2 0.654 | day3 0.421 | 0.5s *
+ep 10 loss 0.2009 | acc train 0.822 | held-out days1-2 0.653 | day3 0.435 | 0.5s *
+ep 11 loss 0.2006 | acc train 0.841 | held-out days1-2 0.686 | day3 0.438 | 0.5s *
+ep 12 loss 0.2006 | acc train 0.852 | held-out days1-2 0.703 | day3 0.465 | 0.5s *
+ep 13 loss 0.2004 | acc train 0.855 | held-out days1-2 0.718 | day3 0.450 | 0.5s 
+ep 14 loss 0.1998 | acc train 0.864 | held-out days1-2 0.733 | day3 0.467 | 0.5s *
+ep 15 loss 0.1998 | acc train 0.867 | held-out days1-2 0.739 | day3 0.471 | 0.4s *
+ep 16 loss 0.1996 | acc train 0.887 | held-out days1-2 0.736 | day3 0.488 | 0.4s *
+ep 17 loss 0.1988 | acc train 0.883 | held-out days1-2 0.760 | day3 0.484 | 0.4s 
+ep 18 loss 0.1984 | acc train 0.887 | held-out days1-2 0.762 | day3 0.493 | 0.4s *
+ep 19 loss 0.1976 | acc train 0.892 | held-out days1-2 0.784 | day3 0.486 | 0.4s 
+ep 20 loss 0.1962 | acc train 0.889 | held-out days1-2 0.784 | day3 0.500 | 0.5s *
+ep 21 loss 0.1954 | acc train 0.898 | held-out days1-2 0.794 | day3 0.483 | 0.4s 
+ep 22 loss 0.1948 | acc train 0.900 | held-out days1-2 0.782 | day3 0.504 | 0.4s *
+ep 23 loss 0.1924 | acc train 0.908 | held-out days1-2 0.796 | day3 0.502 | 0.4s 
+ep 24 loss 0.1904 | acc train 0.916 | held-out days1-2 0.793 | day3 0.512 | 0.4s *
+ep 25 loss 0.1886 | acc train 0.920 | held-out days1-2 0.804 | day3 0.512 | 0.4s 
+ep 26 loss 0.1845 | acc train 0.924 | held-out days1-2 0.812 | day3 0.519 | 0.4s *
+ep 27 loss 0.1815 | acc train 0.924 | held-out days1-2 0.818 | day3 0.527 | 0.4s *
+ep 28 loss 0.1804 | acc train 0.923 | held-out days1-2 0.816 | day3 0.523 | 0.4s 
+ep 29 loss 0.1777 | acc train 0.924 | held-out days1-2 0.812 | day3 0.519 | 0.4s 
+done. train time 14s, best day3_acc 0.527 (epoch 27) -> runs/embed_triplet_seed2/best.pt
+variant=embed_triplet kind=embed score=proto seed=2 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.0639
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.864  0.218   0.418     0.498  0.009   0.144   0.816  0.832    0.616
+day3        0.674  0.376   0.186     0.146  0.042   0.170   0.550  0.506    0.423
+day4        0.574  0.448   0.075     0.080  0.069   0.109   0.422  0.393    0.310
+day 4, packets per decision: k=1: AUROC 0.574, unk rejected 0.109  k=5: AUROC 0.588, unk rejected 0.154  k=10: AUROC 0.593, unk rejected 0.141
+params 310,720 | inference 0.036 ms/packet
+saved to results/ (*_embed_triplet_seed2.*)
+=================== embed seed 3
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=3
+model=embed params=310,720
+ep  0 loss 4.3195 | acc train 0.434 | held-out days1-2 0.410 | day3 0.244 | 1.5s *
+ep  1 loss 3.6906 | acc train 0.534 | held-out days1-2 0.486 | day3 0.250 | 0.5s *
+ep  2 loss 3.2790 | acc train 0.635 | held-out days1-2 0.584 | day3 0.318 | 0.5s *
+ep  3 loss 3.0572 | acc train 0.718 | held-out days1-2 0.670 | day3 0.328 | 0.5s *
+ep  4 loss 2.8368 | acc train 0.762 | held-out days1-2 0.701 | day3 0.369 | 0.5s *
+ep  5 loss 2.7326 | acc train 0.809 | held-out days1-2 0.766 | day3 0.410 | 0.4s *
+ep  6 loss 2.5209 | acc train 0.833 | held-out days1-2 0.787 | day3 0.424 | 0.4s *
+ep  7 loss 2.4834 | acc train 0.852 | held-out days1-2 0.804 | day3 0.451 | 0.4s *
+ep  8 loss 2.3837 | acc train 0.871 | held-out days1-2 0.837 | day3 0.483 | 0.4s *
+ep  9 loss 2.3814 | acc train 0.871 | held-out days1-2 0.831 | day3 0.474 | 0.5s 
+ep 10 loss 2.2529 | acc train 0.883 | held-out days1-2 0.847 | day3 0.476 | 0.4s 
+ep 11 loss 2.2211 | acc train 0.888 | held-out days1-2 0.856 | day3 0.498 | 0.4s *
+ep 12 loss 2.1518 | acc train 0.895 | held-out days1-2 0.850 | day3 0.503 | 0.4s *
+ep 13 loss 2.1315 | acc train 0.904 | held-out days1-2 0.862 | day3 0.503 | 0.4s 
+ep 14 loss 2.1230 | acc train 0.902 | held-out days1-2 0.861 | day3 0.512 | 0.4s *
+ep 15 loss 2.0588 | acc train 0.912 | held-out days1-2 0.855 | day3 0.528 | 0.4s *
+ep 16 loss 2.0099 | acc train 0.912 | held-out days1-2 0.860 | day3 0.529 | 0.4s *
+ep 17 loss 2.0079 | acc train 0.916 | held-out days1-2 0.859 | day3 0.537 | 0.4s *
+ep 18 loss 1.9284 | acc train 0.924 | held-out days1-2 0.866 | day3 0.527 | 0.4s 
+ep 19 loss 1.9085 | acc train 0.926 | held-out days1-2 0.869 | day3 0.528 | 0.4s 
+ep 20 loss 1.8672 | acc train 0.924 | held-out days1-2 0.864 | day3 0.525 | 0.4s 
+ep 21 loss 1.8836 | acc train 0.935 | held-out days1-2 0.869 | day3 0.538 | 0.5s *
+ep 22 loss 1.8347 | acc train 0.938 | held-out days1-2 0.868 | day3 0.538 | 0.5s 
+ep 23 loss 1.8148 | acc train 0.942 | held-out days1-2 0.866 | day3 0.540 | 0.5s *
+ep 24 loss 1.7772 | acc train 0.943 | held-out days1-2 0.866 | day3 0.541 | 0.5s *
+ep 25 loss 1.7814 | acc train 0.947 | held-out days1-2 0.868 | day3 0.541 | 0.5s 
+ep 26 loss 1.7428 | acc train 0.947 | held-out days1-2 0.873 | day3 0.543 | 0.5s *
+ep 27 loss 1.7659 | acc train 0.949 | held-out days1-2 0.868 | day3 0.546 | 0.4s *
+ep 28 loss 1.7165 | acc train 0.952 | held-out days1-2 0.868 | day3 0.542 | 0.4s 
+ep 29 loss 1.7217 | acc train 0.952 | held-out days1-2 0.870 | day3 0.545 | 0.4s 
+done. train time 14s, best day3_acc 0.546 (epoch 27) -> runs/embed_seed3/best.pt
+variant=embed kind=embed score=proto seed=3 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.8116
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.912  0.163   0.465     0.721  0.011   0.126   0.888  0.896    0.660
+day3        0.711  0.352   0.156     0.214  0.041   0.127   0.564  0.515    0.420
+day4        0.645  0.402   0.101     0.191  0.060   0.117   0.480  0.430    0.354
+day 4, packets per decision: k=1: AUROC 0.645, unk rejected 0.117  k=5: AUROC 0.678, unk rejected 0.205  k=10: AUROC 0.683, unk rejected 0.220
+params 310,720 | inference 0.035 ms/packet
+saved to results/ (*_embed_seed3.*)
+=================== softmax seed 3
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=3
+model=softmax params=315,364
+ep  0 loss 3.8240 | acc train 0.367 | held-out days1-2 0.332 | day3 0.180 | 1.1s *
+ep  1 loss 2.4717 | acc train 0.684 | held-out days1-2 0.627 | day3 0.384 | 0.3s *
+ep  2 loss 1.5191 | acc train 0.838 | held-out days1-2 0.782 | day3 0.483 | 0.3s *
+ep  3 loss 0.9585 | acc train 0.880 | held-out days1-2 0.843 | day3 0.520 | 0.3s *
+ep  4 loss 0.6998 | acc train 0.880 | held-out days1-2 0.830 | day3 0.506 | 0.3s 
+ep  5 loss 0.5758 | acc train 0.913 | held-out days1-2 0.867 | day3 0.534 | 0.3s *
+ep  6 loss 0.4865 | acc train 0.908 | held-out days1-2 0.858 | day3 0.555 | 0.3s *
+ep  7 loss 0.4336 | acc train 0.924 | held-out days1-2 0.863 | day3 0.568 | 0.3s *
+ep  8 loss 0.3911 | acc train 0.919 | held-out days1-2 0.861 | day3 0.539 | 0.3s 
+ep  9 loss 0.3579 | acc train 0.927 | held-out days1-2 0.854 | day3 0.565 | 0.3s 
+ep 10 loss 0.3295 | acc train 0.921 | held-out days1-2 0.858 | day3 0.543 | 0.3s 
+ep 11 loss 0.3096 | acc train 0.934 | held-out days1-2 0.863 | day3 0.530 | 0.3s 
+ep 12 loss 0.2823 | acc train 0.941 | held-out days1-2 0.871 | day3 0.579 | 0.3s *
+ep 13 loss 0.2595 | acc train 0.941 | held-out days1-2 0.852 | day3 0.554 | 0.3s 
+ep 14 loss 0.2393 | acc train 0.958 | held-out days1-2 0.882 | day3 0.584 | 0.3s *
+ep 15 loss 0.2160 | acc train 0.957 | held-out days1-2 0.880 | day3 0.582 | 0.3s 
+ep 16 loss 0.1969 | acc train 0.964 | held-out days1-2 0.872 | day3 0.587 | 0.3s *
+ep 17 loss 0.1783 | acc train 0.965 | held-out days1-2 0.875 | day3 0.592 | 0.3s *
+ep 18 loss 0.1577 | acc train 0.971 | held-out days1-2 0.882 | day3 0.599 | 0.3s *
+ep 19 loss 0.1470 | acc train 0.975 | held-out days1-2 0.874 | day3 0.579 | 0.3s 
+ep 20 loss 0.1352 | acc train 0.980 | held-out days1-2 0.885 | day3 0.605 | 0.4s *
+ep 21 loss 0.1155 | acc train 0.982 | held-out days1-2 0.884 | day3 0.597 | 0.3s 
+ep 22 loss 0.1040 | acc train 0.985 | held-out days1-2 0.884 | day3 0.606 | 0.3s *
+ep 23 loss 0.0930 | acc train 0.987 | held-out days1-2 0.884 | day3 0.609 | 0.4s *
+ep 24 loss 0.0859 | acc train 0.987 | held-out days1-2 0.886 | day3 0.606 | 0.3s 
+ep 25 loss 0.0790 | acc train 0.990 | held-out days1-2 0.885 | day3 0.610 | 0.3s *
+ep 26 loss 0.0740 | acc train 0.992 | held-out days1-2 0.888 | day3 0.610 | 0.3s 
+ep 27 loss 0.0710 | acc train 0.993 | held-out days1-2 0.887 | day3 0.612 | 0.4s *
+ep 28 loss 0.0677 | acc train 0.993 | held-out days1-2 0.887 | day3 0.610 | 0.4s 
+ep 29 loss 0.0647 | acc train 0.993 | held-out days1-2 0.887 | day3 0.611 | 0.3s 
+done. train time 11s, best day3_acc 0.612 (epoch 27) -> runs/softmax_seed3/best.pt
+variant=softmax kind=softmax score=softmax seed=3 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.8208
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.887  0.163   0.173     0.736  0.026   0.074   0.911  0.912    0.651
+day3        0.671  0.380   0.055     0.339  0.052   0.057   0.642  0.593    0.448
+day4        0.660  0.386   0.067     0.301  0.057   0.077   0.554  0.489    0.392
+day 4, packets per decision: k=1: AUROC 0.660, unk rejected 0.077  k=5: AUROC 0.703, unk rejected 0.071  k=10: AUROC 0.712, unk rejected 0.151
+params 315,364 | inference 0.033 ms/packet
+saved to results/ (*_softmax_seed3.*)
+variant=softmax_proto kind=softmax score=proto seed=3 best epoch=27
+threshold (95th pct of known scores on day-3 half A): 0.6786
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.915  0.159   0.499     0.740  0.013   0.090   0.895  0.907    0.653
+day3        0.708  0.342   0.094     0.262  0.052   0.097   0.641  0.595    0.459
+day4        0.706  0.351   0.128     0.252  0.043   0.102   0.549  0.493    0.402
+day 4, packets per decision: k=1: AUROC 0.706, unk rejected 0.102  k=5: AUROC 0.748, unk rejected 0.134  k=10: AUROC 0.757, unk rejected 0.156
+params 315,364 | inference 0.041 ms/packet
+saved to results/ (*_softmax_proto_seed3.*)
+=================== embed_aug seed 3
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=3
+model=embed params=310,720
+ep  0 loss 4.3133 | acc train 0.387 | held-out days1-2 0.370 | day3 0.198 | 1.3s *
+ep  1 loss 3.8105 | acc train 0.516 | held-out days1-2 0.519 | day3 0.278 | 0.4s *
+ep  2 loss 3.4297 | acc train 0.612 | held-out days1-2 0.593 | day3 0.325 | 0.4s *
+ep  3 loss 3.2364 | acc train 0.676 | held-out days1-2 0.657 | day3 0.355 | 0.4s *
+ep  4 loss 3.0378 | acc train 0.727 | held-out days1-2 0.721 | day3 0.370 | 0.4s *
+ep  5 loss 2.8847 | acc train 0.785 | held-out days1-2 0.764 | day3 0.416 | 0.4s *
+ep  6 loss 2.6895 | acc train 0.794 | held-out days1-2 0.775 | day3 0.428 | 0.5s *
+ep  7 loss 2.6333 | acc train 0.842 | held-out days1-2 0.828 | day3 0.445 | 0.5s *
+ep  8 loss 2.5418 | acc train 0.845 | held-out days1-2 0.837 | day3 0.475 | 0.5s *
+ep  9 loss 2.5232 | acc train 0.861 | held-out days1-2 0.854 | day3 0.487 | 0.5s *
+ep 10 loss 2.4100 | acc train 0.871 | held-out days1-2 0.872 | day3 0.486 | 0.5s 
+ep 11 loss 2.3664 | acc train 0.878 | held-out days1-2 0.863 | day3 0.501 | 0.5s *
+ep 12 loss 2.3084 | acc train 0.883 | held-out days1-2 0.872 | day3 0.523 | 0.5s *
+ep 13 loss 2.2948 | acc train 0.888 | held-out days1-2 0.871 | day3 0.528 | 0.4s *
+ep 14 loss 2.2936 | acc train 0.889 | held-out days1-2 0.880 | day3 0.536 | 0.4s *
+ep 15 loss 2.2502 | acc train 0.896 | held-out days1-2 0.874 | day3 0.540 | 0.4s *
+ep 16 loss 2.2031 | acc train 0.893 | held-out days1-2 0.875 | day3 0.550 | 0.4s *
+ep 17 loss 2.2071 | acc train 0.896 | held-out days1-2 0.877 | day3 0.554 | 0.4s *
+ep 18 loss 2.1585 | acc train 0.904 | held-out days1-2 0.886 | day3 0.562 | 0.4s *
+ep 19 loss 2.1335 | acc train 0.898 | held-out days1-2 0.882 | day3 0.551 | 0.4s 
+ep 20 loss 2.1011 | acc train 0.902 | held-out days1-2 0.884 | day3 0.567 | 0.4s *
+ep 21 loss 2.1389 | acc train 0.905 | held-out days1-2 0.888 | day3 0.565 | 0.4s 
+ep 22 loss 2.1152 | acc train 0.906 | held-out days1-2 0.882 | day3 0.569 | 0.4s *
+ep 23 loss 2.1138 | acc train 0.905 | held-out days1-2 0.886 | day3 0.564 | 0.4s 
+ep 24 loss 2.0613 | acc train 0.907 | held-out days1-2 0.882 | day3 0.556 | 0.4s 
+ep 25 loss 2.1131 | acc train 0.906 | held-out days1-2 0.885 | day3 0.564 | 0.5s 
+ep 26 loss 2.0365 | acc train 0.907 | held-out days1-2 0.889 | day3 0.568 | 0.5s 
+ep 27 loss 2.0669 | acc train 0.908 | held-out days1-2 0.888 | day3 0.565 | 0.4s 
+ep 28 loss 2.0382 | acc train 0.907 | held-out days1-2 0.888 | day3 0.570 | 0.5s *
+ep 29 loss 2.0436 | acc train 0.908 | held-out days1-2 0.889 | day3 0.563 | 0.5s 
+done. train time 15s, best day3_acc 0.570 (epoch 28) -> runs/embed_aug_seed3/best.pt
+variant=embed_aug kind=embed score=proto seed=3 best epoch=28
+threshold (95th pct of known scores on day-3 half A): 0.7312
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.943  0.111   0.633     0.803  0.011   0.176   0.896  0.907    0.680
+day3        0.718  0.354   0.231     0.214  0.044   0.215   0.592  0.546    0.464
+day4        0.634  0.415   0.093     0.163  0.090   0.167   0.516  0.458    0.382
+day 4, packets per decision: k=1: AUROC 0.634, unk rejected 0.167  k=5: AUROC 0.653, unk rejected 0.180  k=10: AUROC 0.656, unk rejected 0.176
+params 310,720 | inference 0.035 ms/packet
+saved to results/ (*_embed_aug_seed3.*)
+=================== softmax_aug seed 3
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=3
+model=softmax params=315,364
+ep  0 loss 3.8363 | acc train 0.328 | held-out days1-2 0.334 | day3 0.183 | 1.0s *
+ep  1 loss 2.5467 | acc train 0.655 | held-out days1-2 0.643 | day3 0.387 | 0.4s *
+ep  2 loss 1.6096 | acc train 0.802 | held-out days1-2 0.797 | day3 0.485 | 0.4s *
+ep  3 loss 1.0501 | acc train 0.864 | held-out days1-2 0.857 | day3 0.519 | 0.4s *
+ep  4 loss 0.7725 | acc train 0.857 | held-out days1-2 0.847 | day3 0.539 | 0.4s *
+ep  5 loss 0.6356 | acc train 0.897 | held-out days1-2 0.880 | day3 0.572 | 0.4s *
+ep  6 loss 0.5529 | acc train 0.897 | held-out days1-2 0.881 | day3 0.560 | 0.4s 
+ep  7 loss 0.5127 | acc train 0.904 | held-out days1-2 0.889 | day3 0.560 | 0.4s 
+ep  8 loss 0.4713 | acc train 0.911 | held-out days1-2 0.889 | day3 0.576 | 0.4s *
+ep  9 loss 0.4532 | acc train 0.912 | held-out days1-2 0.894 | day3 0.564 | 0.4s 
+ep 10 loss 0.4303 | acc train 0.909 | held-out days1-2 0.897 | day3 0.563 | 0.3s 
+ep 11 loss 0.4111 | acc train 0.915 | held-out days1-2 0.897 | day3 0.569 | 0.3s 
+ep 12 loss 0.3949 | acc train 0.915 | held-out days1-2 0.894 | day3 0.579 | 0.3s *
+ep 13 loss 0.3882 | acc train 0.913 | held-out days1-2 0.891 | day3 0.594 | 0.4s *
+ep 14 loss 0.3777 | acc train 0.920 | held-out days1-2 0.895 | day3 0.594 | 0.3s 
+ep 15 loss 0.3642 | acc train 0.921 | held-out days1-2 0.898 | day3 0.599 | 0.3s *
+ep 16 loss 0.3524 | acc train 0.923 | held-out days1-2 0.901 | day3 0.588 | 0.3s 
+ep 17 loss 0.3387 | acc train 0.925 | held-out days1-2 0.898 | day3 0.595 | 0.3s 
+ep 18 loss 0.3327 | acc train 0.927 | held-out days1-2 0.899 | day3 0.576 | 0.3s 
+ep 19 loss 0.3252 | acc train 0.928 | held-out days1-2 0.900 | day3 0.622 | 0.3s *
+ep 20 loss 0.3179 | acc train 0.929 | held-out days1-2 0.897 | day3 0.603 | 0.4s 
+ep 21 loss 0.3093 | acc train 0.930 | held-out days1-2 0.900 | day3 0.588 | 0.3s 
+ep 22 loss 0.2997 | acc train 0.931 | held-out days1-2 0.899 | day3 0.601 | 0.3s 
+ep 23 loss 0.2966 | acc train 0.934 | held-out days1-2 0.902 | day3 0.610 | 0.3s 
+ep 24 loss 0.2894 | acc train 0.932 | held-out days1-2 0.902 | day3 0.612 | 0.3s 
+ep 25 loss 0.2841 | acc train 0.935 | held-out days1-2 0.902 | day3 0.617 | 0.3s 
+ep 26 loss 0.2814 | acc train 0.935 | held-out days1-2 0.904 | day3 0.611 | 0.3s 
+ep 27 loss 0.2789 | acc train 0.935 | held-out days1-2 0.903 | day3 0.615 | 0.3s 
+ep 28 loss 0.2750 | acc train 0.934 | held-out days1-2 0.904 | day3 0.615 | 0.4s 
+ep 29 loss 0.2716 | acc train 0.935 | held-out days1-2 0.904 | day3 0.614 | 0.4s 
+early stop: no improvement for 10 epochs
+done. train time 11s, best day3_acc 0.622 (epoch 19) -> runs/softmax_aug_seed3/best.pt
+variant=softmax_aug kind=softmax score=softmax seed=3 best epoch=19
+threshold (95th pct of known scores on day-3 half A): 0.8772
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.884  0.136   0.070     0.800  0.034   0.054   0.928  0.932    0.651
+day3        0.678  0.368   0.038     0.291  0.055   0.040   0.652  0.596    0.449
+day4        0.666  0.381   0.033     0.334  0.058   0.040   0.527  0.470    0.363
+day 4, packets per decision: k=1: AUROC 0.666, unk rejected 0.040  k=5: AUROC 0.707, unk rejected 0.054  k=10: AUROC 0.715, unk rejected 0.083
+params 315,364 | inference 0.033 ms/packet
+saved to results/ (*_softmax_aug_seed3.*)
+variant=softmax_aug_proto kind=softmax score=proto seed=3 best epoch=19
+threshold (95th pct of known scores on day-3 half A): 0.7244
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.892  0.159   0.116     0.744  0.036   0.054   0.925  0.938    0.648
+day3        0.686  0.353   0.075     0.213  0.042   0.062   0.630  0.590    0.446
+day4        0.699  0.353   0.077     0.299  0.051   0.079   0.533  0.480    0.382
+day 4, packets per decision: k=1: AUROC 0.699, unk rejected 0.079  k=5: AUROC 0.732, unk rejected 0.173  k=10: AUROC 0.738, unk rejected 0.176
+params 315,364 | inference 0.034 ms/packet
+saved to results/ (*_softmax_aug_proto_seed3.*)
+=================== embed_es seed 3
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=es seed=3
+model=embed params=310,720
+ep  0 loss 4.3196 | acc train 0.436 | held-out days1-2 0.405 | day3 0.242 | 1.2s *
+ep  1 loss 3.6906 | acc train 0.530 | held-out days1-2 0.485 | day3 0.248 | 0.5s *
+ep  2 loss 3.2888 | acc train 0.639 | held-out days1-2 0.575 | day3 0.322 | 0.4s *
+ep  3 loss 3.0539 | acc train 0.717 | held-out days1-2 0.676 | day3 0.322 | 0.4s *
+ep  4 loss 2.8490 | acc train 0.754 | held-out days1-2 0.699 | day3 0.353 | 0.4s *
+ep  5 loss 2.7433 | acc train 0.797 | held-out days1-2 0.752 | day3 0.404 | 0.4s *
+ep  6 loss 2.5358 | acc train 0.834 | held-out days1-2 0.790 | day3 0.434 | 0.4s *
+ep  7 loss 2.4990 | acc train 0.853 | held-out days1-2 0.808 | day3 0.452 | 0.4s *
+ep  8 loss 2.3928 | acc train 0.874 | held-out days1-2 0.820 | day3 0.466 | 0.4s *
+ep  9 loss 2.3758 | acc train 0.870 | held-out days1-2 0.834 | day3 0.472 | 0.4s *
+ep 10 loss 2.2554 | acc train 0.884 | held-out days1-2 0.843 | day3 0.468 | 0.4s *
+ep 11 loss 2.2235 | acc train 0.891 | held-out days1-2 0.856 | day3 0.495 | 0.4s *
+ep 12 loss 2.1504 | acc train 0.890 | held-out days1-2 0.840 | day3 0.503 | 0.4s 
+ep 13 loss 2.1213 | acc train 0.902 | held-out days1-2 0.860 | day3 0.496 | 0.5s *
+ep 14 loss 2.1173 | acc train 0.906 | held-out days1-2 0.858 | day3 0.513 | 0.5s 
+ep 15 loss 2.0584 | acc train 0.910 | held-out days1-2 0.855 | day3 0.529 | 0.5s 
+ep 16 loss 2.0110 | acc train 0.912 | held-out days1-2 0.857 | day3 0.504 | 0.5s 
+ep 17 loss 2.0072 | acc train 0.916 | held-out days1-2 0.863 | day3 0.526 | 0.5s *
+ep 18 loss 1.9343 | acc train 0.925 | held-out days1-2 0.868 | day3 0.514 | 0.5s *
+ep 19 loss 1.9128 | acc train 0.928 | held-out days1-2 0.861 | day3 0.528 | 0.4s 
+ep 20 loss 1.8732 | acc train 0.929 | held-out days1-2 0.862 | day3 0.524 | 0.4s 
+ep 21 loss 1.8831 | acc train 0.931 | held-out days1-2 0.867 | day3 0.530 | 0.4s 
+ep 22 loss 1.8346 | acc train 0.940 | held-out days1-2 0.866 | day3 0.535 | 0.4s 
+ep 23 loss 1.8162 | acc train 0.942 | held-out days1-2 0.861 | day3 0.533 | 0.4s 
+ep 24 loss 1.7751 | acc train 0.944 | held-out days1-2 0.864 | day3 0.535 | 0.4s 
+ep 25 loss 1.7823 | acc train 0.947 | held-out days1-2 0.865 | day3 0.535 | 0.4s 
+ep 26 loss 1.7392 | acc train 0.948 | held-out days1-2 0.868 | day3 0.540 | 0.4s 
+ep 27 loss 1.7593 | acc train 0.948 | held-out days1-2 0.864 | day3 0.542 | 0.4s 
+ep 28 loss 1.7144 | acc train 0.952 | held-out days1-2 0.867 | day3 0.543 | 0.4s 
+early stop: no improvement for 10 epochs
+done. train time 14s, best es_acc 0.868 (epoch 18) -> runs/embed_es_seed3/best.pt
+variant=embed_es kind=embed score=proto seed=3 best epoch=18
+threshold (95th pct of known scores on day-3 half A): 0.7568
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.903  0.159   0.346     0.707  0.018   0.135   0.879  0.885    0.652
+day3        0.700  0.356   0.168     0.222  0.042   0.142   0.540  0.494    0.408
+day4        0.625  0.416   0.082     0.180  0.070   0.115   0.456  0.403    0.334
+day 4, packets per decision: k=1: AUROC 0.625, unk rejected 0.115  k=5: AUROC 0.656, unk rejected 0.093  k=10: AUROC 0.661, unk rejected 0.098
+params 310,720 | inference 0.044 ms/packet
+saved to results/ (*_embed_es_seed3.*)
+=================== embed_nocross seed 3
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=3
+model=embed params=310,720
+ep  0 loss 4.0199 | acc train 0.446 | held-out days1-2 0.431 | day3 0.264 | 1.2s *
+ep  1 loss 3.6335 | acc train 0.600 | held-out days1-2 0.567 | day3 0.326 | 0.4s *
+ep  2 loss 3.3322 | acc train 0.683 | held-out days1-2 0.649 | day3 0.361 | 0.4s *
+ep  3 loss 3.1641 | acc train 0.720 | held-out days1-2 0.692 | day3 0.366 | 0.4s *
+ep  4 loss 3.0260 | acc train 0.774 | held-out days1-2 0.737 | day3 0.354 | 0.4s 
+ep  5 loss 2.9092 | acc train 0.818 | held-out days1-2 0.780 | day3 0.450 | 0.4s *
+ep  6 loss 2.8264 | acc train 0.842 | held-out days1-2 0.801 | day3 0.443 | 0.4s 
+ep  7 loss 2.8102 | acc train 0.854 | held-out days1-2 0.818 | day3 0.459 | 0.4s *
+ep  8 loss 2.7185 | acc train 0.874 | held-out days1-2 0.842 | day3 0.470 | 0.5s *
+ep  9 loss 2.7016 | acc train 0.883 | held-out days1-2 0.844 | day3 0.475 | 0.5s *
+ep 10 loss 2.6794 | acc train 0.886 | held-out days1-2 0.851 | day3 0.479 | 0.5s *
+ep 11 loss 2.6290 | acc train 0.892 | held-out days1-2 0.844 | day3 0.495 | 0.5s *
+ep 12 loss 2.6041 | acc train 0.898 | held-out days1-2 0.859 | day3 0.490 | 0.5s 
+ep 13 loss 2.5335 | acc train 0.904 | held-out days1-2 0.862 | day3 0.509 | 0.5s *
+ep 14 loss 2.5149 | acc train 0.907 | held-out days1-2 0.867 | day3 0.500 | 0.5s 
+ep 15 loss 2.5048 | acc train 0.910 | held-out days1-2 0.870 | day3 0.502 | 0.4s 
+ep 16 loss 2.5223 | acc train 0.915 | held-out days1-2 0.863 | day3 0.511 | 0.4s *
+ep 17 loss 2.4405 | acc train 0.918 | held-out days1-2 0.866 | day3 0.528 | 0.4s *
+ep 18 loss 2.4074 | acc train 0.918 | held-out days1-2 0.865 | day3 0.517 | 0.4s 
+ep 19 loss 2.3942 | acc train 0.926 | held-out days1-2 0.870 | day3 0.517 | 0.4s 
+ep 20 loss 2.3639 | acc train 0.930 | held-out days1-2 0.872 | day3 0.525 | 0.4s 
+ep 21 loss 2.3279 | acc train 0.934 | held-out days1-2 0.864 | day3 0.533 | 0.4s *
+ep 22 loss 2.3229 | acc train 0.939 | held-out days1-2 0.876 | day3 0.525 | 0.4s 
+ep 23 loss 2.2888 | acc train 0.940 | held-out days1-2 0.880 | day3 0.534 | 0.4s *
+ep 24 loss 2.3038 | acc train 0.943 | held-out days1-2 0.879 | day3 0.539 | 0.4s *
+ep 25 loss 2.2811 | acc train 0.947 | held-out days1-2 0.877 | day3 0.535 | 0.4s 
+ep 26 loss 2.2679 | acc train 0.948 | held-out days1-2 0.877 | day3 0.537 | 0.4s 
+ep 27 loss 2.2654 | acc train 0.949 | held-out days1-2 0.879 | day3 0.536 | 0.4s 
+ep 28 loss 2.2851 | acc train 0.950 | held-out days1-2 0.880 | day3 0.536 | 0.4s 
+ep 29 loss 2.2883 | acc train 0.950 | held-out days1-2 0.879 | day3 0.538 | 0.4s 
+done. train time 14s, best day3_acc 0.539 (epoch 24) -> runs/embed_nocross_seed3/best.pt
+variant=embed_nocross kind=embed score=proto seed=3 best epoch=24
+threshold (95th pct of known scores on day-3 half A): 0.7106
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.901  0.172   0.441     0.670  0.017   0.115   0.883  0.891    0.649
+day3        0.695  0.349   0.133     0.218  0.054   0.140   0.553  0.502    0.412
+day4        0.681  0.367   0.094     0.244  0.075   0.151   0.466  0.413    0.350
+day 4, packets per decision: k=1: AUROC 0.681, unk rejected 0.151  k=5: AUROC 0.717, unk rejected 0.261  k=10: AUROC 0.724, unk rejected 0.244
+params 310,720 | inference 0.034 ms/packet
+saved to results/ (*_embed_nocross_seed3.*)
+=================== embed_triplet seed 3
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=3
+model=embed params=310,720
+ep  0 loss 0.2675 | acc train 0.417 | held-out days1-2 0.335 | day3 0.214 | 1.3s *
+ep  1 loss 0.2107 | acc train 0.534 | held-out days1-2 0.411 | day3 0.268 | 0.4s *
+ep  2 loss 0.2062 | acc train 0.605 | held-out days1-2 0.481 | day3 0.310 | 0.5s *
+ep  3 loss 0.2044 | acc train 0.652 | held-out days1-2 0.528 | day3 0.324 | 0.5s *
+ep  4 loss 0.2033 | acc train 0.690 | held-out days1-2 0.556 | day3 0.342 | 0.5s *
+ep  5 loss 0.2027 | acc train 0.721 | held-out days1-2 0.585 | day3 0.363 | 0.5s *
+ep  6 loss 0.2020 | acc train 0.751 | held-out days1-2 0.610 | day3 0.394 | 0.5s *
+ep  7 loss 0.2017 | acc train 0.766 | held-out days1-2 0.636 | day3 0.408 | 0.5s *
+ep  8 loss 0.2013 | acc train 0.797 | held-out days1-2 0.651 | day3 0.421 | 0.5s *
+ep  9 loss 0.2011 | acc train 0.817 | held-out days1-2 0.662 | day3 0.429 | 0.4s *
+ep 10 loss 0.2010 | acc train 0.824 | held-out days1-2 0.673 | day3 0.430 | 0.4s *
+ep 11 loss 0.2006 | acc train 0.838 | held-out days1-2 0.708 | day3 0.451 | 0.4s *
+ep 12 loss 0.2003 | acc train 0.835 | held-out days1-2 0.682 | day3 0.434 | 0.4s 
+ep 13 loss 0.2003 | acc train 0.844 | held-out days1-2 0.701 | day3 0.466 | 0.4s *
+ep 14 loss 0.2001 | acc train 0.857 | held-out days1-2 0.721 | day3 0.460 | 0.4s 
+ep 15 loss 0.1998 | acc train 0.866 | held-out days1-2 0.703 | day3 0.463 | 0.4s 
+ep 16 loss 0.1996 | acc train 0.873 | held-out days1-2 0.720 | day3 0.483 | 0.4s *
+ep 17 loss 0.1992 | acc train 0.879 | held-out days1-2 0.736 | day3 0.477 | 0.4s 
+ep 18 loss 0.1986 | acc train 0.877 | held-out days1-2 0.728 | day3 0.474 | 0.4s 
+ep 19 loss 0.1986 | acc train 0.888 | held-out days1-2 0.745 | day3 0.492 | 0.4s *
+ep 20 loss 0.1975 | acc train 0.893 | held-out days1-2 0.751 | day3 0.492 | 0.4s *
+ep 21 loss 0.1970 | acc train 0.893 | held-out days1-2 0.766 | day3 0.484 | 0.4s 
+ep 22 loss 0.1967 | acc train 0.897 | held-out days1-2 0.766 | day3 0.502 | 0.4s *
+ep 23 loss 0.1957 | acc train 0.907 | held-out days1-2 0.762 | day3 0.504 | 0.4s *
+ep 24 loss 0.1935 | acc train 0.914 | held-out days1-2 0.772 | day3 0.506 | 0.5s *
+ep 25 loss 0.1933 | acc train 0.919 | held-out days1-2 0.785 | day3 0.508 | 0.5s *
+ep 26 loss 0.1898 | acc train 0.922 | held-out days1-2 0.788 | day3 0.517 | 0.5s *
+ep 27 loss 0.1907 | acc train 0.927 | held-out days1-2 0.787 | day3 0.517 | 0.5s 
+ep 28 loss 0.1880 | acc train 0.923 | held-out days1-2 0.779 | day3 0.512 | 0.5s 
+ep 29 loss 0.1876 | acc train 0.924 | held-out days1-2 0.782 | day3 0.513 | 0.5s 
+done. train time 15s, best day3_acc 0.517 (epoch 26) -> runs/embed_triplet_seed3/best.pt
+variant=embed_triplet kind=embed score=proto seed=3 best epoch=26
+threshold (95th pct of known scores on day-3 half A): 0.0346
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.832  0.257   0.338     0.497  0.015   0.094   0.779  0.793    0.572
+day3        0.661  0.396   0.131     0.206  0.050   0.131   0.529  0.497    0.395
+day4        0.636  0.410   0.116     0.170  0.063   0.168   0.408  0.379    0.320
+day 4, packets per decision: k=1: AUROC 0.636, unk rejected 0.168  k=5: AUROC 0.657, unk rejected 0.190  k=10: AUROC 0.661, unk rejected 0.200
+params 310,720 | inference 0.036 ms/packet
+saved to results/ (*_embed_triplet_seed3.*)
+=================== embed seed 4
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=4
+model=embed params=310,720
+ep  0 loss 4.3022 | acc train 0.399 | held-out days1-2 0.344 | day3 0.241 | 1.7s *
+ep  1 loss 3.8036 | acc train 0.534 | held-out days1-2 0.474 | day3 0.298 | 0.4s *
+ep  2 loss 3.4405 | acc train 0.579 | held-out days1-2 0.530 | day3 0.314 | 0.4s *
+ep  3 loss 3.2076 | acc train 0.713 | held-out days1-2 0.667 | day3 0.368 | 0.4s *
+ep  4 loss 2.9295 | acc train 0.744 | held-out days1-2 0.694 | day3 0.396 | 0.4s *
+ep  5 loss 2.8075 | acc train 0.798 | held-out days1-2 0.733 | day3 0.447 | 0.4s *
+ep  6 loss 2.6683 | acc train 0.818 | held-out days1-2 0.775 | day3 0.444 | 0.4s 
+ep  7 loss 2.5851 | acc train 0.851 | held-out days1-2 0.803 | day3 0.462 | 0.4s *
+ep  8 loss 2.4501 | acc train 0.853 | held-out days1-2 0.798 | day3 0.484 | 0.4s *
+ep  9 loss 2.3783 | acc train 0.872 | held-out days1-2 0.828 | day3 0.489 | 0.4s *
+ep 10 loss 2.3192 | acc train 0.877 | held-out days1-2 0.831 | day3 0.497 | 0.4s *
+ep 11 loss 2.3191 | acc train 0.883 | held-out days1-2 0.830 | day3 0.491 | 0.4s 
+ep 12 loss 2.2458 | acc train 0.894 | held-out days1-2 0.843 | day3 0.495 | 0.4s 
+ep 13 loss 2.1739 | acc train 0.893 | held-out days1-2 0.840 | day3 0.507 | 0.4s *
+ep 14 loss 2.1084 | acc train 0.898 | held-out days1-2 0.843 | day3 0.507 | 0.4s 
+ep 15 loss 2.1222 | acc train 0.901 | held-out days1-2 0.854 | day3 0.504 | 0.4s 
+ep 16 loss 2.1313 | acc train 0.909 | held-out days1-2 0.854 | day3 0.520 | 0.4s *
+ep 17 loss 2.0354 | acc train 0.913 | held-out days1-2 0.865 | day3 0.522 | 0.5s *
+ep 18 loss 2.0042 | acc train 0.914 | held-out days1-2 0.861 | day3 0.513 | 0.5s 
+ep 19 loss 1.9947 | acc train 0.920 | held-out days1-2 0.862 | day3 0.526 | 0.5s *
+ep 20 loss 1.9294 | acc train 0.921 | held-out days1-2 0.864 | day3 0.525 | 0.5s 
+ep 21 loss 1.8864 | acc train 0.926 | held-out days1-2 0.859 | day3 0.540 | 0.5s *
+ep 22 loss 1.9185 | acc train 0.929 | held-out days1-2 0.865 | day3 0.534 | 0.5s 
+ep 23 loss 1.8261 | acc train 0.932 | held-out days1-2 0.868 | day3 0.550 | 0.6s *
+ep 24 loss 1.8455 | acc train 0.936 | held-out days1-2 0.872 | day3 0.539 | 0.4s 
+ep 25 loss 1.8186 | acc train 0.937 | held-out days1-2 0.864 | day3 0.548 | 0.5s 
+ep 26 loss 1.8277 | acc train 0.942 | held-out days1-2 0.865 | day3 0.549 | 0.4s 
+ep 27 loss 1.7912 | acc train 0.942 | held-out days1-2 0.870 | day3 0.552 | 0.4s *
+ep 28 loss 1.8047 | acc train 0.941 | held-out days1-2 0.871 | day3 0.554 | 0.4s *
+ep 29 loss 1.7797 | acc train 0.942 | held-out days1-2 0.870 | day3 0.550 | 0.4s 
+done. train time 15s, best day3_acc 0.554 (epoch 28) -> runs/embed_seed4/best.pt
+variant=embed kind=embed score=proto seed=4 best epoch=28
+threshold (95th pct of known scores on day-3 half A): 0.8279
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.909  0.167   0.438     0.720  0.006   0.048   0.867  0.877    0.625
+day3        0.656  0.395   0.052     0.248  0.052   0.054   0.570  0.516    0.399
+day4        0.678  0.376   0.099     0.239  0.046   0.089   0.413  0.371    0.305
+day 4, packets per decision: k=1: AUROC 0.678, unk rejected 0.089  k=5: AUROC 0.717, unk rejected 0.061  k=10: AUROC 0.724, unk rejected 0.015
+params 310,720 | inference 0.035 ms/packet
+saved to results/ (*_embed_seed4.*)
+=================== softmax seed 4
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=4
+model=softmax params=315,364
+ep  0 loss 3.7847 | acc train 0.394 | held-out days1-2 0.368 | day3 0.220 | 1.0s *
+ep  1 loss 2.4231 | acc train 0.658 | held-out days1-2 0.592 | day3 0.359 | 0.3s *
+ep  2 loss 1.4772 | acc train 0.791 | held-out days1-2 0.739 | day3 0.424 | 0.3s *
+ep  3 loss 0.9676 | acc train 0.859 | held-out days1-2 0.823 | day3 0.501 | 0.3s *
+ep  4 loss 0.7301 | acc train 0.874 | held-out days1-2 0.843 | day3 0.495 | 0.3s 
+ep  5 loss 0.6044 | acc train 0.901 | held-out days1-2 0.862 | day3 0.516 | 0.3s *
+ep  6 loss 0.5276 | acc train 0.897 | held-out days1-2 0.861 | day3 0.510 | 0.3s 
+ep  7 loss 0.4879 | acc train 0.859 | held-out days1-2 0.804 | day3 0.461 | 0.3s 
+ep  8 loss 0.4386 | acc train 0.919 | held-out days1-2 0.875 | day3 0.548 | 0.3s *
+ep  9 loss 0.4072 | acc train 0.919 | held-out days1-2 0.864 | day3 0.555 | 0.3s *
+ep 10 loss 0.3853 | acc train 0.911 | held-out days1-2 0.847 | day3 0.526 | 0.3s 
+ep 11 loss 0.3570 | acc train 0.920 | held-out days1-2 0.848 | day3 0.553 | 0.3s 
+ep 12 loss 0.3336 | acc train 0.930 | held-out days1-2 0.863 | day3 0.530 | 0.4s 
+ep 13 loss 0.3179 | acc train 0.934 | held-out days1-2 0.870 | day3 0.580 | 0.3s *
+ep 14 loss 0.2957 | acc train 0.931 | held-out days1-2 0.863 | day3 0.553 | 0.4s 
+ep 15 loss 0.2733 | acc train 0.934 | held-out days1-2 0.861 | day3 0.522 | 0.4s 
+ep 16 loss 0.2569 | acc train 0.945 | held-out days1-2 0.852 | day3 0.543 | 0.4s 
+ep 17 loss 0.2407 | acc train 0.948 | held-out days1-2 0.864 | day3 0.556 | 0.4s 
+ep 18 loss 0.2233 | acc train 0.956 | held-out days1-2 0.879 | day3 0.570 | 0.4s 
+ep 19 loss 0.2056 | acc train 0.958 | held-out days1-2 0.877 | day3 0.591 | 0.4s *
+ep 20 loss 0.1911 | acc train 0.961 | held-out days1-2 0.880 | day3 0.582 | 0.4s 
+ep 21 loss 0.1778 | acc train 0.964 | held-out days1-2 0.879 | day3 0.580 | 0.4s 
+ep 22 loss 0.1615 | acc train 0.967 | held-out days1-2 0.875 | day3 0.579 | 0.4s 
+ep 23 loss 0.1484 | acc train 0.973 | held-out days1-2 0.877 | day3 0.577 | 0.3s 
+ep 24 loss 0.1383 | acc train 0.974 | held-out days1-2 0.878 | day3 0.577 | 0.3s 
+ep 25 loss 0.1296 | acc train 0.977 | held-out days1-2 0.881 | day3 0.586 | 0.3s 
+ep 26 loss 0.1203 | acc train 0.980 | held-out days1-2 0.877 | day3 0.586 | 0.4s 
+ep 27 loss 0.1166 | acc train 0.980 | held-out days1-2 0.880 | day3 0.581 | 0.3s 
+ep 28 loss 0.1132 | acc train 0.981 | held-out days1-2 0.878 | day3 0.586 | 0.3s 
+ep 29 loss 0.1099 | acc train 0.981 | held-out days1-2 0.881 | day3 0.587 | 0.4s 
+early stop: no improvement for 10 epochs
+done. train time 11s, best day3_acc 0.591 (epoch 19) -> runs/softmax_seed4/best.pt
+variant=softmax kind=softmax score=softmax seed=4 best epoch=19
+threshold (95th pct of known scores on day-3 half A): 0.8065
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.854  0.194   0.088     0.686  0.041   0.067   0.903  0.904    0.634
+day3        0.697  0.362   0.095     0.315  0.045   0.090   0.605  0.555    0.436
+day4        0.589  0.445   0.038     0.222  0.076   0.057   0.477  0.415    0.329
+day 4, packets per decision: k=1: AUROC 0.589, unk rejected 0.057  k=5: AUROC 0.608, unk rejected 0.046  k=10: AUROC 0.610, unk rejected 0.024
+params 315,364 | inference 0.033 ms/packet
+saved to results/ (*_softmax_seed4.*)
+variant=softmax_proto kind=softmax score=proto seed=4 best epoch=19
+threshold (95th pct of known scores on day-3 half A): 0.6819
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.916  0.153   0.512     0.710  0.009   0.052   0.884  0.902    0.637
+day3        0.714  0.333   0.060     0.345  0.050   0.058   0.619  0.564    0.434
+day4        0.687  0.360   0.111     0.208  0.037   0.085   0.458  0.408    0.337
+day 4, packets per decision: k=1: AUROC 0.687, unk rejected 0.085  k=5: AUROC 0.720, unk rejected 0.059  k=10: AUROC 0.723, unk rejected 0.073
+params 315,364 | inference 0.034 ms/packet
+saved to results/ (*_softmax_proto_seed4.*)
+=================== embed_aug seed 4
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=4
+model=embed params=310,720
+ep  0 loss 4.3656 | acc train 0.381 | held-out days1-2 0.386 | day3 0.260 | 1.3s *
+ep  1 loss 3.9578 | acc train 0.488 | held-out days1-2 0.496 | day3 0.281 | 0.5s *
+ep  2 loss 3.6101 | acc train 0.576 | held-out days1-2 0.557 | day3 0.330 | 0.5s *
+ep  3 loss 3.3596 | acc train 0.686 | held-out days1-2 0.647 | day3 0.363 | 0.5s *
+ep  4 loss 3.1134 | acc train 0.726 | held-out days1-2 0.709 | day3 0.389 | 0.5s *
+ep  5 loss 3.0233 | acc train 0.765 | held-out days1-2 0.752 | day3 0.419 | 0.5s *
+ep  6 loss 2.8371 | acc train 0.798 | held-out days1-2 0.789 | day3 0.433 | 0.5s *
+ep  7 loss 2.7573 | acc train 0.811 | held-out days1-2 0.797 | day3 0.456 | 0.4s *
+ep  8 loss 2.6622 | acc train 0.835 | held-out days1-2 0.819 | day3 0.488 | 0.4s *
+ep  9 loss 2.5579 | acc train 0.848 | held-out days1-2 0.831 | day3 0.458 | 0.4s 
+ep 10 loss 2.5242 | acc train 0.854 | held-out days1-2 0.845 | day3 0.500 | 0.4s *
+ep 11 loss 2.4917 | acc train 0.867 | held-out days1-2 0.851 | day3 0.513 | 0.4s *
+ep 12 loss 2.4239 | acc train 0.873 | held-out days1-2 0.854 | day3 0.503 | 0.4s 
+ep 13 loss 2.3671 | acc train 0.874 | held-out days1-2 0.861 | day3 0.509 | 0.4s 
+ep 14 loss 2.2977 | acc train 0.879 | held-out days1-2 0.870 | day3 0.504 | 0.4s 
+ep 15 loss 2.3046 | acc train 0.877 | held-out days1-2 0.865 | day3 0.499 | 0.4s 
+ep 16 loss 2.3666 | acc train 0.881 | held-out days1-2 0.870 | day3 0.517 | 0.4s *
+ep 17 loss 2.2579 | acc train 0.885 | held-out days1-2 0.870 | day3 0.530 | 0.4s *
+ep 18 loss 2.2387 | acc train 0.884 | held-out days1-2 0.868 | day3 0.528 | 0.4s 
+ep 19 loss 2.2632 | acc train 0.889 | held-out days1-2 0.867 | day3 0.536 | 0.4s *
+ep 20 loss 2.1825 | acc train 0.891 | held-out days1-2 0.876 | day3 0.528 | 0.4s 
+ep 21 loss 2.1753 | acc train 0.890 | held-out days1-2 0.873 | day3 0.543 | 0.5s *
+ep 22 loss 2.1915 | acc train 0.892 | held-out days1-2 0.878 | day3 0.543 | 0.5s 
+ep 23 loss 2.1254 | acc train 0.895 | held-out days1-2 0.880 | day3 0.554 | 0.5s *
+ep 24 loss 2.1579 | acc train 0.894 | held-out days1-2 0.878 | day3 0.555 | 0.5s *
+ep 25 loss 2.1052 | acc train 0.894 | held-out days1-2 0.875 | day3 0.567 | 0.5s *
+ep 26 loss 2.1414 | acc train 0.895 | held-out days1-2 0.878 | day3 0.561 | 0.5s 
+ep 27 loss 2.1082 | acc train 0.896 | held-out days1-2 0.878 | day3 0.556 | 0.5s 
+ep 28 loss 2.1159 | acc train 0.896 | held-out days1-2 0.879 | day3 0.558 | 0.6s 
+ep 29 loss 2.0919 | acc train 0.895 | held-out days1-2 0.878 | day3 0.559 | 0.4s 
+done. train time 15s, best day3_acc 0.567 (epoch 25) -> runs/embed_aug_seed4/best.pt
+variant=embed_aug kind=embed score=proto seed=4 best epoch=25
+threshold (95th pct of known scores on day-3 half A): 0.7463
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.945  0.112   0.699     0.796  0.001   0.079   0.876  0.895    0.644
+day3        0.647  0.392   0.070     0.211  0.053   0.075   0.593  0.536    0.420
+day4        0.698  0.337   0.056     0.269  0.074   0.094   0.438  0.375    0.315
+day 4, packets per decision: k=1: AUROC 0.698, unk rejected 0.094  k=5: AUROC 0.727, unk rejected 0.061  k=10: AUROC 0.729, unk rejected 0.059
+params 310,720 | inference 0.038 ms/packet
+saved to results/ (*_embed_aug_seed4.*)
+=================== softmax_aug seed 4
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=4
+model=softmax params=315,364
+ep  0 loss 3.8047 | acc train 0.367 | held-out days1-2 0.350 | day3 0.242 | 1.2s *
+ep  1 loss 2.4996 | acc train 0.657 | held-out days1-2 0.651 | day3 0.391 | 0.4s *
+ep  2 loss 1.5690 | acc train 0.780 | held-out days1-2 0.773 | day3 0.430 | 0.3s *
+ep  3 loss 1.0399 | acc train 0.846 | held-out days1-2 0.834 | day3 0.527 | 0.3s *
+ep  4 loss 0.7852 | acc train 0.876 | held-out days1-2 0.861 | day3 0.521 | 0.3s 
+ep  5 loss 0.6635 | acc train 0.877 | held-out days1-2 0.869 | day3 0.543 | 0.3s *
+ep  6 loss 0.5876 | acc train 0.886 | held-out days1-2 0.876 | day3 0.533 | 0.3s 
+ep  7 loss 0.5493 | acc train 0.829 | held-out days1-2 0.816 | day3 0.512 | 0.3s 
+ep  8 loss 0.5155 | acc train 0.895 | held-out days1-2 0.879 | day3 0.560 | 0.3s *
+ep  9 loss 0.4867 | acc train 0.898 | held-out days1-2 0.879 | day3 0.566 | 0.3s *
+ep 10 loss 0.4766 | acc train 0.903 | held-out days1-2 0.882 | day3 0.580 | 0.3s *
+ep 11 loss 0.4518 | acc train 0.906 | held-out days1-2 0.886 | day3 0.586 | 0.3s *
+ep 12 loss 0.4377 | acc train 0.901 | held-out days1-2 0.879 | day3 0.576 | 0.3s 
+ep 13 loss 0.4324 | acc train 0.904 | held-out days1-2 0.885 | day3 0.581 | 0.3s 
+ep 14 loss 0.4096 | acc train 0.908 | held-out days1-2 0.886 | day3 0.569 | 0.4s 
+ep 15 loss 0.4023 | acc train 0.909 | held-out days1-2 0.881 | day3 0.573 | 0.3s 
+ep 16 loss 0.3919 | acc train 0.914 | held-out days1-2 0.890 | day3 0.586 | 0.3s 
+ep 17 loss 0.3815 | acc train 0.914 | held-out days1-2 0.887 | day3 0.611 | 0.3s *
+ep 18 loss 0.3771 | acc train 0.916 | held-out days1-2 0.893 | day3 0.581 | 0.3s 
+ep 19 loss 0.3620 | acc train 0.917 | held-out days1-2 0.890 | day3 0.600 | 0.3s 
+ep 20 loss 0.3565 | acc train 0.920 | held-out days1-2 0.891 | day3 0.599 | 0.3s 
+ep 21 loss 0.3510 | acc train 0.919 | held-out days1-2 0.890 | day3 0.604 | 0.3s 
+ep 22 loss 0.3394 | acc train 0.920 | held-out days1-2 0.888 | day3 0.613 | 0.4s *
+ep 23 loss 0.3332 | acc train 0.922 | held-out days1-2 0.893 | day3 0.596 | 0.4s 
+ep 24 loss 0.3287 | acc train 0.923 | held-out days1-2 0.892 | day3 0.600 | 0.4s 
+ep 25 loss 0.3215 | acc train 0.925 | held-out days1-2 0.891 | day3 0.604 | 0.4s 
+ep 26 loss 0.3136 | acc train 0.924 | held-out days1-2 0.891 | day3 0.603 | 0.4s 
+ep 27 loss 0.3129 | acc train 0.925 | held-out days1-2 0.890 | day3 0.605 | 0.4s 
+ep 28 loss 0.3109 | acc train 0.925 | held-out days1-2 0.890 | day3 0.604 | 0.4s 
+ep 29 loss 0.3118 | acc train 0.925 | held-out days1-2 0.891 | day3 0.607 | 0.4s 
+done. train time 11s, best day3_acc 0.613 (epoch 22) -> runs/softmax_aug_seed4/best.pt
+variant=softmax_aug kind=softmax score=softmax seed=4 best epoch=22
+threshold (95th pct of known scores on day-3 half A): 0.8548
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.878  0.145   0.048     0.818  0.050   0.045   0.926  0.932    0.637
+day3        0.722  0.340   0.076     0.342  0.043   0.061   0.641  0.592    0.453
+day4        0.637  0.400   0.034     0.211  0.051   0.035   0.464  0.404    0.322
+day 4, packets per decision: k=1: AUROC 0.637, unk rejected 0.035  k=5: AUROC 0.670, unk rejected 0.205  k=10: AUROC 0.675, unk rejected 0.141
+params 315,364 | inference 0.032 ms/packet
+saved to results/ (*_softmax_aug_seed4.*)
+variant=softmax_aug_proto kind=softmax score=proto seed=4 best epoch=22
+threshold (95th pct of known scores on day-3 half A): 0.7318
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.921  0.137   0.546     0.777  0.033   0.089   0.912  0.933    0.651
+day3        0.720  0.340   0.080     0.340  0.043   0.071   0.643  0.592    0.457
+day4        0.709  0.333   0.069     0.246  0.065   0.103   0.468  0.408    0.340
+day 4, packets per decision: k=1: AUROC 0.709, unk rejected 0.103  k=5: AUROC 0.738, unk rejected 0.166  k=10: AUROC 0.744, unk rejected 0.190
+params 315,364 | inference 0.040 ms/packet
+saved to results/ (*_softmax_aug_proto_seed4.*)
+=================== embed_es seed 4
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=es seed=4
+model=embed params=310,720
+ep  0 loss 4.3024 | acc train 0.400 | held-out days1-2 0.347 | day3 0.235 | 1.3s *
+ep  1 loss 3.7958 | acc train 0.527 | held-out days1-2 0.488 | day3 0.298 | 0.4s *
+ep  2 loss 3.4323 | acc train 0.568 | held-out days1-2 0.513 | day3 0.313 | 0.4s *
+ep  3 loss 3.2054 | acc train 0.713 | held-out days1-2 0.666 | day3 0.370 | 0.4s *
+ep  4 loss 2.9225 | acc train 0.742 | held-out days1-2 0.688 | day3 0.384 | 0.4s *
+ep  5 loss 2.8115 | acc train 0.787 | held-out days1-2 0.730 | day3 0.435 | 0.4s *
+ep  6 loss 2.6658 | acc train 0.820 | held-out days1-2 0.759 | day3 0.446 | 0.4s *
+ep  7 loss 2.5759 | acc train 0.844 | held-out days1-2 0.784 | day3 0.473 | 0.5s *
+ep  8 loss 2.4560 | acc train 0.854 | held-out days1-2 0.803 | day3 0.472 | 0.5s *
+ep  9 loss 2.3818 | acc train 0.870 | held-out days1-2 0.809 | day3 0.471 | 0.5s *
+ep 10 loss 2.3361 | acc train 0.878 | held-out days1-2 0.822 | day3 0.484 | 0.5s *
+ep 11 loss 2.3156 | acc train 0.881 | held-out days1-2 0.831 | day3 0.486 | 0.5s *
+ep 12 loss 2.2374 | acc train 0.897 | held-out days1-2 0.837 | day3 0.490 | 0.5s *
+ep 13 loss 2.1673 | acc train 0.895 | held-out days1-2 0.840 | day3 0.490 | 0.5s *
+ep 14 loss 2.0988 | acc train 0.902 | held-out days1-2 0.850 | day3 0.507 | 0.5s *
+ep 15 loss 2.1063 | acc train 0.899 | held-out days1-2 0.852 | day3 0.508 | 0.4s *
+ep 16 loss 2.1251 | acc train 0.907 | held-out days1-2 0.853 | day3 0.520 | 0.4s *
+ep 17 loss 2.0413 | acc train 0.911 | held-out days1-2 0.853 | day3 0.526 | 0.4s 
+ep 18 loss 2.0009 | acc train 0.916 | held-out days1-2 0.859 | day3 0.504 | 0.4s *
+ep 19 loss 1.9888 | acc train 0.922 | held-out days1-2 0.854 | day3 0.525 | 0.4s 
+ep 20 loss 1.9256 | acc train 0.921 | held-out days1-2 0.853 | day3 0.517 | 0.4s 
+ep 21 loss 1.8786 | acc train 0.927 | held-out days1-2 0.851 | day3 0.520 | 0.4s 
+ep 22 loss 1.9062 | acc train 0.930 | held-out days1-2 0.850 | day3 0.531 | 0.5s 
+ep 23 loss 1.8174 | acc train 0.933 | held-out days1-2 0.853 | day3 0.544 | 0.4s 
+ep 24 loss 1.8360 | acc train 0.936 | held-out days1-2 0.857 | day3 0.538 | 0.4s 
+ep 25 loss 1.8101 | acc train 0.939 | held-out days1-2 0.855 | day3 0.538 | 0.4s 
+ep 26 loss 1.8134 | acc train 0.941 | held-out days1-2 0.855 | day3 0.540 | 0.4s 
+ep 27 loss 1.7795 | acc train 0.941 | held-out days1-2 0.858 | day3 0.540 | 0.4s 
+ep 28 loss 1.7939 | acc train 0.943 | held-out days1-2 0.857 | day3 0.536 | 0.4s 
+early stop: no improvement for 10 epochs
+done. train time 14s, best es_acc 0.859 (epoch 18) -> runs/embed_es_seed4/best.pt
+variant=embed_es kind=embed score=proto seed=4 best epoch=18
+threshold (95th pct of known scores on day-3 half A): 0.7349
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.904  0.163   0.413     0.678  0.006   0.082   0.853  0.865    0.625
+day3        0.660  0.387   0.097     0.211  0.054   0.105   0.534  0.481    0.389
+day4        0.686  0.366   0.108     0.232  0.064   0.141   0.411  0.358    0.314
+day 4, packets per decision: k=1: AUROC 0.686, unk rejected 0.141  k=5: AUROC 0.730, unk rejected 0.215  k=10: AUROC 0.738, unk rejected 0.244
+params 310,720 | inference 0.036 ms/packet
+saved to results/ (*_embed_es_seed4.*)
+=================== embed_nocross seed 4
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=4
+model=embed params=310,720
+ep  0 loss 3.9817 | acc train 0.469 | held-out days1-2 0.442 | day3 0.262 | 1.3s *
+ep  1 loss 3.5750 | acc train 0.566 | held-out days1-2 0.533 | day3 0.313 | 0.4s *
+ep  2 loss 3.3642 | acc train 0.657 | held-out days1-2 0.639 | day3 0.328 | 0.5s *
+ep  3 loss 3.1861 | acc train 0.734 | held-out days1-2 0.701 | day3 0.393 | 0.5s *
+ep  4 loss 3.0751 | acc train 0.780 | held-out days1-2 0.733 | day3 0.411 | 0.5s *
+ep  5 loss 2.9679 | acc train 0.799 | held-out days1-2 0.753 | day3 0.417 | 0.5s *
+ep  6 loss 2.8720 | acc train 0.821 | held-out days1-2 0.763 | day3 0.446 | 0.5s *
+ep  7 loss 2.8248 | acc train 0.855 | held-out days1-2 0.794 | day3 0.461 | 0.5s *
+ep  8 loss 2.7748 | acc train 0.858 | held-out days1-2 0.806 | day3 0.465 | 0.5s *
+ep  9 loss 2.7402 | acc train 0.872 | held-out days1-2 0.814 | day3 0.482 | 0.4s *
+ep 10 loss 2.6662 | acc train 0.875 | held-out days1-2 0.823 | day3 0.491 | 0.4s *
+ep 11 loss 2.6691 | acc train 0.882 | held-out days1-2 0.835 | day3 0.496 | 0.4s *
+ep 12 loss 2.6336 | acc train 0.892 | held-out days1-2 0.819 | day3 0.507 | 0.4s *
+ep 13 loss 2.5929 | acc train 0.892 | held-out days1-2 0.833 | day3 0.491 | 0.4s 
+ep 14 loss 2.5478 | acc train 0.897 | held-out days1-2 0.839 | day3 0.512 | 0.4s *
+ep 15 loss 2.5071 | acc train 0.898 | held-out days1-2 0.831 | day3 0.504 | 0.4s 
+ep 16 loss 2.5164 | acc train 0.907 | held-out days1-2 0.835 | day3 0.517 | 0.4s *
+ep 17 loss 2.5010 | acc train 0.906 | held-out days1-2 0.840 | day3 0.522 | 0.4s *
+ep 18 loss 2.4629 | acc train 0.913 | held-out days1-2 0.848 | day3 0.512 | 0.4s 
+ep 19 loss 2.4295 | acc train 0.919 | held-out days1-2 0.848 | day3 0.534 | 0.4s *
+ep 20 loss 2.3871 | acc train 0.919 | held-out days1-2 0.840 | day3 0.533 | 0.4s 
+ep 21 loss 2.3816 | acc train 0.924 | held-out days1-2 0.842 | day3 0.541 | 0.4s *
+ep 22 loss 2.3841 | acc train 0.926 | held-out days1-2 0.848 | day3 0.532 | 0.5s 
+ep 23 loss 2.3513 | acc train 0.930 | held-out days1-2 0.852 | day3 0.534 | 0.4s 
+ep 24 loss 2.3531 | acc train 0.933 | held-out days1-2 0.853 | day3 0.533 | 0.4s 
+ep 25 loss 2.3863 | acc train 0.937 | held-out days1-2 0.854 | day3 0.538 | 0.5s 
+ep 26 loss 2.3413 | acc train 0.937 | held-out days1-2 0.854 | day3 0.533 | 0.5s 
+ep 27 loss 2.3220 | acc train 0.938 | held-out days1-2 0.858 | day3 0.532 | 0.5s 
+ep 28 loss 2.2756 | acc train 0.940 | held-out days1-2 0.858 | day3 0.536 | 0.5s 
+ep 29 loss 2.2660 | acc train 0.940 | held-out days1-2 0.859 | day3 0.536 | 0.5s 
+done. train time 15s, best day3_acc 0.541 (epoch 21) -> runs/embed_nocross_seed4/best.pt
+variant=embed_nocross kind=embed score=proto seed=4 best epoch=21
+threshold (95th pct of known scores on day-3 half A): 0.7235
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.909  0.169   0.439     0.701  0.003   0.065   0.854  0.866    0.623
+day3        0.676  0.368   0.089     0.212  0.050   0.092   0.559  0.506    0.403
+day4        0.668  0.380   0.098     0.200  0.050   0.098   0.406  0.346    0.302
+day 4, packets per decision: k=1: AUROC 0.668, unk rejected 0.098  k=5: AUROC 0.712, unk rejected 0.095  k=10: AUROC 0.717, unk rejected 0.107
+params 310,720 | inference 0.033 ms/packet
+saved to results/ (*_embed_nocross_seed4.*)
+=================== embed_triplet seed 4
+device=cuda | known devices=100 | train=7000 early-stop=1000 day3-val=2500 | select=day3 seed=4
+model=embed params=310,720
+ep  0 loss 0.2617 | acc train 0.427 | held-out days1-2 0.352 | day3 0.232 | 1.7s *
+ep  1 loss 0.2105 | acc train 0.525 | held-out days1-2 0.440 | day3 0.280 | 0.5s *
+ep  2 loss 0.2059 | acc train 0.574 | held-out days1-2 0.476 | day3 0.320 | 0.5s *
+ep  3 loss 0.2041 | acc train 0.639 | held-out days1-2 0.519 | day3 0.343 | 0.5s *
+ep  4 loss 0.2031 | acc train 0.669 | held-out days1-2 0.549 | day3 0.378 | 0.5s *
+ep  5 loss 0.2025 | acc train 0.704 | held-out days1-2 0.577 | day3 0.390 | 0.4s *
+ep  6 loss 0.2020 | acc train 0.716 | held-out days1-2 0.583 | day3 0.414 | 0.4s *
+ep  7 loss 0.2017 | acc train 0.743 | held-out days1-2 0.602 | day3 0.399 | 0.4s 
+ep  8 loss 0.2014 | acc train 0.768 | held-out days1-2 0.620 | day3 0.425 | 0.4s *
+ep  9 loss 0.2011 | acc train 0.782 | held-out days1-2 0.628 | day3 0.434 | 0.5s *
+ep 10 loss 0.2010 | acc train 0.803 | held-out days1-2 0.636 | day3 0.460 | 0.4s *
+ep 11 loss 0.2007 | acc train 0.814 | held-out days1-2 0.657 | day3 0.458 | 0.4s 
+ep 12 loss 0.2007 | acc train 0.829 | held-out days1-2 0.680 | day3 0.467 | 0.4s *
+ep 13 loss 0.2005 | acc train 0.839 | held-out days1-2 0.695 | day3 0.485 | 0.4s *
+ep 14 loss 0.2002 | acc train 0.830 | held-out days1-2 0.681 | day3 0.481 | 0.4s 
+ep 15 loss 0.2000 | acc train 0.852 | held-out days1-2 0.703 | day3 0.491 | 0.4s *
+ep 16 loss 0.2002 | acc train 0.865 | held-out days1-2 0.703 | day3 0.487 | 0.4s 
+ep 17 loss 0.1997 | acc train 0.877 | held-out days1-2 0.712 | day3 0.481 | 0.4s 
+ep 18 loss 0.1995 | acc train 0.877 | held-out days1-2 0.727 | day3 0.497 | 0.4s *
+ep 19 loss 0.1993 | acc train 0.888 | held-out days1-2 0.749 | day3 0.500 | 0.4s *
+ep 20 loss 0.1989 | acc train 0.890 | held-out days1-2 0.738 | day3 0.504 | 0.5s *
+ep 21 loss 0.1989 | acc train 0.904 | held-out days1-2 0.751 | day3 0.523 | 0.5s *
+ep 22 loss 0.1980 | acc train 0.905 | held-out days1-2 0.755 | day3 0.522 | 0.5s 
+ep 23 loss 0.1974 | acc train 0.900 | held-out days1-2 0.749 | day3 0.521 | 0.5s 
+ep 24 loss 0.1968 | acc train 0.907 | held-out days1-2 0.760 | day3 0.516 | 0.5s 
+ep 25 loss 0.1960 | acc train 0.913 | held-out days1-2 0.755 | day3 0.528 | 0.5s *
+ep 26 loss 0.1956 | acc train 0.919 | held-out days1-2 0.765 | day3 0.532 | 0.4s *
+ep 27 loss 0.1939 | acc train 0.917 | held-out days1-2 0.778 | day3 0.525 | 0.4s 
+ep 28 loss 0.1946 | acc train 0.920 | held-out days1-2 0.772 | day3 0.524 | 0.4s 
+ep 29 loss 0.1949 | acc train 0.920 | held-out days1-2 0.766 | day3 0.524 | 0.4s 
+done. train time 15s, best day3_acc 0.532 (epoch 26) -> runs/embed_triplet_seed4/best.pt
+variant=embed_triplet kind=embed score=proto seed=4 best epoch=26
+threshold (95th pct of known scores on day-3 half A): 0.0207
+
+            AUROC    EER  TPR@5%  KnAcc@5%    FRR  UnkRej  AccAcc     F1  OpenAcc
+same_day    0.816  0.262   0.251     0.474  0.013   0.063   0.758  0.776    0.549
+day3        0.636  0.412   0.093     0.200  0.042   0.079   0.538  0.513    0.389
+day4        0.644  0.394   0.083     0.187  0.043   0.072   0.366  0.345    0.269
+day 4, packets per decision: k=1: AUROC 0.644, unk rejected 0.072  k=5: AUROC 0.678, unk rejected 0.098  k=10: AUROC 0.685, unk rejected 0.093
+params 310,720 | inference 0.034 ms/packet
+saved to results/ (*_embed_triplet_seed4.*)
+VALIDATION (day 3 half A, known devices only) - used to choose the final model, never the test sets
+  embed                0.532 ± 0.021
+  softmax              0.591 ± 0.017
+  softmax_proto        0.590 ± 0.020
+  embed_aug            0.550 ± 0.016   <- final model (best validation among our variants)
+  softmax_aug          0.599 ± 0.024
+  softmax_aug_proto    0.580 ± 0.028
+  embed_es             0.511 ± 0.015
+  embed_nocross        0.522 ± 0.027
+  embed_triplet        0.519 ± 0.010
+
+embed: n=5 params 310,720 | inference 0.035 ms/packet | train 15s
+softmax: n=5 params 315,364 | inference 0.032 ms/packet | train 11s
+softmax_proto: n=5 params 315,364 | inference 0.037 ms/packet | train 11s
+embed_aug: n=5 params 310,720 | inference 0.038 ms/packet | train 15s
+softmax_aug: n=5 params 315,364 | inference 0.036 ms/packet | train 10s
+softmax_aug_proto: n=5 params 315,364 | inference 0.035 ms/packet | train 10s
+embed_es: n=5 params 310,720 | inference 0.037 ms/packet | train 14s
+embed_nocross: n=5 params 310,720 | inference 0.038 ms/packet | train 14s
+embed_triplet: n=5 params 310,720 | inference 0.037 ms/packet | train 14s
+
+variant            test                   seeds      auroc          eer            tpr_at_fpr0.05  known_acc_at_far0.05  frr_known_rejected  unknown_rejected  rogue_precision  acc_accepted_known  precision_accepted_known  recall_accepted_known  macro_f1_accepted_known  open_set_acc 
+embed              same_day               0 1 2 3 4  0.909 ± 0.003  0.165 ± 0.002  0.467 ± 0.035   0.702 ± 0.020         0.009 ± 0.003       0.095 ± 0.032     0.801 ± 0.034    0.874 ± 0.009       0.900 ± 0.009             0.874 ± 0.009          0.883 ± 0.009            0.641 ± 0.011
+embed              day3 (validation day)  0 1 2 3 4  0.675 ± 0.019  0.374 ± 0.014  0.089 ± 0.040   0.232 ± 0.014         0.049 ± 0.005       0.085 ± 0.032     0.404 ± 0.105    0.554 ± 0.019       0.505 ± 0.019             0.536 ± 0.016          0.498 ± 0.020            0.398 ± 0.016
+embed              day4                   0 1 2 3 4  0.653 ± 0.013  0.390 ± 0.009  0.092 ± 0.011   0.190 ± 0.028         0.053 ± 0.007       0.095 ± 0.016     0.423 ± 0.029    0.454 ± 0.033       0.411 ± 0.022             0.438 ± 0.030          0.401 ± 0.030            0.333 ± 0.023
+softmax            same_day               0 1 2 3 4  0.884 ± 0.016  0.169 ± 0.014  0.160 ± 0.037   0.750 ± 0.036         0.028 ± 0.007       0.065 ± 0.012     0.492 ± 0.055    0.902 ± 0.007       0.917 ± 0.005             0.899 ± 0.006          0.904 ± 0.006            0.641 ± 0.007
+softmax            day3 (validation day)  0 1 2 3 4  0.692 ± 0.017  0.362 ± 0.016  0.073 ± 0.017   0.323 ± 0.018         0.047 ± 0.005       0.069 ± 0.014     0.372 ± 0.060    0.621 ± 0.020       0.564 ± 0.032             0.607 ± 0.019          0.564 ± 0.026            0.439 ± 0.014
+softmax            day4                   0 1 2 3 4  0.655 ± 0.033  0.395 ± 0.025  0.071 ± 0.018   0.291 ± 0.040         0.052 ± 0.014       0.070 ± 0.010     0.365 ± 0.072    0.516 ± 0.033       0.455 ± 0.031             0.501 ± 0.035          0.457 ± 0.034            0.368 ± 0.025
+softmax_proto      same_day               0 1 2 3 4  0.918 ± 0.007  0.152 ± 0.007  0.511 ± 0.060   0.735 ± 0.023         0.012 ± 0.004       0.088 ± 0.026     0.749 ± 0.025    0.888 ± 0.006       0.930 ± 0.006             0.888 ± 0.006          0.903 ± 0.006            0.648 ± 0.008
+softmax_proto      day3 (validation day)  0 1 2 3 4  0.703 ± 0.010  0.347 ± 0.010  0.099 ± 0.029   0.294 ± 0.036         0.050 ± 0.001       0.099 ± 0.031     0.437 ± 0.079    0.623 ± 0.018       0.575 ± 0.030             0.605 ± 0.020          0.569 ± 0.026            0.448 ± 0.017
+softmax_proto      day4                   0 1 2 3 4  0.683 ± 0.015  0.367 ± 0.013  0.117 ± 0.013   0.221 ± 0.036         0.041 ± 0.006       0.095 ± 0.023     0.485 ± 0.028    0.508 ± 0.037       0.464 ± 0.032             0.496 ± 0.036          0.457 ± 0.035            0.373 ± 0.024
+embed_aug          same_day               0 1 2 3 4  0.946 ± 0.003  0.114 ± 0.005  0.695 ± 0.037   0.797 ± 0.012         0.005 ± 0.004       0.114 ± 0.040     0.912 ± 0.057    0.882 ± 0.009       0.924 ± 0.007             0.882 ± 0.009          0.896 ± 0.008            0.656 ± 0.013
+embed_aug          day3 (validation day)  0 1 2 3 4  0.698 ± 0.035  0.353 ± 0.023  0.136 ± 0.065   0.239 ± 0.050         0.048 ± 0.004       0.129 ± 0.058     0.501 ± 0.123    0.575 ± 0.016       0.531 ± 0.017             0.554 ± 0.016          0.516 ± 0.022            0.426 ± 0.021
+embed_aug          day4                   0 1 2 3 4  0.664 ± 0.021  0.382 ± 0.026  0.094 ± 0.036   0.211 ± 0.047         0.062 ± 0.020       0.112 ± 0.042     0.420 ± 0.088    0.476 ± 0.041       0.434 ± 0.038             0.457 ± 0.041          0.417 ± 0.039            0.349 ± 0.031
+softmax_aug        same_day               0 1 2 3 4  0.881 ± 0.004  0.145 ± 0.009  0.063 ± 0.011   0.809 ± 0.015         0.040 ± 0.008       0.050 ± 0.003     0.348 ± 0.059    0.920 ± 0.012       0.946 ± 0.003             0.918 ± 0.012          0.927 ± 0.008            0.641 ± 0.006
+softmax_aug        day3 (validation day)  0 1 2 3 4  0.682 ± 0.021  0.370 ± 0.016  0.046 ± 0.016   0.316 ± 0.019         0.046 ± 0.005       0.041 ± 0.012     0.263 ± 0.059    0.628 ± 0.028       0.573 ± 0.045             0.621 ± 0.025          0.573 ± 0.033            0.437 ± 0.020
+softmax_aug        day4                   0 1 2 3 4  0.667 ± 0.016  0.380 ± 0.012  0.055 ± 0.019   0.290 ± 0.047         0.048 ± 0.006       0.049 ± 0.010     0.296 ± 0.067    0.504 ± 0.036       0.452 ± 0.039             0.495 ± 0.036          0.444 ± 0.039            0.355 ± 0.026
+softmax_aug_proto  same_day               0 1 2 3 4  0.897 ± 0.015  0.150 ± 0.008  0.286 ± 0.182   0.662 ± 0.180         0.036 ± 0.005       0.067 ± 0.012     0.434 ± 0.065    0.915 ± 0.011       0.960 ± 0.007             0.915 ± 0.011          0.929 ± 0.011            0.645 ± 0.006
+softmax_aug_proto  day3 (validation day)  0 1 2 3 4  0.684 ± 0.025  0.360 ± 0.017  0.077 ± 0.009   0.255 ± 0.057         0.043 ± 0.003       0.066 ± 0.007     0.388 ± 0.033    0.613 ± 0.030       0.561 ± 0.048             0.603 ± 0.031          0.559 ± 0.038            0.435 ± 0.020
+softmax_aug_proto  day4                   0 1 2 3 4  0.674 ± 0.031  0.365 ± 0.025  0.083 ± 0.013   0.201 ± 0.084         0.049 ± 0.010       0.081 ± 0.021     0.400 ± 0.041    0.502 ± 0.033       0.455 ± 0.036             0.494 ± 0.036          0.446 ± 0.037            0.362 ± 0.021
+embed_es           same_day               0 1 2 3 4  0.906 ± 0.004  0.163 ± 0.008  0.441 ± 0.055   0.681 ± 0.015         0.010 ± 0.004       0.101 ± 0.032     0.800 ± 0.048    0.866 ± 0.009       0.896 ± 0.007             0.866 ± 0.009          0.876 ± 0.008            0.638 ± 0.010
+embed_es           day3 (validation day)  0 1 2 3 4  0.676 ± 0.018  0.371 ± 0.013  0.108 ± 0.040   0.215 ± 0.013         0.050 ± 0.004       0.106 ± 0.033     0.454 ± 0.103    0.535 ± 0.014       0.493 ± 0.019             0.518 ± 0.013          0.481 ± 0.017            0.391 ± 0.013
+embed_es           day4                   0 1 2 3 4  0.648 ± 0.022  0.391 ± 0.017  0.091 ± 0.016   0.180 ± 0.035         0.064 ± 0.015       0.119 ± 0.029     0.433 ± 0.058    0.444 ± 0.028       0.402 ± 0.026             0.427 ± 0.026          0.390 ± 0.027            0.329 ± 0.017
+embed_nocross      same_day               0 1 2 3 4  0.912 ± 0.008  0.161 ± 0.010  0.494 ± 0.048   0.702 ± 0.027         0.011 ± 0.006       0.116 ± 0.035     0.834 ± 0.064    0.872 ± 0.011       0.899 ± 0.005             0.872 ± 0.011          0.881 ± 0.009            0.646 ± 0.013
+embed_nocross      day3 (validation day)  0 1 2 3 4  0.692 ± 0.013  0.360 ± 0.008  0.123 ± 0.042   0.245 ± 0.026         0.050 ± 0.003       0.121 ± 0.039     0.483 ± 0.091    0.539 ± 0.029       0.491 ± 0.031             0.523 ± 0.026          0.481 ± 0.031            0.399 ± 0.016
+embed_nocross      day4                   0 1 2 3 4  0.666 ± 0.014  0.383 ± 0.012  0.104 ± 0.022   0.214 ± 0.017         0.064 ± 0.011       0.133 ± 0.028     0.460 ± 0.051    0.447 ± 0.028       0.405 ± 0.032             0.431 ± 0.024          0.390 ± 0.029            0.335 ± 0.021
+embed_triplet      same_day               0 1 2 3 4  0.845 ± 0.018  0.234 ± 0.021  0.339 ± 0.058   0.495 ± 0.017         0.009 ± 0.004       0.092 ± 0.031     0.793 ± 0.094    0.789 ± 0.019       0.833 ± 0.020             0.789 ± 0.019          0.804 ± 0.019            0.581 ± 0.022
+embed_triplet      day3 (validation day)  0 1 2 3 4  0.639 ± 0.027  0.403 ± 0.015  0.110 ± 0.046   0.173 ± 0.025         0.046 ± 0.004       0.103 ± 0.043     0.458 ± 0.114    0.529 ± 0.018       0.521 ± 0.018             0.517 ± 0.018          0.496 ± 0.018            0.388 ± 0.024
+embed_triplet      day4                   0 1 2 3 4  0.601 ± 0.033  0.428 ± 0.022  0.074 ± 0.025   0.136 ± 0.038         0.063 ± 0.012       0.099 ± 0.038     0.384 ± 0.082    0.426 ± 0.039       0.425 ± 0.033             0.416 ± 0.035          0.396 ± 0.034            0.312 ± 0.023
+saved results/summary.csv
+
+variant            packets_per_decision  test      auroc          eer            frr_known_rejected  unknown_rejected  acc_accepted_known  open_set_acc 
+embed              1                     same_day  0.909 ± 0.003  0.165 ± 0.002  0.009 ± 0.003       0.095 ± 0.032     0.874 ± 0.009       0.641 ± 0.011
+embed              1                     day4      0.653 ± 0.013  0.390 ± 0.009  0.053 ± 0.007       0.095 ± 0.016     0.454 ± 0.033       0.333 ± 0.023
+embed              5                     same_day  0.978 ± 0.003  0.082 ± 0.009  0.000 ± 0.000       0.095 ± 0.067     0.979 ± 0.005       0.722 ± 0.023
+embed              5                     day4      0.688 ± 0.015  0.360 ± 0.013  0.051 ± 0.021       0.113 ± 0.057     0.527 ± 0.050       0.387 ± 0.038
+embed              10                    same_day  0.985 ± 0.004  0.061 ± 0.005  0.000 ± 0.000       0.100 ± 0.086     0.994 ± 0.002       0.734 ± 0.026
+embed              10                    day4      0.694 ± 0.016  0.361 ± 0.017  0.054 ± 0.027       0.112 ± 0.082     0.549 ± 0.058       0.400 ± 0.048
+softmax            1                     same_day  0.884 ± 0.016  0.169 ± 0.014  0.028 ± 0.007       0.065 ± 0.012     0.902 ± 0.007       0.641 ± 0.007
+softmax            1                     day4      0.655 ± 0.033  0.395 ± 0.025  0.052 ± 0.014       0.070 ± 0.010     0.516 ± 0.033       0.368 ± 0.025
+softmax            5                     same_day  0.950 ± 0.014  0.107 ± 0.020  0.002 ± 0.002       0.048 ± 0.014     0.981 ± 0.003       0.709 ± 0.005
+softmax            5                     day4      0.694 ± 0.044  0.361 ± 0.034  0.050 ± 0.022       0.069 ± 0.014     0.587 ± 0.036       0.416 ± 0.031
+softmax            10                    same_day  0.962 ± 0.012  0.090 ± 0.018  0.001 ± 0.002       0.049 ± 0.042     0.998 ± 0.002       0.721 ± 0.012
+softmax            10                    day4      0.701 ± 0.047  0.358 ± 0.039  0.053 ± 0.022       0.084 ± 0.047     0.615 ± 0.050       0.437 ± 0.043
+softmax_proto      1                     same_day  0.918 ± 0.007  0.152 ± 0.007  0.012 ± 0.004       0.088 ± 0.026     0.888 ± 0.006       0.648 ± 0.008
+softmax_proto      1                     day4      0.683 ± 0.015  0.367 ± 0.013  0.041 ± 0.006       0.095 ± 0.023     0.508 ± 0.037       0.373 ± 0.024
+softmax_proto      5                     same_day  0.980 ± 0.005  0.078 ± 0.012  0.000 ± 0.000       0.076 ± 0.043     0.977 ± 0.005       0.715 ± 0.013
+softmax_proto      5                     day4      0.719 ± 0.019  0.341 ± 0.013  0.025 ± 0.010       0.097 ± 0.046     0.569 ± 0.044       0.421 ± 0.036
+softmax_proto      10                    same_day  0.988 ± 0.004  0.064 ± 0.014  0.000 ± 0.000       0.068 ± 0.038     0.988 ± 0.005       0.721 ± 0.013
+softmax_proto      10                    day4      0.725 ± 0.020  0.340 ± 0.008  0.022 ± 0.010       0.099 ± 0.050     0.584 ± 0.052       0.433 ± 0.039
+embed_aug          1                     same_day  0.946 ± 0.003  0.114 ± 0.005  0.005 ± 0.004       0.114 ± 0.040     0.882 ± 0.009       0.656 ± 0.013
+embed_aug          1                     day4      0.664 ± 0.021  0.382 ± 0.026  0.062 ± 0.020       0.112 ± 0.042     0.476 ± 0.041       0.349 ± 0.031
+embed_aug          5                     same_day  0.993 ± 0.002  0.046 ± 0.010  0.000 ± 0.000       0.082 ± 0.055     0.979 ± 0.010       0.718 ± 0.020
+embed_aug          5                     day4      0.689 ± 0.024  0.360 ± 0.033  0.054 ± 0.018       0.090 ± 0.065     0.527 ± 0.044       0.379 ± 0.041
+embed_aug          10                    same_day  0.997 ± 0.001  0.030 ± 0.012  0.000 ± 0.000       0.071 ± 0.045     0.987 ± 0.005       0.721 ± 0.016
+embed_aug          10                    day4      0.693 ± 0.024  0.354 ± 0.035  0.056 ± 0.017       0.087 ± 0.061     0.539 ± 0.049       0.386 ± 0.043
+softmax_aug        1                     same_day  0.881 ± 0.004  0.145 ± 0.009  0.040 ± 0.008       0.050 ± 0.003     0.920 ± 0.012       0.641 ± 0.006
+softmax_aug        1                     day4      0.667 ± 0.016  0.380 ± 0.012  0.048 ± 0.006       0.049 ± 0.010     0.504 ± 0.036       0.355 ± 0.026
+softmax_aug        5                     same_day  0.941 ± 0.012  0.121 ± 0.023  0.007 ± 0.003       0.046 ± 0.018     0.982 ± 0.008       0.706 ± 0.011
+softmax_aug        5                     day4      0.703 ± 0.018  0.353 ± 0.012  0.068 ± 0.027       0.105 ± 0.052     0.571 ± 0.038       0.408 ± 0.021
+softmax_aug        10                    same_day  0.955 ± 0.011  0.101 ± 0.022  0.006 ± 0.005       0.059 ± 0.027     0.990 ± 0.011       0.715 ± 0.018
+softmax_aug        10                    day4      0.710 ± 0.018  0.348 ± 0.008  0.073 ± 0.017       0.124 ± 0.029     0.586 ± 0.049       0.421 ± 0.032
+softmax_aug_proto  1                     same_day  0.897 ± 0.015  0.150 ± 0.008  0.036 ± 0.005       0.067 ± 0.012     0.915 ± 0.011       0.645 ± 0.006
+softmax_aug_proto  1                     day4      0.674 ± 0.031  0.365 ± 0.025  0.049 ± 0.010       0.081 ± 0.021     0.502 ± 0.033       0.362 ± 0.021
+softmax_aug_proto  5                     same_day  0.956 ± 0.009  0.113 ± 0.012  0.000 ± 0.000       0.088 ± 0.032     0.972 ± 0.012       0.715 ± 0.013
+softmax_aug_proto  5                     day4      0.701 ± 0.037  0.347 ± 0.030  0.046 ± 0.015       0.129 ± 0.043     0.552 ± 0.040       0.411 ± 0.029
+softmax_aug_proto  10                    same_day  0.970 ± 0.008  0.101 ± 0.021  0.000 ± 0.000       0.076 ± 0.033     0.982 ± 0.012       0.718 ± 0.013
+softmax_aug_proto  10                    day4      0.706 ± 0.038  0.335 ± 0.027  0.048 ± 0.014       0.133 ± 0.047     0.568 ± 0.047       0.422 ± 0.032
+embed_es           1                     same_day  0.906 ± 0.004  0.163 ± 0.008  0.010 ± 0.004       0.101 ± 0.032     0.866 ± 0.009       0.638 ± 0.010
+embed_es           1                     day4      0.648 ± 0.022  0.391 ± 0.017  0.064 ± 0.015       0.119 ± 0.029     0.444 ± 0.028       0.329 ± 0.017
+embed_es           5                     same_day  0.976 ± 0.003  0.080 ± 0.009  0.000 ± 0.000       0.094 ± 0.060     0.974 ± 0.006       0.718 ± 0.021
+embed_es           5                     day4      0.682 ± 0.028  0.366 ± 0.022  0.073 ± 0.023       0.149 ± 0.060     0.510 ± 0.032       0.379 ± 0.021
+embed_es           10                    same_day  0.985 ± 0.004  0.064 ± 0.008  0.000 ± 0.000       0.090 ± 0.061     0.990 ± 0.004       0.728 ± 0.021
+embed_es           10                    day4      0.688 ± 0.029  0.365 ± 0.028  0.073 ± 0.028       0.147 ± 0.064     0.538 ± 0.038       0.396 ± 0.020
+embed_nocross      1                     same_day  0.912 ± 0.008  0.161 ± 0.010  0.011 ± 0.006       0.116 ± 0.035     0.872 ± 0.011       0.646 ± 0.013
+embed_nocross      1                     day4      0.666 ± 0.014  0.383 ± 0.012  0.064 ± 0.011       0.133 ± 0.028     0.447 ± 0.028       0.335 ± 0.021
+embed_nocross      5                     same_day  0.979 ± 0.006  0.079 ± 0.014  0.000 ± 0.000       0.143 ± 0.065     0.973 ± 0.013       0.732 ± 0.026
+embed_nocross      5                     day4      0.705 ± 0.018  0.351 ± 0.017  0.071 ± 0.016       0.179 ± 0.064     0.516 ± 0.041       0.392 ± 0.034
+embed_nocross      10                    same_day  0.987 ± 0.005  0.060 ± 0.012  0.000 ± 0.000       0.124 ± 0.057     0.991 ± 0.006       0.739 ± 0.017
+embed_nocross      10                    day4      0.711 ± 0.018  0.349 ± 0.022  0.068 ± 0.012       0.174 ± 0.070     0.529 ± 0.038       0.400 ± 0.036
+embed_triplet      1                     same_day  0.845 ± 0.018  0.234 ± 0.021  0.009 ± 0.004       0.092 ± 0.031     0.789 ± 0.019       0.581 ± 0.022
+embed_triplet      1                     day4      0.601 ± 0.033  0.428 ± 0.022  0.063 ± 0.012       0.099 ± 0.038     0.426 ± 0.039       0.312 ± 0.023
+embed_triplet      5                     same_day  0.921 ± 0.010  0.157 ± 0.005  0.001 ± 0.001       0.115 ± 0.039     0.938 ± 0.010       0.698 ± 0.018
+embed_triplet      5                     day4      0.621 ± 0.040  0.414 ± 0.027  0.074 ± 0.015       0.122 ± 0.045     0.525 ± 0.042       0.380 ± 0.021
+embed_triplet      10                    same_day  0.935 ± 0.007  0.137 ± 0.012  0.000 ± 0.000       0.090 ± 0.051     0.970 ± 0.013       0.714 ± 0.023
+embed_triplet      10                    day4      0.625 ± 0.041  0.409 ± 0.028  0.068 ± 0.016       0.116 ± 0.052     0.563 ± 0.048       0.406 ± 0.024
+saved results/summary_multi.csv
+
+saved figures/fig1_roc_mean.png
+saved figures/fig2_auroc_drop.png
+saved figures/fig3_strict_point.png
+======================================================================
+DEVICE-LEVEL ANALYSIS (known devices, closed-set accuracy = nearest device is the right one)
+Ours: embedding (SupCon): day-4 devices with accuracy <10%: 35%, 10-80%: 37%, >80%: 28%
+   mean score of 'lost' known devices 0.637 vs unknown devices 0.639 vs well-recognised (>80%) 0.433
+   'lost' devices still accepted (rejection rate <10%): 71%
+Ours + phase augmentation [final]: day-4 devices with accuracy <10%: 39%, 10-80%: 25%, >80%: 35%
+   mean score of 'lost' known devices 0.572 vs unknown devices 0.587 vs well-recognised (>80%) 0.408
+   'lost' devices still accepted (rejection rate <10%): 75%
+Baseline 1: softmax confidence: day-4 devices with accuracy <10%: 34%, 10-80%: 29%, >80%: 37%
+   mean score of 'lost' known devices 0.562 vs unknown devices 0.539 vs well-recognised (>80%) 0.180
+   'lost' devices still accepted (rejection rate <10%): 67%
+Baseline 2: classifier + prototypes: day-4 devices with accuracy <10%: 34%, 10-80%: 30%, >80%: 36%
+   mean score of 'lost' known devices 0.580 vs unknown devices 0.587 vs well-recognised (>80%) 0.460
+   'lost' devices still accepted (rejection rate <10%): 72%
+per-device day-4 accuracy, embed vs softmax (same split): r = 0.85
+devices lost (<10%) in EVERY run where known (33): 1-15, 1-2, 1-8, 10-10, 11-17, 13-14, 13-20, 14-10, 17-11, 18-10, 18-11, 18-14, 18-16, 2-12, 2-15, 2-16, 2-3, 2-4, 2-5, 2-7, 20-14, 20-8, 3-1, 3-2, 3-20, 3-8, 4-11, 6-1, 6-6, 7-10, 7-7, 7-9, 9-14
+devices fine (>80%) in EVERY run where known (25): 1-14, 10-7, 11-4, 11-7, 12-7, 13-3, 14-14, 14-7, 15-6, 16-1, 17-10, 18-12, 19-2, 19-7, 2-14, 2-17, 20-15, 20-5, 20-7, 3-13, 7-13, 7-8, 8-1, 8-20, 8-3
+embed, per-device accuracy correlation: day 3 vs day 4 r = 0.48, same-day vs day 4 r = 0.11
+   of devices lost on day 4, already lost (<10%) on day 3: 53%; their mean same-day accuracy: 0.87
+day-4 confusions that take >=30% of a device's packets, counted over runs (true -> predicted: runs):
+   1-15->16-16: 16, 14-10->16-16: 11, 14-9->18-13: 10, 2-16->13-18: 9, 14-11->19-19: 8, 3-18->1-16: 8, 18-16->18-14: 8, 9-14->1-1: 7, 19-1->13-18: 7, 9-14->13-18: 7, 10-10->13-18: 7, 18-5->5-5: 7
+saved figures/fig4_device_accuracy.png
+saved figures/fig5_device_scatter.png
+saved figures/fig6_multipacket.png
+======================================================================
+MULTI-PACKET (day 4, mean over splits)
+Ours: embedding (SupCon): k=1: AUROC 0.653, unk rej 0.09, FRR 0.05 | k=5: AUROC 0.688, unk rej 0.11, FRR 0.05 | k=10: AUROC 0.694, unk rej 0.11, FRR 0.05
+Ours + phase augmentation [final]: k=1: AUROC 0.664, unk rej 0.11, FRR 0.06 | k=5: AUROC 0.689, unk rej 0.09, FRR 0.05 | k=10: AUROC 0.693, unk rej 0.09, FRR 0.06
+Baseline 1: softmax confidence: k=1: AUROC 0.655, unk rej 0.07, FRR 0.05 | k=5: AUROC 0.694, unk rej 0.07, FRR 0.05 | k=10: AUROC 0.701, unk rej 0.08, FRR 0.05
+Baseline 2: classifier + prototypes: k=1: AUROC 0.683, unk rej 0.10, FRR 0.04 | k=5: AUROC 0.719, unk rej 0.10, FRR 0.03 | k=10: AUROC 0.725, unk rej 0.10, FRR 0.02
+saved figures/fig7_training.png
+======================================================================
+MODEL CHOICE - made on validation (day 3 half A, known devices) only, never on a test set
+   Ours: embedding (SupCon)                      validation identification accuracy 0.532
+   Baseline 1: softmax confidence                validation identification accuracy 0.591
+   Baseline 2: classifier + prototypes           validation identification accuracy 0.590
+   Ours + phase augmentation [final]             validation identification accuracy 0.550
+   Baseline 1 + phase aug.                       validation identification accuracy 0.599
+   Baseline 2 + phase aug.                       validation identification accuracy 0.580
+   Ours, epoch picked on days 1-2                validation identification accuracy 0.511
+   Ours, same-day positives allowed              validation identification accuracy 0.522
+   Ours with triplet loss                        validation identification accuracy 0.519
+   -> final model: Ours + phase augmentation [final] (embed_aug)
+======================================================================
+DAY-4 ROGUE-DETECTION CONFUSION MATRIX at the threshold (positive = unknown), summed over splits
+   Ours + phase augmentation [final]: rogue rejected (TP) 1143, rogue accepted (FN) 9107, known rejected (FP) 1555, known accepted (TN) 23445 | precision 0.42, recall 0.11
+   Ours: embedding (SupCon): rogue rejected (TP) 972, rogue accepted (FN) 9278, known rejected (FP) 1320, known accepted (TN) 23680 | precision 0.42, recall 0.09
+   Baseline 1: softmax confidence: rogue rejected (TP) 714, rogue accepted (FN) 9536, known rejected (FP) 1290, known accepted (TN) 23710 | precision 0.36, recall 0.07
+   Baseline 2: classifier + prototypes: rogue rejected (TP) 976, rogue accepted (FN) 9274, known rejected (FP) 1015, known accepted (TN) 23985 | precision 0.49, recall 0.10
+======================================================================
+HEADLINE (mean ± std over splits)
+Ours: embedding (SupCon)               same_day AUROC 0.909±0.003 | day3 AUROC 0.675±0.019 | day4 AUROC 0.653±0.013 | day4 FRR 0.053 (target 0.05)
+Baseline 1: softmax confidence         same_day AUROC 0.884±0.016 | day3 AUROC 0.692±0.017 | day4 AUROC 0.655±0.033 | day4 FRR 0.052 (target 0.05)
+Baseline 2: classifier + prototypes    same_day AUROC 0.918±0.007 | day3 AUROC 0.703±0.010 | day4 AUROC 0.683±0.015 | day4 FRR 0.041 (target 0.05)
+Ours + phase augmentation [final]      same_day AUROC 0.946±0.003 | day3 AUROC 0.698±0.035 | day4 AUROC 0.664±0.021 | day4 FRR 0.062 (target 0.05)
+Baseline 1 + phase aug.                same_day AUROC 0.881±0.004 | day3 AUROC 0.682±0.021 | day4 AUROC 0.667±0.016 | day4 FRR 0.048 (target 0.05)
+Baseline 2 + phase aug.                same_day AUROC 0.897±0.015 | day3 AUROC 0.684±0.025 | day4 AUROC 0.674±0.031 | day4 FRR 0.049 (target 0.05)
+Ours, epoch picked on days 1-2         same_day AUROC 0.906±0.004 | day3 AUROC 0.676±0.018 | day4 AUROC 0.648±0.022 | day4 FRR 0.064 (target 0.05)
+Ours, same-day positives allowed       same_day AUROC 0.912±0.008 | day3 AUROC 0.692±0.013 | day4 AUROC 0.666±0.014 | day4 FRR 0.064 (target 0.05)
+Ours with triplet loss                 same_day AUROC 0.845±0.018 | day3 AUROC 0.639±0.027 | day4 AUROC 0.601±0.033 | day4 FRR 0.063 (target 0.05)
+saved figures/analysis.txt
