@@ -1,0 +1,2 @@
+https://cores.ee.ucla.edu/downloads/datasets/wisig/#/downloads
+https://github.com/AbdulRaffayGill/Detecting-rogue-wireless-devices-using-RFFI.git
