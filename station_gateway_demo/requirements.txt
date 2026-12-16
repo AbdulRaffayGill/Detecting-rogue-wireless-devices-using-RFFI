@@ -1,6 +1,4 @@
-numpy
+flask
 torch
+numpy
 scikit-learn
-matplotlib
-pandas
-ipywidgets

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station Gateway: catch the impostor</title>
+<style>
+  :root {
+    --space: #141d3d;
+    --hull: #1f2c5c;
+    --deck: #2b3c78;
+    --ink: #0b1230;
+    --text: #f3f5ff;
+    --muted: #aab4dc;
+    --crew: #2ec4b6;
+    --impostor: #ff5a5f;
+    --signal: #ffb627;
+    --display: "Arial Rounded MT Bold", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--body); color: var(--text); font-size: 15px;
+    background:
+      radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+      radial-gradient(1px 1px at 68% 9%, #fff6 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 84% 62%, #fff7 50%, transparent 51%),
+      radial-gradient(1px 1px at 33% 77%, #fff5 50%, transparent 51%),
+      radial-gradient(1px 1px at 52% 41%, #fff4 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 6% 88%, #fff6 50%, transparent 51%),
+      var(--space);
+    display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh;
+  }
+  h1, h2, .display { font-family: var(--display); letter-spacing: .2px; }
+  button, select { font: inherit; }
+  :focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+  /* ---------- top bar ---------- */
+  header {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 12px 20px; border-bottom: 3px solid var(--ink); background: var(--hull);
+  }
+  header h1 { margin: 0; font-size: 26px; }
+  header .tag { color: var(--muted); font-size: 13px; }
+  header .spacer { flex: 1; }
+  .score { display: flex; gap: 10px; flex-wrap: wrap; }
+  .score .pill {
+    background: var(--deck); border: 3px solid var(--ink); border-radius: 14px;
+    padding: 4px 12px; box-shadow: 0 3px 0 var(--ink); text-align: center; min-width: 92px;
+  }
+  .pill b { display: block; font-family: var(--display); font-size: 20px; }
+  .pill span { font-size: 12px; color: var(--muted); }
+
+  /* ---------- three decks ---------- */
+  main {
+    display: grid; gap: 16px; padding: 16px 20px;
+    grid-template-columns: minmax(330px, 1fr) minmax(440px, 1.25fr) minmax(230px, .62fr);
+  }
+  .panel {
+    background: var(--hull); border: 3px solid var(--ink); border-radius: 22px;
+    box-shadow: 0 5px 0 var(--ink); padding: 14px; min-width: 0;
+  }
+  .panel h2 { margin: 0 0 2px; font-size: 19px; }
+  .panel .sub { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+  .roster { display: grid; gap: 4px; }
+  #crew .roster { grid-template-columns: repeat(10, 1fr); }
+  #outside .roster { grid-template-columns: repeat(5, 1fr); }
+  #outside { background: linear-gradient(180deg, #3a1f3f, var(--hull) 60%); }
+  .tile {
+    background: none; border: 2px solid transparent; border-radius: 10px; padding: 2px 0 1px;
+    color: var(--muted); cursor: pointer; display: grid; justify-items: center; font-size: 10px;
+  }
+  .tile:hover { background: #ffffff12; color: var(--text); }
+  .tile.selected { border-color: var(--signal); color: var(--text); background: #ffb62722; }
+  .tile svg { width: 26px; height: 30px; }
+  .tile[data-last="correct"] svg, .tile[data-last="caught"] svg { filter: drop-shadow(0 0 3px var(--crew)); }
+  .tile[data-last="misnamed"] svg { filter: drop-shadow(0 0 3px var(--signal)); }
+  .tile[data-last="blocked"] svg, .tile[data-last="slipped"] svg { filter: drop-shadow(0 0 4px var(--impostor)); }
+  .tile.busy { animation: pulse .5s ease-in-out infinite alternate; }
+  @keyframes pulse { to { transform: translateY(-3px); } }
+
+  /* ---------- gateway ---------- */
+  #gateway { display: grid; gap: 12px; align-content: start; }
+  .screen {
+    background: #070c22; border: 3px solid var(--ink); border-radius: 16px; position: relative;
+    height: 170px; overflow: hidden;
+  }
+  .screen canvas { width: 100%; height: 100%; display: block; }
+  .screen .legend { position: absolute; top: 8px; left: 12px; font-size: 12px; color: var(--muted); }
+  .screen .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin: 0 4px 0 8px; }
+  .scanline {
+    position: absolute; top: 0; bottom: 0; width: 60px; left: -60px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, #ffb62755, transparent);
+  }
+  .scanning .scanline { animation: sweep .7s linear; }
+  @keyframes sweep { to { left: 100%; } }
+  .idle { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); text-align: center; padding: 20px; }
+
+  .meter { position: relative; height: 54px; }
+  .meter .track {
+    position: absolute; left: 0; right: 0; top: 18px; height: 16px; border-radius: 10px;
+    border: 3px solid var(--ink);
+    background: linear-gradient(90deg, var(--crew) 0 var(--thr-pos, 60%), var(--impostor) var(--thr-pos, 60%) 100%);
+  }
+  .meter .limit { position: absolute; top: 8px; height: 36px; width: 4px; background: var(--text); border-radius: 2px; left: var(--thr-pos, 60%); }
+  .meter .limit-label { position: absolute; top: -6px; font-size: 12px; color: var(--text); transform: translateX(-50%); left: var(--thr-pos, 60%); white-space: nowrap; }
+  .meter .needle {
+    position: absolute; top: 12px; width: 18px; height: 28px; margin-left: -9px; left: 0;
+    background: var(--signal); border: 3px solid var(--ink); border-radius: 6px; transition: left .6s cubic-bezier(.3,1.4,.6,1);
+    opacity: 0;
+  }
+  .meter .ends { position: absolute; top: 38px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+  .verdict {
+    border: 3px solid var(--ink); border-radius: 18px; padding: 14px 16px; background: var(--deck);
+    box-shadow: 0 4px 0 var(--ink); min-height: 112px;
+  }
+  .verdict .big { font-family: var(--display); font-size: 26px; margin: 0 0 4px; line-height: 1.15; }
+  .verdict .why { margin: 0; color: var(--muted); }
+  .verdict.accept .big { color: var(--crew); }
+  .verdict.reject .big { color: var(--impostor); }
+  .truth { margin-top: 10px; padding-top: 10px; border-top: 2px dashed #ffffff30; font-size: 15px; }
+  .truth .tag-ok { color: var(--crew); font-weight: 700; }
+  .truth .tag-bad { color: var(--impostor); font-weight: 700; }
+  .truth .tag-warn { color: var(--signal); font-weight: 700; }
+  .details { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+  .details b { color: var(--text); font-weight: 600; }
+  .guess { display: none; gap: 10px; }
+  .guess.on { display: flex; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    border: 3px solid var(--ink); border-radius: 14px; padding: 10px 16px; cursor: pointer;
+    box-shadow: 0 4px 0 var(--ink); color: var(--ink); font-family: var(--display); font-size: 15px;
+    transition: transform .06s, box-shadow .06s;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.crew { background: var(--crew); }
+  .btn.impostor { background: var(--impostor); color: #fff; }
+  .btn.plain { background: var(--signal); }
+  .btn.ghost { background: var(--deck); color: var(--text); }
+
+  /* ---------- bottom bar ---------- */
+  footer {
+    display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 16px; padding: 0 20px 16px; align-items: start;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .field { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+  .field select { background: var(--deck); color: var(--text); border: 3px solid var(--ink); border-radius: 12px; padding: 7px 10px; }
+  .check { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+  .log { max-height: 128px; overflow: auto; font-size: 13px; padding: 8px 12px; }
+  .log p { margin: 0 0 4px; color: var(--muted); }
+  .log p b { color: var(--text); }
+  details.about { font-size: 13px; color: var(--muted); }
+  details.about summary { cursor: pointer; color: var(--text); font-family: var(--display); }
+  details.about table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+  details.about th, details.about td { border-bottom: 1px solid #ffffff22; padding: 4px 6px; text-align: left; }
+
+  /* ---------- the ejection moment ---------- */
+  .stage { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+  .orb {
+    position: fixed; width: 18px; height: 18px; border-radius: 50%; margin: -9px 0 0 -9px;
+    background: var(--signal); box-shadow: 0 0 14px 4px #ffb627aa; border: 2px solid var(--ink);
+  }
+  .eject {
+    position: fixed; inset: 0; display: grid; place-items: center; background: #050817dd; z-index: 30;
+    opacity: 0; transition: opacity .25s;
+  }
+  .eject[hidden] { display: none; }
+  .eject.show { opacity: 1; }
+  .eject .card { text-align: center; max-width: 620px; padding: 20px; }
+  .eject .card p { font-family: var(--display); font-size: 34px; margin: 18px 0 6px; line-height: 1.2; }
+  .eject .card small { color: var(--muted); font-size: 16px; }
+  .eject svg { width: 110px; height: 130px; }
+  .eject.caught svg { animation: drift 2.2s ease-in forwards; }
+  @keyframes drift { from { transform: translateX(-160px) rotate(0); } to { transform: translateX(260px) rotate(540deg); opacity: .2; } }
+
+  @media (max-width: 1150px) {
+    main { grid-template-columns: 1fr; }
+    #crew .roster { grid-template-columns: repeat(10, 1fr); }
+    #outside .roster { grid-template-columns: repeat(9, 1fr); }
+    footer { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Station Gateway</h1>
+    <div class="tag" id="modelTag">Connecting to the model…</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="score" aria-live="polite">
+    <div class="pill"><b id="sCaught">0 / 0</b><span>impostors caught</span></div>
+    <div class="pill"><b id="sCrew">0 / 0</b><span>crew let in, right name</span></div>
+    <div class="pill"><b id="sBlocked">0</b><span>crew wrongly blocked</span></div>
+    <div class="pill" id="youPill" hidden><b id="sYou">0 : 0</b><span>you : model</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="panel" id="crew" aria-labelledby="crewTitle">
+    <h2 id="crewTitle">Crew deck</h2>
+    <p class="sub">100 trusted devices the model was trained on. Click one to send its packet.</p>
+    <div class="roster" id="crewRoster"></div>
+  </section>
+
+  <section class="panel" id="gateway" aria-labelledby="gwTitle">
+    <div>
+      <h2 id="gwTitle">Fingerprint scanner</h2>
+      <p class="sub" id="gwSub">Every packet is a real WiSig recording from receiver 18-2, checked live by our trained model.</p>
+    </div>
+    <div class="screen" id="screen">
+      <canvas id="wave" width="900" height="340" aria-label="Received radio signal"></canvas>
+      <div class="legend" id="legend" hidden>I<i style="background:var(--crew)"></i>Q<i style="background:var(--signal)"></i></div>
+      <div class="scanline"></div>
+      <div class="idle" id="idle">Send a packet from the crew deck or from outside the station.</div>
+    </div>
+    <div class="meter" aria-hidden="true" id="meter">
+      <div class="track"></div>
+      <div class="limit"></div><div class="limit-label" id="limitLabel">limit</div>
+      <div class="needle" id="needle"></div>
+      <div class="ends"><span>looks like a crew member</span><span>unfamiliar</span></div>
+    </div>
+    <div class="guess" id="guessRow">
+      <button class="btn crew" data-guess="trusted">I think it's crew</button>
+      <button class="btn impostor" data-guess="intruder">I think it's an impostor</button>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <p class="big display">Waiting for a packet</p>
+      <p class="why">The model turns the signal into a fingerprint and measures how far it is from every crew member. Closer than the limit: let in. Farther: blocked.</p>
+    </div>
+    <div class="details" id="details"></div>
+  </section>
+
+  <section class="panel" id="outside" aria-labelledby="outTitle">
+    <h2 id="outTitle">Outside the airlock</h2>
+    <p class="sub">41 devices the model has never seen. Any of them could be an impostor.</p>
+    <div class="roster" id="outRoster"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="panel controls">
+    <label class="field">Recording day
+      <select id="day">
+        <option value="same_day">Same days as training (1-2)</option>
+        <option value="day3">Day 3</option>
+        <option value="day4" selected>Day 4 (new day)</option>
+      </select>
+    </label>
+    <label class="field">Rejection limit
+      <select id="thr">
+        <option value="day3" selected>Day-3 limit (used in our report)</option>
+        <option value="train">Training-days limit</option>
+      </select>
+    </label>
+    <button class="btn crew" id="sendCrew">Send from a crew member</button>
+    <button class="btn impostor" id="sendImp">Send from an impostor</button>
+    <button class="btn plain" id="sendSel" disabled>Send from selected device</button>
+    <label class="check"><input type="checkbox" id="guessMode"> Guess before the model answers</label>
+  </div>
+  <div class="panel">
+    <div class="log" id="log"><p>Mission log is empty.</p></div>
+    <details class="about" id="about"><summary>About this model and its whole-test-set results</summary><div id="aboutBody"></div></details>
+  </div>
+</footer>
+
+<div class="stage" id="stage"></div>
+<div class="eject" id="eject" hidden></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let INFO = null, selected = null, busy = false, pendingGuess = null;
+const stats = { caughtN: 0, impN: 0, crewOk: 0, crewN: 0, blocked: 0, you: 0, model: 0 };
+
+/* Original "radio-bot" character: box body, two antennas, visor with two eyes, two feet. */
+function bot(color, mood = 'calm') {
+  const eye = mood === 'shifty' ? '<rect x="14" y="17" width="5" height="5" rx="1" fill="#ffb627"/><rect x="25" y="17" width="5" height="5" rx="1" fill="#ffb627"/>'
+                                : '<rect x="14" y="16" width="5" height="7" rx="2" fill="#9ff7ee"/><rect x="25" y="16" width="5" height="7" rx="2" fill="#9ff7ee"/>';
+  return `<svg viewBox="0 0 44 52" aria-hidden="true">
+    <line x1="13" y1="9" x2="9" y2="1" stroke="#0b1230" stroke-width="3" stroke-linecap="round"/>
+    <line x1="31" y1="9" x2="35" y2="1" stroke="#0b1230" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="9" cy="2" r="2.6" fill="#ffb627" stroke="#0b1230" stroke-width="1.5"/>
+    <circle cx="35" cy="2" r="2.6" fill="#ffb627" stroke="#0b1230" stroke-width="1.5"/>
+    <rect x="5" y="8" width="34" height="34" rx="9" fill="${color}" stroke="#0b1230" stroke-width="3"/>
+    <rect x="10" y="13" width="24" height="13" rx="5" fill="#0b1230"/>${eye}
+    <rect x="14" y="30" width="16" height="3" rx="1.5" fill="#0b123055"/>
+    <rect x="10" y="41" width="8" height="8" rx="3" fill="${color}" stroke="#0b1230" stroke-width="3"/>
+    <rect x="26" y="41" width="8" height="8" rx="3" fill="${color}" stroke="#0b1230" stroke-width="3"/>
+  </svg>`;
+}
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+function fmtPct(x) { return x == null ? '-' : Math.round(x * 100) + '%'; }
+
+async function init() {
+  try { INFO = await api('/api/info'); }
+  catch (e) { $('#modelTag').textContent = 'Model server not reachable. Start it with: python3 server.py --base <your wisig folder>'; return; }
+  $('#modelTag').textContent = `Model ${INFO.variant} on split ${INFO.seed}, ${INFO.params.toLocaleString()} parameters, best epoch ${INFO.epoch}`;
+  for (const d of INFO.devices) {
+    const b = document.createElement('button');
+    b.className = 'tile'; b.dataset.id = d.id; b.title = `${d.name} (${d.role === 'trusted' ? 'crew' : 'outsider'})`;
+    b.innerHTML = bot(d.role === 'trusted' ? '#2ec4b6' : '#ff5a5f', d.role === 'trusted' ? 'calm' : 'shifty') + `<span>${d.name}</span>`;
+    b.addEventListener('click', () => select(d.id, true));
+    (d.role === 'trusted' ? $('#crewRoster') : $('#outRoster')).appendChild(b);
+  }
+  updateLimit(); renderAbout();
+}
+
+function tileOf(id) { return document.querySelector(`.tile[data-id="${id}"]`); }
+function select(id, andSend) {
+  document.querySelectorAll('.tile.selected').forEach(t => t.classList.remove('selected'));
+  selected = id; tileOf(id).classList.add('selected');
+  $('#sendSel').disabled = false; $('#sendSel').textContent = `Send from ${INFO.devices[id].name}`;
+  if (andSend) send({ device_id: id });
+}
+
+function limitPos(thr) { return Math.min(85, Math.max(15, thr / maxScale() * 100)); }
+function maxScale() { return Math.max(1.2, INFO ? INFO.thresholds.day3 * 1.6 : 1.2); }
+function updateLimit() {
+  if (!INFO) return;
+  const thr = INFO.thresholds[$('#thr').value];
+  $('#meter').style.setProperty('--thr-pos', (thr / maxScale() * 100) + '%');
+  $('#limitLabel').textContent = `limit ${thr.toFixed(3)}`;
+  renderAbout();
+}
+
+function drawWave(iq) {
+  const c = $('#wave'), g = c.getContext('2d'), W = c.width, H = c.height;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = '#ffffff14'; g.lineWidth = 1;
+  for (let y = 1; y < 4; y++) { g.beginPath(); g.moveTo(0, y * H / 4); g.lineTo(W, y * H / 4); g.stroke(); }
+  const m = Math.max(...iq[0].map(Math.abs), ...iq[1].map(Math.abs)) || 1;
+  [[iq[0], '#2ec4b6'], [iq[1], '#ffb627']].forEach(([s, col]) => {
+    g.beginPath(); g.strokeStyle = col; g.lineWidth = 2.4;
+    s.forEach((v, i) => { const x = 10 + i * (W - 20) / (s.length - 1), y = H / 2 - v / m * (H * 0.42); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke();
+  });
+  $('#idle').hidden = true; $('#legend').hidden = false;
+}
+
+function travel(fromEl) {
+  return new Promise(res => {
+    if (reduced || !fromEl) return res();
+    const a = fromEl.getBoundingClientRect(), b = $('#screen').getBoundingClientRect();
+    const orb = document.createElement('div'); orb.className = 'orb'; $('#stage').appendChild(orb);
+    const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
+    orb.animate([{ left: x0 + 'px', top: y0 + 'px' }, { left: (x0 + x1) / 2 + 'px', top: Math.min(y0, y1) - 60 + 'px', offset: .5 }, { left: x1 + 'px', top: y1 + 'px' }],
+                { duration: 750, easing: 'ease-in-out' }).onfinish = () => { orb.remove(); res(); };
+  });
+}
+
+async function send(q) {
+  if (busy || !INFO) return;
+  busy = true; setButtons(false);
+  let r;
+  try { r = await api('/api/send', { ...q, test: $('#day').value, threshold: $('#thr').value }); }
+  catch (e) { showError(e.message); busy = false; setButtons(true); return; }
+  const tile = tileOf(r.device_id); tile.classList.add('busy');
+  await travel(tile);
+  drawWave(r.iq);
+  $('#screen').classList.remove('scanning'); void $('#screen').offsetWidth; $('#screen').classList.add('scanning');
+  $('#needle').style.opacity = 0;
+  $('#verdict').className = 'verdict';
+  $('#verdict').innerHTML = `<p class="big display">Scanning ${r.device}'s packet…</p><p class="why">${r.test}, packet #${r.packet_index} from ${INFO.files.split}.</p>`;
+  $('#details').innerHTML = '';
+  if ($('#guessMode').checked) {
+    pendingGuess = r; $('#guessRow').classList.add('on'); tile.classList.remove('busy');
+    $('#verdict').innerHTML = `<p class="big display">Your call first</p><p class="why">Look at the signal from ${r.device}. Crew member or impostor? The model has already decided; it will reveal after you answer.</p>`;
+    return;
+  }
+  await wait(reduced ? 0 : 650);
+  reveal(r, null); tile.classList.remove('busy');
+}
+
+function reveal(r, guess) {
+  const scale = maxScale();
+  $('#needle').style.opacity = 1;
+  $('#needle').style.left = Math.min(100, r.score / scale * 100) + '%';
+  const acc = r.decision === 'accept';
+  $('#verdict').className = 'verdict ' + (acc ? 'accept' : 'reject');
+  const big = acc ? `Let in as ${r.nearest}` : 'Blocked: unfamiliar device';
+  const why = `Distance to the nearest crew member (${r.nearest}) is ${r.score.toFixed(3)}, ${acc ? 'below' : 'above'} the limit of ${r.threshold.toFixed(3)}.`;
+  const truthLine = {
+    correct:  `<span class="tag-ok">Correct.</span> ${r.device} really is crew, and the model named it right.`,
+    misnamed: `<span class="tag-warn">Half right.</span> ${r.device} is crew and was let in, but the model thought it was ${r.nearest}.`,
+    blocked:  `<span class="tag-bad">Wrong.</span> ${r.device} is crew, but the model blocked it.`,
+    caught:   `<span class="tag-ok">Caught.</span> ${r.device} was never on the crew list.`,
+    slipped:  `<span class="tag-bad">Missed.</span> ${r.device} is an impostor and got in disguised as ${r.nearest}.`,
+  }[r.outcome];
+  let you = '';
+  if (guess) {
+    const youRight = guess === r.truth, modelRight = (r.truth === 'intruder') === !acc;
+    stats.you += youRight; stats.model += modelRight;
+    you = `<br>You said <b>${guess === 'trusted' ? 'crew' : 'impostor'}</b>: ${youRight ? 'right' : 'wrong'}.`;
+  }
+  $('#verdict').innerHTML = `<p class="big display">${big}</p><p class="why">${why}</p><div class="truth">${truthLine}${you}</div>`;
+  $('#details').innerHTML = `
+    <div>Nearest crew members<br>${r.top3.map(t => `<b>${t.name}</b> ${t.distance.toFixed(3)}`).join('<br>')}</div>
+    <div>Recording<br><b>${r.test}</b><br>packet #${r.packet_index}<br>model time <b>${r.inference_ms.toFixed(1)} ms</b></div>`;
+
+  if (r.truth === 'intruder') { stats.impN++; if (r.outcome === 'caught') stats.caughtN++; }
+  else { stats.crewN++; if (r.outcome === 'correct') stats.crewOk++; if (r.outcome === 'blocked') stats.blocked++; }
+  $('#sCaught').textContent = `${stats.caughtN} / ${stats.impN}`;
+  $('#sCrew').textContent = `${stats.crewOk} / ${stats.crewN}`;
+  $('#sBlocked').textContent = stats.blocked;
+  $('#sYou').textContent = `${stats.you} : ${stats.model}`;
+  tileOf(r.device_id).dataset.last = r.outcome;
+  log(r);
+  if (r.truth === 'intruder') eject(r); else { busy = false; setButtons(true); }
+}
+
+function eject(r) {
+  const el = $('#eject');
+  const caught = r.outcome === 'caught';
+  el.className = 'eject ' + (caught ? 'caught' : 'slipped');
+  el.innerHTML = `<div class="card">${bot('#ff5a5f', 'shifty')}
+    <p>${caught ? `${r.device} was an impostor.` : `${r.device} was an impostor, and it got in.`}</p>
+    <small>${caught ? 'The gateway did not recognise its fingerprint and threw it out.' : `Its fingerprint looked close enough to ${r.nearest} to pass.`} Click to continue.</small></div>`;
+  el.hidden = false; requestAnimationFrame(() => el.classList.add('show'));
+  const close = () => { el.classList.remove('show'); setTimeout(() => { el.hidden = true; }, 250); busy = false; setButtons(true); el.removeEventListener('click', close); };
+  el.addEventListener('click', close);
+  if (!reduced) setTimeout(() => { if (!el.hidden) close(); }, 3200);
+}
+
+function log(r) {
+  const words = { correct: 'let in, right name', misnamed: `let in as ${r.nearest}`, blocked: 'crew wrongly blocked', caught: 'impostor caught', slipped: `impostor slipped in as ${r.nearest}` };
+  const box = $('#log'); if (box.firstChild && box.firstChild.textContent === 'Mission log is empty.') box.innerHTML = '';
+  const p = document.createElement('p');
+  p.innerHTML = `<b>${r.device}</b> (${r.truth === 'trusted' ? 'crew' : 'impostor'}, ${r.test.split(' (')[0].toLowerCase()}): ${words[r.outcome]}, distance ${r.score.toFixed(3)}`;
+  box.prepend(p);
+}
+
+function setButtons(on) { ['#sendCrew', '#sendImp'].forEach(s => $(s).disabled = !on); $('#sendSel').disabled = !on || selected == null; }
+function showError(msg) { $('#verdict').className = 'verdict reject'; $('#verdict').innerHTML = `<p class="big display">Packet not sent</p><p class="why">${msg}</p>`; }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function renderAbout() {
+  if (!INFO) return;
+  const mode = $('#thr').value, S = INFO.summary;
+  const rows = [['same_day', 'Same days (1-2)'], ['day3', 'Day 3'], ['day4', 'Day 4']].map(([k, n]) =>
+    `<tr><td>${n}</td><td>${S[k].auroc.toFixed(3)}</td><td>${fmtPct(S[k][mode].known_accepted)}</td><td>${fmtPct(S[k][mode].unknown_rejected)}</td><td>${fmtPct(S[k][mode].correct_name_when_accepted)}</td><td>${S[k].n_known} / ${S[k].n_unknown}</td></tr>`).join('');
+  $('#aboutBody').innerHTML = `<p>Model file <b>${INFO.files.model}</b>, limits from <b>${INFO.files.deploy}</b> (day 3) and from held-out training-day packets (training-days limit). Results below are over every test packet of this split, at the limit selected above.</p>
+    <table><tr><th>Test day</th><th>AUROC</th><th>Crew let in</th><th>Impostors blocked</th><th>Right name when let in</th><th>Packets crew / impostor</th></tr>${rows}</table>`;
+}
+
+$('#sendCrew').onclick = () => send({ role: 'trusted' });
+$('#sendImp').onclick = () => send({ role: 'intruder' });
+$('#sendSel').onclick = () => selected != null && send({ device_id: selected });
+$('#thr').onchange = updateLimit;
+$('#guessMode').onchange = () => { $('#youPill').hidden = !$('#guessMode').checked; };
+document.querySelectorAll('[data-guess]').forEach(b => b.onclick = async () => {
+  if (!pendingGuess) return;
+  const r = pendingGuess; pendingGuess = null; $('#guessRow').classList.remove('on');
+  reveal(r, b.dataset.guess);
+});
+init();
+</script>
+</body>
+</html>
